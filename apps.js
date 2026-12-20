@@ -46,15 +46,15 @@ window.APPS = [
 
   // ---------- MATHS: abacus ----------
   { id: "soroban", title: "Soroban Kids", subject: "maths", topic: "Abacus", grades: [1, 4], about: "Move the beads on a full Japanese abacus.", url: IXL + "abacus/Soroban.html" },
-  { id: "abacuslab", title: "Abacus Practice Lab", subject: "maths", topic: "Abacus", grades: [1, 3], about: "Free play, make a number, and first additions.", url: IXL + "abacus/abacusLab.html", laptop: true },
-  { id: "beads", title: "Abacus Bead Fun", subject: "maths", topic: "Abacus", grades: [1, 3], about: "Read the beads, then build the number yourself.", url: IXL + "abacus/beadsRecognition.html", laptop: true },
+  { id: "abacuslab", title: "Abacus Practice Lab", subject: "maths", topic: "Abacus", grades: [1, 3], about: "Free play, make a number, and first additions.", url: IXL + "abacus/abacusLab.html" },
+  { id: "beads", title: "Abacus Bead Fun", subject: "maths", topic: "Abacus", grades: [1, 3], about: "Read the beads, then build the number yourself.", url: IXL + "abacus/beadsRecognition.html" },
 
   // ---------- MATHS: adding, measuring and money ----------
   { id: "candybar", title: "Candy Bar Blocks", subject: "maths", topic: "Adding, subtracting and measuring", grades: [1, 3], about: "Measure a pencil that does not start at zero.", url: CUE + "candyBlock.html" },
   { id: "frogjump", title: "Frog Jump Championship", subject: "maths", topic: "Adding, subtracting and measuring", grades: [1, 3], about: "Count the hops along a ruler to find a length.", url: CUE + "frogjump.html" },
   { id: "zero", title: "The Invisible Zero", subject: "maths", topic: "Adding, subtracting and measuring", grades: [2, 3], about: "Slide the pencil and see why the difference stays the same.", url: CUE + "invisbleZero.html" },
   { id: "addition", title: "Addition Practice", subject: "maths", topic: "Adding, subtracting and measuring", grades: [2, 3], about: "Two-digit addition with hints and a mastery score.", url: IXL + "grade3/addition.html" },
-  { id: "money", title: "Money Lab", subject: "maths", topic: "Adding, subtracting and measuring", grades: [3, 3], about: "Add and subtract rupees and paise, plus word problems.", url: IXL + "grade3/Money.html", laptop: true },
+  { id: "money", title: "Money Lab", subject: "maths", topic: "Adding, subtracting and measuring", grades: [3, 3], about: "Add and subtract rupees and paise, plus word problems.", url: IXL + "grade3/Money.html" },
   { id: "subwall", title: "Repair the Wall", subject: "maths", topic: "Adding, subtracting and measuring", grades: [3, 6], about: "Drop each subtraction block into the right answer hole.", url: FLIX + "subtractionTetris.html", laptop: true },
 
   // ---------- MATHS: multiplying and dividing ----------
@@ -65,11 +65,11 @@ window.APPS = [
   { id: "tablesheet", title: "Times Table Worksheet", subject: "maths", topic: "Multiplying and dividing", grades: [3, 4], about: "Fill in the blanks on a multiplication grid.", url: IXL + "grade3/tableWorksheet.html" },
   { id: "distributive", title: "Split the Array", subject: "maths", topic: "Multiplying and dividing", grades: [3, 4], about: "Break a rectangle of dots to see the distributive property.", url: IXL + "grade3/distributive_property.html" },
   { id: "divsort", title: "Division Fact Sorter", subject: "maths", topic: "Multiplying and dividing", grades: [3, 3], about: "Drag each division fact into the correct bin.", url: IXL + "grade3/divisionFactSorter.html" },
-  { id: "divskill", title: "Division Skill Builder", subject: "maths", topic: "Multiplying and dividing", grades: [3, 4], about: "Share cookies into groups, with facts up to 12.", url: IXL + "grade3/multiplicationSkillBuilder.html", laptop: true },
+  { id: "divskill", title: "Division Skill Builder", subject: "maths", topic: "Multiplying and dividing", grades: [3, 4], about: "Share cookies into groups, with facts up to 12.", url: IXL + "grade3/multiplicationSkillBuilder.html" },
   { id: "bus", title: "Bus Packer Arcade", subject: "maths", topic: "Multiplying and dividing", grades: [3, 5], about: "Fill buses with 25 seats and meet the remainder.", url: CUE + "theBus.html" },
   { id: "longdiv", title: "Division Dojo", subject: "maths", topic: "Multiplying and dividing", grades: [5, 5], about: "Divide 4, 5 and 6-digit numbers by 2-digit numbers.", url: IXL + "grade5/longDivision.html" },
-  { id: "boxdiv", title: "Box Method Division", subject: "maths", topic: "Multiplying and dividing", grades: [5, 6], about: "Break the dividend into easy chunks, box by box.", url: IXL + "grade6/boxdivision.html", laptop: true },
-  { id: "divlab", title: "Division Fun Lab", subject: "maths", topic: "Multiplying and dividing", grades: [5, 6], about: "Long division and the box method, one step at a time.", url: IXL + "grade6/longDivisionBoxMethod.html", laptop: true },
+  { id: "boxdiv", title: "Box Method Division", subject: "maths", topic: "Multiplying and dividing", grades: [5, 6], about: "Break the dividend into easy chunks, box by box.", url: IXL + "grade6/boxdivision.html" },
+  { id: "divlab", title: "Division Fun Lab", subject: "maths", topic: "Multiplying and dividing", grades: [5, 6], about: "Long division and the box method, one step at a time.", url: IXL + "grade6/longDivisionBoxMethod.html" },
   { id: "calc7", title: "Calculations and Estimation", subject: "maths", topic: "Multiplying and dividing", grades: [7, 7], about: "Real-life problems with hidden solutions to check.", url: IXL + "yuvan/Numbers/Calculation.html" },
 
   // ---------- MATHS: factors and primes ----------
@@ -80,14 +80,15 @@ window.APPS = [
   { id: "sync", title: "The Sync-inator 3000", subject: "maths", topic: "Factors and primes", grades: [6, 8], about: "Sort prime factors to find the HCF and LCM.", url: FLIX + "theSync-Inator3000.html" },
 
   // ---------- MATHS: fractions ----------
-  { id: "fracparts", title: "Fraction Lab: Part of a Whole", subject: "maths", topic: "Fractions", grades: [3, 3], about: "Name the fraction of a group that is coloured.", url: IXL + "grade3/fractionAsAPartOfWhole.html", laptop: true },
+  { id: "fracparts", title: "Fraction Lab: Part of a Whole", subject: "maths", topic: "Fractions", grades: [3, 3], about: "Name the fraction of a group that is coloured.", url: IXL + "grade3/fractionAsAPartOfWhole.html" },
+  { id: "fractionfun", title: "Fraction Fun", subject: "maths", topic: "Fractions", grades: [3, 4], about: "Look at the pizza and pick the fraction that is shaded.", url: IXL + "grade3/fraction.html" },
   { id: "fairshare", title: "Pizza Factory", subject: "maths", topic: "Fractions", grades: [3, 4], about: "Are the pieces equal? Pass or reject each pizza.", url: FLIX + "fairShareValidator.html" },
   { id: "unitcell", title: "The Unit Collector", subject: "maths", topic: "Fractions", grades: [3, 4], about: "Collect unit fractions to fill the target fraction.", url: FLIX + "theUnitCollector.html" },
   { id: "salami", title: "Salami Sniper", subject: "maths", topic: "Fractions", grades: [3, 5], about: "Slice into equal parts and see what a denominator means.", url: FLIX + "SalamiSniperDeniminatorTrainer.html" },
   { id: "hopper", title: "Number Line Hopper", subject: "maths", topic: "Fractions", grades: [3, 5], about: "Split the number line, then hop to the fraction.", url: FLIX + "NummberLineHopper-CoordinateQuest.html" },
   { id: "ghost", title: "Ghost Fraction Match", subject: "maths", topic: "Fractions", grades: [3, 5], about: "Type the fraction you see to catch the ghost.", url: FLIX + "ghostFractionMatch.html" },
   { id: "fracadd", title: "Fraction Addition Master", subject: "maths", topic: "Fractions", grades: [3, 4], about: "Add fractions with the same denominator using bars.", url: IXL + "grade3/fractions_like_denom.html" },
-  { id: "fraccircle", title: "Fraction Circle Lab", subject: "maths", topic: "Fractions", grades: [4, 4], about: "Build two circles and match equivalent fractions.", url: IXL + "grade4/equivalentFractionCircle.html", laptop: true },
+  { id: "fraccircle", title: "Fraction Circle Lab", subject: "maths", topic: "Fractions", grades: [4, 4], about: "Build two circles and match equivalent fractions.", url: IXL + "grade4/equivalentFractionCircle.html" },
   { id: "fracline", title: "Fractions on Number Lines", subject: "maths", topic: "Fractions", grades: [4, 4], about: "Line up two number lines to find equal fractions.", url: IXL + "grade4/numberLineEquivalentFraction.html" },
   { id: "slicer", title: "Oggy's Fraction Slicer", subject: "maths", topic: "Fractions", grades: [4, 5], about: "Slice a chocolate bar to make an equivalent fraction.", url: OGGY + "game1.html" },
   { id: "cloning", title: "Dr. Oggy's Cloning Machine", subject: "maths", topic: "Fractions", grades: [4, 5], about: "Multiply top and bottom by the same number.", url: OGGY + "game2.html" },
@@ -106,18 +107,18 @@ window.APPS = [
   { id: "balance", title: "Algebra Balance", subject: "maths", topic: "Algebra", grades: [7, 7], about: "Solve two-step equations on a balance scale.", url: IXL + "grade7/algebraBalance.html" },
   { id: "fraceq", title: "Fraction and Decimal Equations", subject: "maths", topic: "Algebra", grades: [7, 7], about: "One-step and two-step equations at three difficulty levels.", url: IXL + "grade7/oneStepSolution.html" },
   { id: "eqquest", title: "Equation Quest", subject: "maths", topic: "Algebra", grades: [7, 8], about: "Multi-step equations with step-by-step solutions.", url: IXL + "grade7/multiStepEquation.html" },
-  { id: "areafactor", title: "Area Model Factoring", subject: "maths", topic: "Algebra", grades: [7, 8], about: "Find the common factor using an area model.", url: IXL + "grade7/areaModelFactor.html", laptop: true },
+  { id: "areafactor", title: "Area Model Factoring", subject: "maths", topic: "Algebra", grades: [7, 8], about: "Find the common factor using an area model.", url: IXL + "grade7/areaModelFactor.html" },
   { id: "inequality", title: "Inequality Island", subject: "maths", topic: "Algebra", grades: [7, 9], about: "Twelve mini skills on inequalities, with adaptive practice.", url: "https://chapterinequalities.vercel.app" },
   { id: "functions", title: "Function Heroes", subject: "maths", topic: "Algebra", grades: [8, 9], about: "Function notation in a comic, with a lab and a boss exam.", url: "https://mcdaougalllittlehighschoolalgebracl.vercel.app" },
 
   // ---------- MATHS: geometry ----------
-  { id: "shapehero", title: "Shape Hero", subject: "maths", topic: "Geometry", grades: [3, 4], about: "Name triangles and quadrilaterals by their sides and angles.", url: IXL + "grade3/shape3.html", laptop: true },
+  { id: "shapehero", title: "Shape Hero", subject: "maths", topic: "Geometry", grades: [3, 4], about: "Name triangles and quadrilaterals by their sides and angles.", url: IXL + "grade3/shape3.html" },
   { id: "circleparts", title: "Parts of a Circle", subject: "maths", topic: "Geometry", grades: [5, 7], about: "Tap radius, chord, tangent and more to see each one.", url: IXL + "geometry/PartsOfACircle.html" },
   { id: "boxbot", title: "Box Bot's Delivery Lab", subject: "maths", topic: "Geometry", grades: [6, 6], about: "Unfold a box, build its net and find the surface area.", url: IXL + "grade6/RectangularPrism.html" },
-  { id: "angledet", title: "Angle Detective Lab", subject: "maths", topic: "Geometry", grades: [7, 7], about: "Solve complement and supplement word problems.", url: IXL + "grade7/angleLab.html", laptop: true },
-  { id: "anglejive", title: "Geometry Jive: Angles", subject: "maths", topic: "Geometry", grades: [7, 9], about: "Learn and practise angle pairs, measures and bisectors.", url: IXL + "geometry/Angle/angle.html", laptop: true },
+  { id: "angledet", title: "Angle Detective Lab", subject: "maths", topic: "Geometry", grades: [7, 7], about: "Solve complement and supplement word problems.", url: IXL + "grade7/angleLab.html" },
+  { id: "anglejive", title: "Geometry Jive: Angles", subject: "maths", topic: "Geometry", grades: [7, 9], about: "Learn and practise angle pairs, measures and bisectors.", url: IXL + "geometry/Angle/angle.html" },
   { id: "anglelab", title: "Geometry Lab: Angles", subject: "maths", topic: "Geometry", grades: [9, 9], about: "Vocabulary, solving for x, constructions and proofs.", url: IXL + "geometry/Angles/index.html" },
-  { id: "parallel", title: "Parallel Lines", subject: "maths", topic: "Geometry", grades: [8, 9], about: "Drag a transversal, chase angles and train proofs.", url: STUDIO + "math/geometry/parallel-lines" },
+  { id: "parallel", title: "Parallel Lines", subject: "maths", topic: "Geometry", grades: [8, 9], about: "Drag a line across two parallels, then chase the angles.", url: STUDIO + "math/geometry/parallel-lines" },
   { id: "transform", title: "Rigid Motion Rescue", subject: "maths", topic: "Geometry", grades: [8, 9], about: "Rotate, translate and dilate shapes to match the outline.", url: STUDIO + "math/geometry/cartoon-transformations" },
   { id: "congruent", title: "Triangle Quest", subject: "maths", topic: "Geometry", grades: [8, 9], about: "Study the congruence rules, then test yourself.", url: "https://congruent-triangles.vercel.app" },
   { id: "chords", title: "DNA Match: Equal Chords", subject: "maths", topic: "Geometry", grades: [8, 10], about: "Drag a chord and discover what its central angle does.", url: FLIX + "ben10DnaMatch.html" },
@@ -127,7 +128,7 @@ window.APPS = [
 
   // ---------- MATHS: coordinates ----------
   { id: "constellation", title: "Constellation Connect", subject: "maths", topic: "Coordinates", grades: [5, 7], about: "Plot points in order to draw a constellation.", url: FLIX + "connectTheDots.html" },
-  { id: "taxi", title: "City Taxi", subject: "maths", topic: "Coordinates", grades: [5, 7], about: "Drive to each coordinate and drop passengers off.", url: FLIX + "taxiDriverChallenge.html", laptop: true },
+  { id: "taxi", title: "City Taxi", subject: "maths", topic: "Coordinates", grades: [5, 7], about: "Drive to each coordinate and drop passengers off.", url: FLIX + "taxiDriverChallenge.html" },
   { id: "battleship", title: "Coordinate Battleship", subject: "maths", topic: "Coordinates", grades: [5, 7], about: "Place your fleet and fire using (x, y) coordinates.", url: FLIX + "battleshipGrid.html", laptop: true },
   { id: "corner", title: "Missing Corner Mystery", subject: "maths", topic: "Coordinates", grades: [5, 7], about: "Three corners are given. Find the coordinates of the fourth.", url: FLIX + "missingCornerMystery.html" },
   { id: "mirror", title: "Mirror Mirror", subject: "maths", topic: "Coordinates", grades: [6, 8], about: "Reflect a shape across the axis, point by point.", url: FLIX + "treasureIslandHunt.html" },
@@ -135,8 +136,8 @@ window.APPS = [
 
   // ---------- MATHS: data ----------
   { id: "charts", title: "Visual Stats Lab", subject: "maths", topic: "Data and statistics", grades: [7, 7], about: "Pie charts, bar charts and tables with worked solutions.", url: "https://piechartart.vercel.app" },
-  { id: "scatter", title: "Scatter Plot and Best-Fit Line", subject: "maths", topic: "Data and statistics", grades: [8, 9], about: "Read a trend, draw the line and predict a value.", url: IXL + "statistics/interpretScatterPlot.html", laptop: true },
-  { id: "scattercity", title: "Scatter City", subject: "maths", topic: "Data and statistics", grades: [8, 9], about: "Play with outliers and correlation.", url: IXL + "statistics/scatterplotInterpretOutlier.html", laptop: true },
+  { id: "scatter", title: "Scatter Plot and Best-Fit Line", subject: "maths", topic: "Data and statistics", grades: [8, 9], about: "Read a trend, draw the line and predict a value.", url: IXL + "statistics/interpretScatterPlot.html" },
+  { id: "scattercity", title: "Scatter City", subject: "maths", topic: "Data and statistics", grades: [8, 9], about: "Play with outliers and correlation.", url: IXL + "statistics/scatterplotInterpretOutlier.html" },
 
   // ---------- MATHS: olympiad ----------
   { id: "jmckit", title: "JMC Survival Kit", subject: "maths", topic: "Olympiad and contests", grades: [7, 8], about: "A grid-paths calculator and ten quick drills for the Junior Maths Challenge.", url: STUDIO + "jmc2024/index.html" },
@@ -147,6 +148,7 @@ window.APPS = [
   { id: "peak", title: "Puzzle Peak", subject: "logic", topic: "Logic puzzles", grades: [1, 2], about: "Number paths, sum pyramids, picture sudoku and magic lines.", url: QUEST + "puzzle-peak/" },
   { id: "glim", title: "Glim and the Great Mix-Up", subject: "logic", topic: "Logic puzzles", grades: [1, 3], about: "Read the clues and work out who has which parcel.", url: "https://logicalkids.vercel.app" },
   { id: "target11", title: "Target 11 Clock", subject: "logic", topic: "Logic puzzles", grades: [3, 6], about: "Find every time whose digits add up to 11.", url: "https://eleven-dusky-five.vercel.app" },
+  { id: "f2l", title: "F2L Cube Guide", subject: "logic", topic: "Rubik's Cube", grades: [3, 12], about: "Answer simple questions to solve the first two layers.", url: "https://f2l-six.vercel.app" },
 
   // ---------- CODING: first steps ----------
   { id: "codequest", title: "CodeQuest", subject: "coding", topic: "First steps in coding", grades: [2, 5], about: "Ten short levels on giving a computer instructions.", url: "https://code-quest-olive.vercel.app" },
@@ -156,16 +158,18 @@ window.APPS = [
 
   // ---------- CODING: Python ----------
   { id: "sparky", title: "Sparky's Variable Playground", subject: "coding", topic: "Python", grades: [3, 6], about: "Store names and numbers in magic boxes.", url: IXL + "python/index.html" },
+  { id: "funfair", title: "Python Funfair", subject: "coding", topic: "Python", grades: [3, 5], about: "Nine small games on print, variables, input and if.", url: "https://pythongrade3.vercel.app" },
   { id: "pyclass1", title: "Python Lab: Class 1", subject: "coding", topic: "Python", grades: [4, 8], about: "Print, variables and input, one step at a time.", url: IXL + "python/printVariableSimpleInput.html" },
   { id: "pyfirst", title: "Python First Class", subject: "coding", topic: "Python", grades: [4, 8], about: "Predict the output of short programs, from easy to hard.", url: IXL + "python/basicPython.html" },
+  { id: "magicpy", title: "Magic Python Playground", subject: "coding", topic: "Python", grades: [4, 8], about: "Predict what each short program prints, from easy to hard.", url: IXL + "python/python-kids.html" },
   { id: "strings", title: "String Sorcerer", subject: "coding", topic: "Python", grades: [4, 8], about: "Ten spells that teach Python strings.", url: IXL + "python/String.html" },
   { id: "pyarcade", title: "Python Game Lab", subject: "coding", topic: "Python", grades: [4, 8], about: "Quick questions on variables, input, print and operators.", url: IXL + "python/pythonLabArcade.html" },
-  { id: "pydrill", title: "Python Drill Questions", subject: "coding", topic: "Python", grades: [4, 8], about: "Guess the output, then check the console.", url: IXL + "python/drillLabBasics.html", laptop: true },
+  { id: "pydrill", title: "Python Drill Questions", subject: "coding", topic: "Python", grades: [4, 8], about: "Guess the output, then check the console.", url: IXL + "python/drillLabBasics.html" },
   { id: "pythink", title: "Python Warm-Ups: THINK Mode", subject: "coding", topic: "Python", grades: [5, 9], about: "Predict first, then run the code in a real editor.", url: IXL + "python/variableInputPrint.html", laptop: true },
   { id: "loopquest", title: "Loop Quest", subject: "coding", topic: "Python", grades: [4, 8], about: "Build, trace and debug while loops with Loopy the robot.", url: "https://whileloop-iota.vercel.app" },
-  { id: "jungle", title: "Python Jungle", subject: "coding", topic: "Python", grades: [4, 8], about: "A full path from print to loops, lists and functions.", url: "https://python-jungle.vercel.app" },
+  { id: "jungle", title: "Python Jungle", subject: "coding", topic: "Python", grades: [4, 8], about: "Write real Python, run it and get it checked, from print to functions.", url: "https://python-jungle.vercel.app" },
   { id: "pybegin", title: "Python for Beginners", subject: "coding", topic: "Python", grades: [5, 9], about: "Short chapters, a playground, quizzes and projects.", url: "https://ashkampython.vercel.app" },
-  { id: "pyinterview", title: "Python Interview Drills", subject: "coding", topic: "Python", grades: [10, 12], about: "Read the question, imagine the code, then reveal it.", url: IXL + "python/leetCodePlacement.html", laptop: true },
+  { id: "pyinterview", title: "Python Interview Drills", subject: "coding", topic: "Python", grades: [10, 12], about: "Read the question, imagine the code, then reveal it.", url: IXL + "python/leetCodePlacement.html" },
   { id: "pyinterview2", title: "Python Drill Lab: Interview Edition", subject: "coding", topic: "Python", grades: [10, 12], about: "Choose a topic and difficulty, from lists to nested functions.", url: IXL + "python/pythonDrillLeetcode.html" },
 
   // ---------- CODING: computer science ----------
