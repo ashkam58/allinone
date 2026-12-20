@@ -193,6 +193,52 @@
     const text = `Hi LearnFun! My child is in ${$("bGrade").value} and wants to learn ${$("bSubject").value}. We live in ${$("bCountry").value}. I would like to book a free demo class.`;
     open(`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
   });
+
+  // ---------- live classes: prices in the visitor's currency ----------
+  // The guess comes from the browser's own time zone. Nothing is sent anywhere.
+  const ZONES = { "Asia/Kolkata": "IN", "Asia/Calcutta": "IN", "Asia/Dubai": "AE", "Asia/Riyadh": "SA", "Asia/Singapore": "SG", "Europe/London": "GB", "America/Toronto": "CA", "America/Vancouver": "CA", "America/Edmonton": "CA", "America/Halifax": "CA", "America/Winnipeg": "CA", "America/New_York": "US", "America/Chicago": "US", "America/Denver": "US", "America/Los_Angeles": "US", "America/Phoenix": "US", "America/Detroit": "US" };
+  let country = keep(localStorage, "lf-country");
+  if (!SITE.countries[country]) { const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; country = ZONES[zone] || (zone.startsWith("Australia/") ? "AU" : "IN"); }
+  const inMoney = inr => { const [, sign, format, rate] = SITE.countries[country]; return sign + Math.max(1, Math.round(inr * rate)).toLocaleString(format); };
+  const reprice = root => all(".money", root).forEach(m => { m.textContent = inMoney(Number(m.dataset.inr)); });
+  function setCountry(code) {
+    country = code;
+    all("[data-country]").forEach(s => { s.value = code; });
+    if ($("bCountry")) $("bCountry").value = SITE.countries[code][0];
+    reprice();
+    showFee();
+  }
+  all("[data-country]").forEach(s => s.addEventListener("change", () => { keep(localStorage, "lf-country", s.value); setCountry(s.value); }));
+
+  // ---------- fee slider ----------
+  const fee = { level: "Foundation", size: "group" };
+  function showFee() {
+    if (!$("calc")) return;
+    const n = Number($("howMany").value), list = SITE.prices[fee.level][fee.size], each = list[n >= 40 ? 2 : n >= 20 ? 1 : 0], off = n >= 40 ? " 12% less for a long course." : n >= 20 ? " 8% less for 20 or more." : "";
+    $("howMany").style.setProperty("--at", (n - 4) / 56);
+    $("feeWhat").textContent = `${n} classes, ${fee.size === "group" ? "small group" : "one to one"}`;
+    $("feeTotal").dataset.inr = each * n;
+    $("feeTotal").textContent = inMoney(each * n);
+    $("feeEach").textContent = `${inMoney(each)} a class.${off}`;
+  }
+  $("howMany")?.addEventListener("input", showFee);
+  all("#calc .seg button").forEach(b => b.addEventListener("click", () => {
+    if (b.dataset.level) fee.level = b.dataset.level; else fee.size = b.dataset.size;
+    all("button", b.parentNode).forEach(x => x.setAttribute("aria-pressed", x === b));
+    showFee();
+  }));
+
+  // ---------- class picker: the links work alone; here they swap the plan in place ----------
+  all("#courses [data-course]").forEach(a => a.addEventListener("click", e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    all("#courses [data-course]").forEach(x => x.toggleAttribute("aria-current", x === a));
+    all("#plans > .plan").forEach(p => { p.hidden = p.id !== "plan-" + a.dataset.course; p.classList.add("swap"); });
+    const top = $("plans").getBoundingClientRect().top;
+    if (top > innerHeight * .75 || top < 0) $("plans").scrollIntoView({ block: "start" });
+  }));
+  if ($("bCountry")) setCountry(country);
+
   const busy = new Set();                                    // hide the floating button next to a real one
   const watch = new IntersectionObserver(items => {
     for (const i of items) busy[i.isIntersecting ? "add" : "delete"](i.target);

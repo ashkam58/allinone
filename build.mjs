@@ -7,8 +7,8 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url)), OUT = path.join(ROOT, "dist");
 globalThis.window = {};
-for (const f of ["site.js", "apps.js", "src/cards.js"]) (0, eval)(fs.readFileSync(path.join(ROOT, f), "utf8"));
-const { SITE, APPS, LF } = window, { SUBJECTS, esc, slug, plural, gradeText, cards, groups } = LF;
+for (const f of ["site.js", "apps.js", "courses.js", "src/cards.js"]) (0, eval)(fs.readFileSync(path.join(ROOT, f), "utf8"));
+const { SITE, APPS, COURSES, LF } = window, { SUBJECTS, esc, slug, plural, gradeText, cards, groups } = LF;
 
 const host = process.env.SITE_URL || process.env.VERCEL_PROJECT_PRODUCTION_URL || "allinone-ecru.vercel.app";
 const BASE = (host.startsWith("http") ? host : "https://" + host).replace(/\/$/, "");
@@ -22,6 +22,16 @@ for (const a of APPS) {
   if (bad) throw new Error(`apps.js: "${a.title || a.id}" ${bad}`);
   ids.add(a.id);
 }
+
+const tier = n => n >= 40 ? 2 : n >= 20 ? 1 : 0;
+for (const c of COURSES) {
+  const p = SITE.prices[c.level], lost = c.apps.filter(id => !ids.has(id));
+  if (!p) throw new Error(`courses.js: "${c.name}" has an unknown level`);
+  if (lost.length) throw new Error(`courses.js: "${c.name}" lists apps that do not exist: ${lost}`);
+  Object.assign(c, { path: `/classes/${c.slug}/`, group1: p.group[tier(c.classes)], one1: p.one[tier(c.classes)], span: Math.round(c.classes / c.perWeek) });
+}
+const rupees = n => "₹" + n.toLocaleString("en-IN");
+const money = n => `<span class="money" data-inr="${n}">${rupees(n)}</span>`;
 
 // ---------- which pages exist ----------
 const inGrade = g => APPS.filter(a => a.grades[0] <= g && g <= a.grades[1]);
@@ -102,11 +112,11 @@ const options = (list, chosen) => list.map(([value, text]) => `<option value="${
 
 const booking = p => `<section class="book" id="book" aria-labelledby="book-title">
 <div class="wrap">
-<h2 id="book-title">${p.grade ? `Want a teacher for Grade ${p.grade}?` : "Book a free demo class"}</h2>
+<h2 id="book-title">${p.grade ? `Want a teacher for Grade ${p.grade}?` : p.course ? "Try a class free" : "Book a free demo class"}</h2>
 <form id="bookForm" class="madlib" action="https://wa.me/${SITE.whatsapp}" target="_blank">
-<p>My child is in <label><span class="sr">Grade</span><select id="bGrade">${options([["KG", "KG"], ...Array.from({ length: 12 }, (_, i) => [`Grade ${i + 1}`, `Grade ${i + 1}`])], `Grade ${p.grade || 5}`)}</select></label>
-and wants to learn <label><span class="sr">Subject</span><select id="bSubject">${options([...SITE.classes.map(([n]) => [n, n]), ["something else", "something else"]], p.subject === "coding" ? "Coding" : "Maths")}</select></label>.
-We live in <label><span class="sr">Country</span><select id="bCountry">${options(["India", "the UAE", "the US", "Canada", "the UK", "Australia", "Singapore", "Saudi Arabia", "another country"].map(c => [c, c]), "India")}</select></label>.</p>
+<p>My child is in <label><span class="sr">Grade</span><select id="bGrade">${options([["KG", "KG"], ...Array.from({ length: 12 }, (_, i) => [`Grade ${i + 1}`, `Grade ${i + 1}`])], `Grade ${p.grade || Number(/^c(\d+)$/.exec(p.course?.id)?.[1]) || 5}`)}</select></label>
+and wants to learn <label><span class="sr">Subject</span><select id="bSubject">${options([...(p.course ? [[p.course.name, p.course.name]] : []), ...SITE.subjects.map(n => [n, n]), ["something else", "something else"]], p.course ? p.course.name : p.subject === "coding" ? "Coding" : "Maths")}</select></label>.
+We live in <label><span class="sr">Country</span><select id="bCountry">${options(Object.values(SITE.countries).map(([n]) => [n, n]), "India")}</select></label>.</p>
 <div class="actions"><button class="btn big ink" type="submit">Send on WhatsApp</button><a class="btn big" href="tel:${SITE.phone}">Call ${SITE.phoneText}</a></div>
 <p class="note">This opens WhatsApp with your message ready to send. We reply with a time, the format and the fee before anything is booked.</p>
 </form>
@@ -115,13 +125,53 @@ We live in <label><span class="sr">Country</span><select id="bCountry">${options
 const footer = `<footer class="foot"><div class="wrap">
 <div class="foot-top"><p class="foot-name">LearnFun</p>
 <address><a href="https://wa.me/${SITE.whatsapp}" target="_blank" rel="noopener">WhatsApp ${SITE.whatsappText}</a><a href="tel:${SITE.phone}">Call ${SITE.phoneText}</a><a href="${SITE.website}">learnfun.in</a><a href="${SITE.instagram}" target="_blank" rel="noopener">Instagram</a><a href="${SITE.facebook}" target="_blank" rel="noopener">Facebook</a><a href="${SITE.linkedin}" target="_blank" rel="noopener">LinkedIn</a></address></div>
-<nav aria-label="All pages"><ul>${pages.map(p => `<li><a href="${p.path}">${esc(p.grade ? p.crumb : p.crumb)}</a></li>`).join("")}</ul></nav>
+<nav aria-label="All pages"><h2>Free apps</h2><ul>${pages.map(p => `<li><a href="${p.path}">${esc(p.crumb)}</a></li>`).join("")}</ul>
+<h2>Live classes</h2><ul><li><a href="/classes/">All classes and fees</a></li>${COURSES.map(c => `<li><a href="${c.path}">${esc(c.name)}</a></li>`).join("")}</ul></nav>
 </div></footer>`;
+
+// ---------- live classes: picker, fees and reasons ----------
+const country = `<label class="country">Prices for <select data-country>${options(Object.entries(SITE.countries).map(([k, [n]]) => [k, n]), "IN")}</select></label>`;
+const path_ = c => `<ol class="path">${c.weeks.map(([when, topic, text], i) => `<li style="--i:${i}"><span class="when">${esc(when)}</span><h3>${esc(topic)}</h3><p>${esc(text)}</p></li>`).join("")}</ol>`;
+const priceCard = (c, full) => `<div class="pay"><p><b>${money(c.group1)}</b> a class in a small group of up to 6</p><p><b>${money(c.one1)}</b> a class one to one</p>
+<p class="len">${c.classes} live classes, ${c.perWeek} a week for ${c.span} weeks. The whole course is ${money(c.group1 * c.classes)} in a group or ${money(c.one1 * c.classes)} one to one.</p>
+<div class="actions"><a class="btn ink" href="${wa(`Hi LearnFun! I would like a free demo class for ${c.name}.`)}" target="_blank" rel="noopener">Book a free demo</a>${full ? `<a class="btn" href="${c.path}">See the full plan</a>` : ""}</div></div>`;
+const GROUPS = { maths: "School maths", coding: "Coding", contests: "Contests", skills: "Skills" };
+const pickCourse = now => Object.entries(GROUPS).map(([g, title]) => `<div class="pickrow ${g}"><p>${title}</p><div>${COURSES.filter(c => c.group === g).map(c => `<a href="${c.path}" data-course="${c.id}"${c.id === now ? ' aria-current="true"' : ""}>${g === "maths" ? '<span class="sr">Class </span>' : ""}${esc(c.tile)}</a>`).join("")}</div></div>`).join("");
+const courses = () => `<section class="courses" id="courses" aria-labelledby="courses-title"><div class="wrap">
+<div class="side"><h2 id="courses-title">Pick a class. See every week.</h2>${country}</div>
+<div class="picker">${pickCourse("c5")}</div>
+<div id="plans">${COURSES.map(c => `<article class="plan" id="plan-${c.id}"${c.id === "c5" ? "" : " hidden"}><div class="plan-info"><h3>${esc(c.name)}</h3><p class="ages">${esc(c.ages)}</p><p>${esc(c.intro)}</p>${priceCard(c, true)}</div>${path_(c)}</article>`).join("\n")}</div>
+</div></section>`;
+
+const LEVELS = Object.entries(SITE.prices);
+const fees = `<section class="fees" id="fees" aria-labelledby="fees-title"><div class="wrap">
+<div class="side"><h2 id="fees-title">What it costs</h2>${country}</div>
+<div class="calc" id="calc"><div>
+<div class="seg" role="group" aria-label="Course type">${LEVELS.map(([k, p], i) => `<button type="button" data-level="${k}" aria-pressed="${!i}">${esc(p.label)}</button>`).join("")}</div>
+<div class="seg" role="group" aria-label="Class size"><button type="button" data-size="group" aria-pressed="true">Small group, up to 6</button><button type="button" data-size="one" aria-pressed="false">One to one</button></div>
+<label class="slide"><span>Drag the number of classes</span><input id="howMany" type="range" min="4" max="60" value="24"></label></div>
+<p class="total" aria-live="polite"><span id="feeWhat">24 classes</span><b id="feeTotal" class="money" data-inr="${275 * 24}">${rupees(275 * 24)}</b><span id="feeEach">${rupees(275)} a class</span></p></div>
+<div class="scroll"><table><caption>Price of one live class, for each learner</caption><thead><tr><th scope="col">Course</th><th scope="col">Class size</th><th scope="col">Under 20 classes</th><th scope="col">20 to 39</th><th scope="col">40 or more</th></tr></thead>
+<tbody>${LEVELS.map(([, p]) => [["group", "Small group"], ["one", "One to one"]].map(([k, n], i) => `<tr>${i ? "" : `<th scope="rowgroup" rowspan="2">${esc(p.label)}</th>`}<td>${n}</td>${p[k].map(x => `<td>${money(x)}</td>`).join("")}</tr>`).join("")).join("")}</tbody></table></div>
+<div class="incl"><div><h3>Included</h3><ul><li>Live classes with a real teacher</li><li>Class notes and practice questions</li><li>A WhatsApp message after each class</li><li>A progress update for parents every month</li><li>All ${APPS.length} apps on this site</li></ul></div>
+<div><h3>Not included</h3><ul class="no"><li>Textbooks, or a Rubik's Cube</li><li>A computer or tablet, and internet</li><li>Exam and contest fees</li></ul></div>
+<p>We confirm the fee, payment options, and refund and rescheduling terms in writing before you pay anything.</p></div>
+</div></section>`;
+
+const why = `<section class="why" id="why" aria-labelledby="why-title"><div class="wrap"><h2 id="why-title">Why learn with LearnFun</h2>
+<ul class="comic">
+<li class="a"><h3>Try it all before you pay</h3><p>Play ${APPS.length} apps today, free. Then join a free demo class with a real teacher. No payment details needed.</p></li>
+<li class="b"><h3>Your child does the work</h3><p>They drag, build, type and test in every class, and say why it works.</p></li>
+<li class="c"><h3>You know what happened</h3><div class="bubble"><p>Today: equivalent fractions</p><p>Homework: 6 questions, sent as a link</p><p>Next: adding unlike fractions</p></div><p class="eg">An example of the message you get after class</p></li>
+<li class="d"><h3>We start where your child is</h3><p>Tell us the board, the textbook and the topic that feels hard. The teacher starts there.</p></li>
+<li class="e"><h3>Prices in the open</h3><p>Every price is on this page. Longer courses cost up to 12% less a class.</p></li>
+<li class="f"><h3>Honest with you</h3><p>We do not promise marks or ranks. We show you what your child has learned and what still needs work.</p></li>
+</ul></div></section>`;
 
 const header = home => `<header class="bar"><div class="wrap">
 <a class="brand" href="/" aria-label="LearnFun home"><span class="brand-mark" aria-hidden="true"></span>LearnFun</a>
 <label class="search"><span class="sr">Search all apps</span><input id="q" type="search" placeholder="Search ${APPS.length} apps" autocomplete="off"></label>
-${home ? `<nav class="bar-nav" aria-label="Main"><a href="#grades">Free apps</a><a href="#classes">Live classes</a></nav>` : ""}
+${home ? `<nav class="bar-nav" aria-label="Main"><a href="#grades">Free apps</a><a href="#courses">Classes and fees</a><a href="#why">Why LearnFun</a></nav>` : ""}
 <button id="pick" class="btn" type="button" aria-pressed="false">Make a list</button>
 <a class="btn ink cta" href="${DEMO}" target="_blank" rel="noopener">Book a free demo</a>
 </div></header>`;
@@ -179,6 +229,59 @@ ${player}
 `;
 }
 
+// ---------- class pages ----------
+const gradeClass = p => {
+  const c = p.grade && COURSES.find(x => x.id === (p.grade < 3 ? "c1" : "c" + p.grade));
+  return c ? `<aside class="band"><div class="wrap"><p><b>${esc(c.name)}, live online.</b> ${c.classes} classes over ${c.span} weeks, from ${money(c.group1)} a class.</p><a class="btn" href="${c.path}">See the weekly plan</a></div></aside>` : "";
+};
+const crumbs = trail => ({ "@type": "BreadcrumbList", itemListElement: trail.map(([name, to], i) => ({ "@type": "ListItem", position: i + 1, name, item: BASE + to })) });
+const lead = (trail, h1, intro, tone, extra = "") => `<div class="lead ${tone}"><div class="wrap"><p class="trail">${trail.map(([n, to]) => `<a href="${to}">${esc(n)}</a>`).join(" / ")}</p><h1>${esc(h1)}</h1><p class="intro">${esc(intro)}</p>${extra}</div></div>`;
+const TONE = { maths: "blue", coding: "purple", contests: "yellow", skills: "green" };
+
+function coursePage(c) {
+  const isMaths = c.group === "maths", topics = c.weeks.map(w => w[1]);
+  const title = `${isMaths ? `${c.name.replace(" maths", "")} Online Maths Classes: Syllabus & Fees` : `${c.h1.replace(/ online$/, "").replace(/ online classes$/, " Classes")}: Plan & Fees`} | LearnFun`;
+  const faqs = [
+    [`How much do ${c.name} online classes cost?`, `In India, a small group class is ${rupees(c.group1)} and one to one is ${rupees(c.one1)}. The full course of ${c.classes} classes is ${rupees(c.group1 * c.classes)} in a group or ${rupees(c.one1 * c.classes)} one to one. Choose your country above to see other prices.`],
+    ["Is the demo class free?", "Yes. It is a normal class with a real teacher, and you do not need to give any payment details."],
+    isMaths ? ["Which boards do you teach?", "CBSE, ICSE and state boards. Tell us your board and textbook, and the teacher follows that order."] : ["Does my child need any experience?", c.id === "ai" ? "No. Reading and typing comfortably is enough to begin." : c.group === "contests" ? "No. The teacher checks school topics first, then adds harder problems." : "No. The course starts from the beginning, and the teacher moves faster if your child already knows some of it."],
+    ["What if my child needs more time?", "The teacher can slow down on a topic, and we can add classes. The plan changes to suit the learner every few classes."]
+  ];
+  const more = COURSES.filter(x => x !== c && x.group === c.group);
+  return html({
+    kind: "listing", path: c.path, crumb: c.name, title, course: c,
+    description: `${c.h1}: ${c.classes} live classes over ${c.span} weeks, covering ${and(topics.slice(0, 4).map(t => t.toLowerCase()))}. From ${rupees(c.group1)} a class. Book a free demo.`,
+    schema: [ORG, {
+      "@type": "Course", name: c.h1, description: c.intro, url: BASE + c.path, provider: { "@id": ORG["@id"] }, inLanguage: "en", about: topics, typicalAgeRange: c.ages.replace(/[^\d]*(\d+) to (\d+).*/, "$1-$2").replace(/[^\d]*(\d+) and up.*/, "$1-"),
+      offers: [["Small group", c.group1], ["One to one", c.one1]].map(([name, n]) => ({ "@type": "Offer", name, category: "Paid", price: n * c.classes, priceCurrency: "INR", url: BASE + c.path })),
+      hasCourseInstance: { "@type": "CourseInstance", courseMode: "Online", courseSchedule: { "@type": "Schedule", repeatFrequency: "Weekly", repeatCount: c.span, duration: "PT1H" } }
+    }, crumbs([["Home", "/"], ["Classes and fees", "/classes/"], [c.name, c.path]])]
+  }, `${lead([["Home", "/"], ["Classes and fees", "/classes/"]], c.h1, c.intro, TONE[c.group], `<p class="facts"><span>${esc(c.ages)}</span><span>${c.classes} live classes</span><span>${c.span} weeks</span><span>From ${money(c.group1)} a class</span></p>`)}
+<div class="wrap course"><div class="plan"><div class="plan-info"><h2>What it costs</h2>${country}${priceCard(c)}</div>
+<div><h2>${isMaths ? `${esc(c.name)} chapters, week by week` : "The plan, week by week"}</h2>${path_(c)}<p class="note">The order and pace change to suit your child${isMaths ? "'s board and textbook" : ""}.</p></div></div>
+<div class="two"><section><h2>What your child works towards</h2><ul class="ticks">${c.aims.map(a => `<li>${esc(a)}</li>`).join("")}</ul></section>
+<section><h2>Where children get stuck, and how we help</h2><dl>${c.stuck.map(([q, a]) => `<dt>${esc(q)}</dt><dd>${esc(a)}</dd>`).join("")}</dl></section></div>
+<section id="results"><h2>Try these free before you join</h2>${cards(c.apps.map(id => APPS.find(a => a.id === id)))}</section>
+<section class="faq"><div><h2>Parents ask</h2><div>${faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div></div></section>
+<nav class="chips" aria-label="Other classes">${more.map(x => `<a href="${x.path}">${esc(x.name)}</a>`).join("")}<a href="/classes/">All classes and fees</a></nav></div>
+${why}
+${booking({ course: c, grade: 0 })}`);
+}
+
+function classesPage() {
+  const h1 = "Online classes and fees", intro = `${COURSES.length} live courses in school maths, coding, contests, cube, chess and abacus. Choose one to see what is taught each week.`;
+  return html({
+    kind: "listing", path: "/classes/", crumb: "Classes and fees", title: "Online Classes for Kids: Maths & Coding Courses and Fees | LearnFun",
+    description: `Live online classes for Class 1 to 12: maths, coding, Python, AI, olympiad, Rubik's Cube and chess. Weekly plans and fees from ${rupees(275)} a class. Free demo.`,
+    schema: [ORG, { "@type": "ItemList", name: h1, itemListElement: COURSES.map((c, i) => ({ "@type": "ListItem", position: i + 1, url: BASE + c.path })) }, crumbs([["Home", "/"], ["Classes and fees", "/classes/"]])]
+  }, `${lead([["Home", "/"]], h1, intro, "yellow")}
+<div class="wrap hub">${country}${Object.entries(GROUPS).map(([g, t]) => `<section class="topic"><h2>${t}</h2><div class="scroll"><table class="all"><thead><tr><th scope="col">Course</th><th scope="col">For</th><th scope="col">Length</th><th scope="col">Small group</th><th scope="col">One to one</th></tr></thead><tbody>${COURSES.filter(c => c.group === g).map(c => `<tr><th scope="row"><a href="${c.path}">${esc(c.name)}</a></th><td>${esc(c.ages)}</td><td>${c.classes} classes, ${c.span} weeks</td><td>${money(c.group1)}</td><td>${money(c.one1)}</td></tr>`).join("")}</tbody></table></div></section>`).join("")}
+<p class="note">Prices are for one live class. LearnFun also teaches school subjects, languages, music and more. <a href="${SITE.website}/online-courses">See every course on learnfun.in</a></p></div>
+${fees}
+${why}
+${booking({})}`);
+}
+
 // ---------- listing pages ----------
 function listing(p) {
   const trail = [["Home", "/"], ...(p.parent ? [p.parent] : []), [p.crumb, p.path]];
@@ -197,7 +300,7 @@ function listing(p) {
 <div class="lead ${p.tone}"><div class="wrap">
 <p class="trail">${trail.slice(0, -1).map(([n, to]) => `<a href="${to}">${esc(n)}</a>`).join(" / ")}</p>
 <h1>${esc(p.h1)}</h1><p class="intro">${esc(p.intro)}</p></div></div>
-<div class="wrap"><div class="tools">${chips}<button id="sharePage" class="btn" type="button">Copy this page's link</button></div>
+${gradeClass(p)}<div class="wrap"><div class="tools">${chips}<button id="sharePage" class="btn" type="button">Copy this page's link</button></div>
 <div id="results">${p.body}</div></div>
 ${booking(p)}`);
 }
@@ -243,11 +346,11 @@ ${panel("density", "Show it", "A short quiz, then a project to build or finish a
 <p class="after">After every class, parents get a WhatsApp message with what was studied, the homework and links to practise.</p>
 </div></section>
 
-<section class="learn" aria-labelledby="learn-title"><div class="wrap">
-<h2 id="learn-title">What your child can learn</h2>
-<ul>${SITE.classes.map(([n, t, to]) => `<li><a href="${SITE.website}${to}"><b>${esc(n)}</b><span>${esc(t)}</span></a></li>`).join("")}</ul>
-<p class="price">In India, live classes start at <b>${SITE.groupPrice}</b> in a small group and <b>${SITE.oneToOnePrice}</b> one to one. <a href="${SITE.website}/pricing">See prices for your country</a></p>
-</div></section>
+${courses()}
+
+${fees}
+
+${why}
 
 ${booking({})}
 
@@ -255,6 +358,8 @@ ${booking({})}
 <h2 id="faq-title">Parents ask</h2>
 <div>
 <details><summary>Are the apps really free?</summary><p>Yes. Every app on this site opens in the browser and is free to play. Live classes are separate and paid, and the demo class is free.</p></details>
+<details><summary>How much do classes cost?</summary><p>In India, from ${rupees(SITE.prices.Foundation.group[0])} a class in a small group and ${rupees(SITE.prices.Foundation.one[0])} one to one. Courses of 20 or more classes cost 8% less a class, and 40 or more cost 12% less.</p></details>
+<details><summary>Which boards do you teach?</summary><p>CBSE, ICSE and state boards, and international curricula such as IGCSE and IB. Tell us your textbook and the teacher follows its order.</p></details>
 <details><summary>How long is a live class?</summary><p>Usually 45 to 60 minutes, and 30 to 45 minutes for ages 5 to 7.</p></details>
 <details><summary>Can we join from outside India?</summary><p>Yes. Families can join from the UAE, the US, Canada and other countries. We agree a time that suits your time zone and check that your curriculum fits before you book.</p></details>
 <details><summary>What do we need at home?</summary><p>A laptop or tablet with a browser and an internet connection. Most apps also work on a phone. The ones that need a bigger screen say so.</p></details>
@@ -263,7 +368,7 @@ ${booking({})}
     kind: "home", path: "/", title: "Free Maths & Coding Apps, and Live Online Classes | LearnFun",
     description: `Play ${APPS.length} free maths, coding and science apps for Grades 1 to 12. Book a free demo of LearnFun's live online classes, one to one or in a small group.`,
     schema: [ORG, { "@type": "WebSite", "@id": BASE + "/#site", name: "LearnFun Apps", url: BASE + "/", publisher: { "@id": ORG["@id"] } },
-      { "@type": "Service", name: "LearnFun live online classes", serviceType: "Online tutoring in maths and coding", url: BASE + "/#classes", provider: { "@id": ORG["@id"] }, audience: { "@type": "EducationalAudience", educationalRole: "student" } }]
+      { "@type": "Service", name: "LearnFun live online classes", serviceType: "Online tutoring in maths and coding", url: BASE + "/classes/", provider: { "@id": ORG["@id"] }, audience: { "@type": "EducationalAudience", educationalRole: "student" } }]
   }, main);
 }
 
@@ -274,9 +379,12 @@ for (const [from, to] of [["site.js", "site.js"], ["apps.js", "apps.js"], ["src/
 const write = (file, text) => { const f = path.join(OUT, file); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, text); };
 write("index.html", home());
 for (const p of pages) write(p.path + "index.html", listing(p));
+write("classes/index.html", classesPage());
+for (const c of COURSES) write(c.path + "index.html", coursePage(c));
+for (const f of fs.readdirSync(ROOT).filter(f => /^google[0-9a-f]+\.html$/.test(f))) fs.copyFileSync(path.join(ROOT, f), path.join(OUT, f)); // Google Search Console
 write("404.html", html({ kind: "listing", noindex: true, path: "/404", title: "Page not found | LearnFun", description: "This page does not exist.", schema: [ORG] },
   `<div class="lead yellow"><div class="wrap"><h1>This page is missing</h1><p class="intro">The address may have changed. Search above, or start again from the grades.</p><div class="actions"><a class="btn big ink" href="/#grades">Pick a grade</a></div></div></div>`));
-write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${["/", ...pages.map(p => p.path)].map(u => `<url><loc>${BASE + u}</loc></url>`).join("\n")}\n</urlset>\n`);
+write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${["/", "/classes/", ...COURSES.map(c => c.path), ...pages.map(p => p.path)].map(u => `<url><loc>${BASE + u}</loc></url>`).join("\n")}\n</urlset>\n`);
 write("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${BASE}/sitemap.xml\n`);
 write("site.webmanifest", JSON.stringify({ name: "LearnFun Apps", short_name: "LearnFun", start_url: "/", display: "standalone", background_color: "#FFD23F", theme_color: "#FFD23F", icons: [{ src: "/assets/icon-512.png", sizes: "512x512", type: "image/png" }] }));
-console.log(`Built ${pages.length + 1} pages for ${APPS.length} apps at ${BASE}`);
+console.log(`Built ${pages.length + COURSES.length + 2} pages for ${APPS.length} apps at ${BASE}`);
