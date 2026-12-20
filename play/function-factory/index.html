@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Function Factory! — Interactive Function, Table, Graph & Slope Lab</title>
+<link rel="canonical" href="https://learnfunlive.com/play/function-factory/">
+<meta name="description" content="Build functions from a rule: fill the table, plot the points and read the slope. A guided lesson and six quests, by LearnFun.">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tone.js for procedural musical & comic sound effects (no external audio URLs) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+  <!-- Playful Big Comic Display & Crisp Legible Body Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ink: #0f172a;
+      --sun: #fde047;
+      --sky: #38bdf8;
+      --rose: #fb7185;
+      --lime: #a3e635;
+      --violet: #a78bfa;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: #e0f2fe;
+      background-image:
+        radial-gradient(rgba(15, 23, 42, 0.06) 2px, transparent 2px),
+        linear-gradient(150deg, #bae6fd 0%, #fef9c3 52%, #fbcfe8 100%);
+      background-size: 22px 22px, 100% 100%;
+      color: var(--ink);
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-comic {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Bold Comic Panels & Chunky Tactile Buttons */
+    .comic-panel {
+      background: #ffffff;
+      border: 4px solid var(--ink);
+      border-radius: 28px;
+      box-shadow: 7px 7px 0 var(--ink);
+    }
+
+    .comic-card {
+      background: #ffffff;
+      border: 3.5px solid var(--ink);
+      border-radius: 22px;
+      box-shadow: 5px 5px 0 var(--ink);
+    }
+
+    .comic-btn {
+      font-family: 'Fredoka', sans-serif;
+      border: 3.5px solid var(--ink);
+      border-radius: 18px;
+      box-shadow: 0 6px 0 var(--ink);
+      transition: transform 0.1s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.1s ease, background-color 0.15s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .comic-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 0 var(--ink);
+    }
+
+    .comic-btn:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 var(--ink);
+    }
+
+    .comic-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .halftone {
+      background-image: radial-gradient(rgba(15, 23, 42, 0.055) 1.5px, transparent 1.5px);
+      background-size: 14px 14px;
+    }
+
+    /* Animations */
+    @keyframes popIn {
+      0% { transform: scale(0.45) rotate(-5deg); opacity: 0; }
+      70% { transform: scale(1.08) rotate(2deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    @keyframes gearSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes machineChug {
+      0%, 100% { transform: scale(1); }
+      30% { transform: scale(1.06, 0.94); }
+      60% { transform: scale(0.96, 1.05); }
+    }
+
+    @keyframes wobble {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px) rotate(-2deg); }
+      40% { transform: translateX(8px) rotate(2deg); }
+      60% { transform: translateX(-5px) rotate(-1deg); }
+      80% { transform: translateX(5px) rotate(1deg); }
+    }
+
+    @keyframes pulseRing {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7), 0 6px 0 var(--ink); }
+      50% { box-shadow: 0 0 22px 6px rgba(245, 158, 11, 0.9), 0 6px 0 var(--ink); }
+    }
+
+    @keyframes burstUp {
+      0% { transform: translate(-50%, -40%) scale(0.3) rotate(-12deg); opacity: 0; }
+      30% { transform: translate(-50%, -65%) scale(1.2) rotate(6deg); opacity: 1; }
+      100% { transform: translate(-50%, -145%) scale(1) rotate(-4deg); opacity: 0; }
+    }
+
+    .pop-in { animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+    .wobble { animation: wobble 0.42s ease-in-out; }
+    .gear-spin { animation: gearSpin 7s linear infinite; transform-origin: center; }
+    .machine-chug { animation: machineChug 0.45s ease-in-out; }
+    .glow-next { animation: pulseRing 1.5s infinite; }
+
+    .comic-burst {
+      position: fixed;
+      z-index: 90;
+      pointer-events: none;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 2.6rem;
+      color: #fde047;
+      -webkit-text-stroke: 2.5px #0f172a;
+      text-shadow: 4px 4px 0 #0f172a;
+      animation: burstUp 1.05s ease-out forwards;
+    }
+
+    /* Interactive SVG Grid Hit Targets */
+    .grid-hit { cursor: pointer; }
+    .grid-hit:hover circle.hover-halo { opacity: 0.55; }
+  </style>
+</head>
+<body class="p-3 sm:p-5 flex flex-col items-center">
+
+  <!-- ==================== TOP HUD HEADER ==================== -->
+  <header class="w-full max-w-6xl mb-4">
+    <div class="comic-card bg-white px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand -->
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-2xl bg-yellow-300 border-3 border-slate-900 flex items-center justify-center text-3xl shadow-[3px_3px_0_#0f172a] -rotate-6">
+          ⚙️
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="font-comic text-2xl sm:text-3xl font-bold leading-none text-slate-900">
+              Function Factory!
+            </h1>
+            <span class="px-2.5 py-0.5 rounded-full bg-violet-500 text-white border-2 border-slate-900 font-comic text-xs sm:text-sm uppercase tracking-wider">
+              Functions • Tables • Slopes
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm font-extrabold text-slate-500">
+            Guided Visual Lesson + Click-to-Plot Interactive Quests
+          </p>
+        </div>
+      </div>
+
+      <!-- Main Mode Switcher: Guided Step-by-Step vs Interactive Questions -->
+      <nav class="flex flex-wrap items-center gap-2" aria-label="Main Modes">
+        <button onclick="switchMainMode('guide')" id="tabGuide" class="px-4 py-2 rounded-xl border-2 border-slate-900 font-comic text-base font-bold transition">
+          🎓 Guided Lesson (4 Steps)
+        </button>
+        <button onclick="switchMainMode('practice')" id="tabPractice" class="px-4 py-2 rounded-xl border-2 border-slate-900 font-comic text-base font-bold transition">
+          🎯 Practice Quests (6)
+        </button>
+      </nav>
+
+      <!-- Score, Streak & Sound -->
+      <div class="flex items-center gap-2">
+        <div class="px-3 py-1.5 rounded-xl bg-lime-300 border-2 border-slate-900 font-comic text-lg font-bold flex items-center gap-1 shadow-[2px_2px_0_#0f172a]" title="Stars Earned">
+          <span>⭐</span><span id="scoreVal">0</span>
+        </div>
+        <div class="px-3 py-1.5 rounded-xl bg-orange-300 border-2 border-slate-900 font-comic text-lg font-bold flex items-center gap-1 shadow-[2px_2px_0_#0f172a]" title="Streak">
+          <span>🔥</span><span id="streakVal">0</span>
+        </div>
+        <button id="soundBtn" onclick="toggleSound()" class="w-11 h-11 rounded-xl bg-cyan-200 hover:bg-cyan-300 border-2 border-slate-900 text-xl flex items-center justify-center shadow-[2px_2px_0_#0f172a]" title="Toggle Sound">
+          🔊
+        </button>
+      </div>
+    </div>
+
+    <!-- Step / Quest Progress Pills Sub-Bar -->
+    <div id="subNavBar" class="mt-2.5 flex flex-wrap items-center justify-center gap-2">
+      <!-- Rendered dynamically by renderSubNav() -->
+    </div>
+  </header>
+
+  <!-- ==================== MAIN STAGE ==================== -->
+  <main class="w-full max-w-6xl flex-1 flex flex-col gap-4">
+
+    <!-- Inline Coach Strip (Gizmo the Gear-Bot — Zero Blocking Pop-Ups!) -->
+    <section id="coachBar" class="comic-card bg-white p-4 sm:p-5 flex flex-col sm:flex-row items-center gap-4 transition-colors duration-300">
+      <div id="mascotBox" class="shrink-0 w-20 h-20 rounded-2xl bg-violet-200 border-3 border-slate-900 shadow-[4px_4px_0_#0f172a] flex items-center justify-center">
+        <!-- Gizmo SVG injected via JS -->
+      </div>
+
+      <div class="flex-1 text-center sm:text-left">
+        <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-1">
+          <span class="px-3 py-0.5 rounded-full bg-yellow-300 border-2 border-slate-900 font-comic text-sm font-bold">
+            Gizmo the Gear-Bot 🤖
+          </span>
+          <span id="stageBadge" class="px-3 py-0.5 rounded-full bg-sky-200 border-2 border-slate-900 font-extrabold text-xs sm:text-sm uppercase">
+            Step 1 of 4
+          </span>
+        </div>
+        <p id="coachText" class="text-xl sm:text-2xl font-black text-slate-900 leading-snug">
+          Welcome to the Function Factory!
+        </p>
+      </div>
+
+      <div class="shrink-0 flex items-center gap-2">
+        <button id="nextBtn" onclick="handleNextAction()" class="hidden comic-btn bg-lime-400 hover:bg-lime-300 text-slate-900 text-xl sm:text-2xl font-bold px-6 py-4 flex items-center gap-2 glow-next pop-in">
+          <span id="nextBtnLabel">NEXT STEP</span> <span>➔</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Main Interactive Math Workspace -->
+    <section id="workspace" class="comic-panel halftone bg-white p-4 sm:p-6 min-h-[480px] flex flex-col justify-center">
+      <!-- Dynamically populated by renderWorkspace() -->
+    </section>
+
+  </main>
+
+  <!-- ==================== JAVASCRIPT ENGINE ==================== -->
+  <script>
+    /* =========================================================================
+       1. PROCEDURAL SOUND ENGINE (Tone.js — Playful Musical Notes & Boings)
+       ========================================================================= */
+    let soundOn = true;
+    let audioReady = false;
+    let synth = null;
+    let boing = null;
+
+    async function ensureAudio() {
+      if (!soundOn) return;
+      if (!audioReady) {
+        try {
+          await Tone.start();
+          synth = new Tone.PolySynth(Tone.Synth, {
+            oscillator: { type: 'triangle' },
+            envelope: { attack: 0.015, decay: 0.25, sustain: 0.1, release: 0.45 }
+          }).toDestination();
+          synth.volume.value = -8;
+
+          boing = new Tone.Synth({
+            oscillator: { type: 'sine' },
+            envelope: { attack: 0.01, decay: 0.18, sustain: 0, release: 0.14 }
+          }).toDestination();
+          boing.volume.value = -8;
+          audioReady = true;
+        } catch (e) {}
+      }
+    }
+
+    function playNote(idx = 0) {
+      if (!soundOn) return;
+      ensureAudio().then(() => {
+        if (!synth) return;
+        const notes = ['C4', 'D4', 'E4', 'G4', 'A4', 'C5', 'D5', 'E5', 'G5'];
+        synth.triggerAttackRelease(notes[Math.abs(idx) % notes.length], '16n');
+      });
+    }
+
+    function playWin() {
+      if (!soundOn) return;
+      ensureAudio().then(() => {
+        if (!synth) return;
+        const now = Tone.now();
+        ['C4', 'E4', 'G4', 'C5', 'E5'].forEach((n, i) => synth.triggerAttackRelease(n, '8n', now + i * 0.07));
+      });
+    }
+
+    function playBoing() {
+      if (!soundOn) return;
+      ensureAudio().then(() => {
+        if (!boing) return;
+        const now = Tone.now();
+        boing.triggerAttack('E3', now);
+        boing.frequency.exponentialRampToValueAtTime('A2', now + 0.18);
+        boing.triggerRelease(now + 0.22);
+      });
+    }
+
+    function toggleSound() {
+      soundOn = !soundOn;
+      document.getElementById('soundBtn').textContent = soundOn ? '🔊' : '🔇';
+      if (soundOn) playNote(4);
+    }
+
+    /* =========================================================================
+       2. COMIC MASCOT & CELEBRATION BURSTS
+       ========================================================================= */
+    const BURSTS = ['GENIUS!', 'AWESOME!', 'NAILED IT!', 'SLOPE STAR!', 'KABOOM!', 'SPOT ON!'];
+
+    function spawnBurst(word) {
+      const el = document.createElement('div');
+      el.className = 'comic-burst';
+      el.textContent = word || BURSTS[Math.floor(Math.random() * BURSTS.length)];
+      el.style.left = (35 + Math.random() * 30) + 'vw';
+      el.style.top = (36 + Math.random() * 14) + 'vh';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 1100);
+    }
+
+    function renderMascot(mood = 'happy') {
+      const box = document.getElementById('mascotBox');
+      const eyes = mood === 'win'
+        ? '<path d="M27 44 Q33 35 39 44" fill="none" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/><path d="M51 44 Q57 35 63 44" fill="none" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>'
+        : mood === 'oops'
+        ? '<circle cx="33" cy="43" r="6" fill="#fff" stroke="#0f172a" stroke-width="3"/><circle cx="33" cy="43" r="2.5" fill="#0f172a"/><circle cx="57" cy="43" r="4.5" fill="#fff" stroke="#0f172a" stroke-width="3"/><circle cx="57" cy="43" r="2" fill="#0f172a"/>'
+        : '<circle cx="33" cy="43" r="5" fill="#fff" stroke="#0f172a" stroke-width="3"/><circle cx="34" cy="43" r="2.2" fill="#0f172a"/><circle cx="57" cy="43" r="5" fill="#fff" stroke="#0f172a" stroke-width="3"/><circle cx="58" cy="43" r="2.2" fill="#0f172a"/>';
+
+      const mouth = mood === 'win'
+        ? '<path d="M33 56 Q45 69 57 56 Z" fill="#fb7185" stroke="#0f172a" stroke-width="3"/>'
+        : mood === 'oops'
+        ? '<path d="M35 60 Q45 53 55 60" fill="none" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/>'
+        : '<path d="M35 56 Q45 64 55 56" fill="none" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/>';
+
+      box.innerHTML = `
+        <svg viewBox="0 0 90 90" class="w-full h-full">
+          <!-- Antenna -->
+          <line x1="45" y1="10" x2="45" y2="23" stroke="#0f172a" stroke-width="4"/>
+          <circle cx="45" cy="9" r="6" fill="#fde047" stroke="#0f172a" stroke-width="3"/>
+          <!-- Ears -->
+          <rect x="8" y="38" width="9" height="18" rx="4" fill="#38bdf8" stroke="#0f172a" stroke-width="3"/>
+          <rect x="73" y="38" width="9" height="18" rx="4" fill="#38bdf8" stroke="#0f172a" stroke-width="3"/>
+          <!-- Robot Head -->
+          <rect x="16" y="22" width="58" height="54" rx="16" fill="#a78bfa" stroke="#0f172a" stroke-width="4"/>
+          <rect x="23" y="30" width="44" height="39" rx="10" fill="#fef9c3" stroke="#0f172a" stroke-width="3"/>
+          ${eyes}
+          ${mouth}
+        </svg>`;
+    }
+
+    function setCoach(mood, html, showNext = false, nextLabel = 'NEXT STEP') {
+      renderMascot(mood);
+      const bar = document.getElementById('coachBar');
+      document.getElementById('coachText').innerHTML = html;
+      bar.classList.remove('bg-white', 'bg-lime-100', 'bg-rose-100', 'wobble');
+      if (mood === 'win') bar.classList.add('bg-lime-100');
+      else if (mood === 'oops') {
+        bar.classList.add('bg-rose-100');
+        void bar.offsetWidth;
+        bar.classList.add('wobble');
+      } else bar.classList.add('bg-white');
+
+      const btn = document.getElementById('nextBtn');
+      document.getElementById('nextBtnLabel').textContent = nextLabel;
+      btn.classList.toggle('hidden', !showNext);
+    }
+
+    /* =========================================================================
+       3. CURRICULUM DATA: GUIDED LESSON + 6 INTERACTIVE PRACTICE QUESTS
+       ========================================================================= */
+    const GUIDE_RULE = {
+      eq: 'y = 2x + 1',
+      mNum: 2, mDen: 1, mText: '2', b: 1,
+      points: [
+        { x: 0, y: 1 },
+        { x: 1, y: 3 },
+        { x: 2, y: 5 },
+        { x: 3, y: 7 }
+      ]
+    };
+
+    const QUESTS = [
+      {
+        id: 1,
+        title: 'Quest 1: Double-Up Machine',
+        kind: 'rule_to_plot', // Fill table from rule -> Click-Plot points -> Pick Slope
+        eq: 'y = 2x',
+        ruleDesc: 'Multiply x by 2',
+        mNum: 2, mDen: 1, mText: '2', b: 0,
+        points: [
+          { x: 0, y: 0, given: true },
+          { x: 1, y: 2, given: false },
+          { x: 2, y: 4, given: false },
+          { x: 3, y: 6, given: false }
+        ],
+        tableChoices: [1, 2, 3, 4, 5, 6, 8],
+        finalQuestion: 'Look at your plotted line and Rise/Run triangle! What is the <b>Slope (m)</b> of <b>y = 2x</b>?',
+        finalChoices: ['1/2', '2', '3', '4'],
+        finalAnswer: '2'
+      },
+      {
+        id: 2,
+        title: 'Quest 2: Boost +3 Function',
+        kind: 'rule_to_plot',
+        eq: 'y = x + 3',
+        ruleDesc: 'Add 3 to x',
+        mNum: 1, mDen: 1, mText: '1', b: 3,
+        points: [
+          { x: 0, y: 3, given: true },
+          { x: 1, y: 4, given: false },
+          { x: 2, y: 5, given: false },
+          { x: 3, y: 6, given: false }
+        ],
+        tableChoices: [3, 4, 5, 6, 7, 8, 9],
+        finalQuestion: 'Awesome plot! What is the <b>Slope (m)</b> and <b>y-intercept (start at x = 0)</b>?',
+        finalChoices: ['m = 1, b = 3', 'm = 3, b = 1', 'm = 1, b = 0', 'm = 2, b = 3'],
+        finalAnswer: 'm = 1, b = 3'
+      },
+      {
+        id: 3,
+        title: 'Quest 3: Mystery Table → Graph & Rule',
+        kind: 'table_to_rule', // Table already given -> Click-Plot all points -> Discover Slope & Rule!
+        eq: 'y = 3x + 1',
+        ruleDesc: 'Mystery Rule!',
+        mNum: 3, mDen: 1, mText: '3', b: 1,
+        points: [
+          { x: 0, y: 1, given: true },
+          { x: 1, y: 4, given: true },
+          { x: 2, y: 7, given: true },
+          { x: 3, y: 10, given: true }
+        ],
+        finalQuestion: 'Look at the table jump (+3) and graph Rise/Run (+3 / +1)! Which <b>Function Rule</b> matches?',
+        finalChoices: ['y = 3x + 1', 'y = x + 3', 'y = 3x', 'y = 2x + 1'],
+        finalAnswer: 'y = 3x + 1'
+      },
+      {
+        id: 4,
+        title: 'Quest 4: Graph Detective → Table & Rule',
+        kind: 'graph_to_table', // Line is graphed -> Click glowing points on graph to fill table -> Pick Rule!
+        eq: 'y = 2x + 2',
+        ruleDesc: 'Read from Graph',
+        mNum: 2, mDen: 1, mText: '2', b: 2,
+        points: [
+          { x: 0, y: 2, given: false },
+          { x: 1, y: 4, given: false },
+          { x: 2, y: 6, given: false },
+          { x: 3, y: 8, given: false }
+        ],
+        finalQuestion: 'You extracted the whole table from the graph! Which <b>Function Rule</b> builds this line?',
+        finalChoices: ['y = 2x + 2', 'y = 2x + 1', 'y = x + 2', 'y = 4x'],
+        finalAnswer: 'y = 2x + 2'
+      },
+      {
+        id: 5,
+        title: 'Quest 5: Gentle Half-Slope Ramp',
+        kind: 'rule_to_plot',
+        eq: 'y = (1/2)x + 2',
+        ruleDesc: 'Take HALF of x, then add 2',
+        mNum: 1, mDen: 2, mText: '1/2', b: 2,
+        points: [
+          { x: 0, y: 2, given: true },
+          { x: 2, y: 3, given: false },
+          { x: 4, y: 4, given: false },
+          { x: 6, y: 5, given: false }
+        ],
+        tableChoices: [2, 3, 4, 5, 6, 7, 8],
+        finalQuestion: 'Look at the stair-step triangle: <b>Rise = +1</b> for every <b>Run = +2</b>! What is the <b>Slope (m)</b>?',
+        finalChoices: ['1/2', '2', '1/3', '3/2'],
+        finalAnswer: '1/2'
+      },
+      {
+        id: 6,
+        title: 'Quest 6: Downhill Negative Slope!',
+        kind: 'rule_to_plot',
+        eq: 'y = -2x + 8',
+        ruleDesc: 'Start at 8, subtract 2 for every +1 in x',
+        mNum: -2, mDen: 1, mText: '-2', b: 8,
+        points: [
+          { x: 0, y: 8, given: true },
+          { x: 1, y: 6, given: false },
+          { x: 2, y: 4, given: false },
+          { x: 3, y: 2, given: false }
+        ],
+        tableChoices: [0, 2, 4, 5, 6, 7, 8],
+        finalQuestion: 'Whoa—this ramp goes <b>DOWNHILL</b>! Rise is <b>−2</b> for Run <b>+1</b>. What is the <b>Slope (m)</b>?',
+        finalChoices: ['-2', '2', '-1/2', '-8'],
+        finalAnswer: '-2'
+      }
+    ];
+
+    /* =========================================================================
+       4. GLOBAL APPLICATION STATE
+       ========================================================================= */
+    const state = {
+      mainMode: 'guide', // 'guide' | 'practice'
+      score: 0,
+      streak: 0,
+
+      // Guided Lesson State (Steps 1..4)
+      guideStep: 1,
+      guideMachineRan: [],       // indices of GUIDE_RULE.points run through machine
+      guideLastAnim: null,       // { x, y } most recently run
+      guideJumpsRevealed: false, // Step 2 table jump arrows revealed
+      guideStep2Answered: false,
+      guidePlotted: [],          // indices plotted in Step 3
+      guideSlopeDrawn: false,    // Step 4 Rise/Run triangle toggled
+      guideStep4Answered: false,
+      guideWrongDot: null,       // { x, y } flash red briefly
+
+      // Practice Quests State
+      questIndex: 0,
+      completedQuests: new Set(),
+      qPhase: 'table',           // 'table' | 'plot' | 'inspect_graph' | 'quiz' | 'done'
+      qFilledRows: [],           // indices whose y value is filled in table
+      qActiveRow: 1,             // row index student is currently filling
+      qPlotted: [],              // indices plotted on coordinate grid
+      qWrongDot: null,
+      hoverCoord: null,          // { x, y } live hover tooltip on coordinate grid
+      rideProgress: 0,           // 0..1 cart animation along plotted line
+      riding: false
+    };
+
+    /* =========================================================================
+       5. MODE SWITCHING & NAVIGATION
+       ========================================================================= */
+    function switchMainMode(mode) {
+      playNote(2);
+      state.mainMode = mode;
+      if (mode === 'guide') {
+        loadGuideStep(state.guideStep);
+      } else {
+        loadQuest(state.questIndex);
+      }
+    }
+
+    function loadGuideStep(step) {
+      state.mainMode = 'guide';
+      state.guideStep = step;
+      state.guideWrongDot = null;
+      state.rideProgress = 0;
+      state.riding = false;
+
+      if (step === 1) {
+        document.getElementById('stageBadge').textContent = 'Lesson Step 1 of 4 • The Function Machine';
+        const done = state.guideMachineRan.length === GUIDE_RULE.points.length;
+        setCoach(
+          done ? 'win' : 'happy',
+          done
+            ? 'AWESOME! You fed every input into <b>y = 2x + 1</b> and built a complete <b>Function Table</b>!'
+            : 'A <b>Function</b> is a math rule machine! Tap each <b>Input (x)</b> button to drop it into <b>y = 2x + 1</b> and fill the table!',
+          done,
+          'Step 2: Table Pattern'
+        );
+      } else if (step === 2) {
+        document.getElementById('stageBadge').textContent = 'Lesson Step 2 of 4 • Table Pattern (Rate of Change)';
+        setCoach(
+          state.guideStep2Answered ? 'win' : 'happy',
+          state.guideStep2Answered
+            ? 'YES! When <b>x</b> jumps by <b>+1</b>, <b>y</b> ALWAYS jumps by <b>+2</b>! That steady jump is the <b>SLOPE</b>!'
+            : 'Look closely at our Function Table! Tap <b>Reveal Jump Arrows</b> to see how <b>x</b> and <b>y</b> change row-by-row!',
+          state.guideStep2Answered,
+          'Step 3: Click-Plot Graph'
+        );
+      } else if (step === 3) {
+        document.getElementById('stageBadge').textContent = 'Lesson Step 3 of 4 • Click-to-Plot on the Graph';
+        const allPlotted = state.guidePlotted.length === GUIDE_RULE.points.length;
+        if (allPlotted) {
+          setCoach('win', 'LOOK AT THAT STRAIGHT LINE! Every row in a linear function table forms a straight ramp on the graph!', true, 'Step 4: Discover Slope');
+        } else {
+          const nextPt = GUIDE_RULE.points[state.guidePlotted.length];
+          setCoach('happy', `Now turn the table into a graph! Click the dot at <span class="px-2.5 py-0.5 bg-yellow-300 rounded-xl border-2 border-slate-900">(${nextPt.x}, ${nextPt.y})</span> — go right <b>${nextPt.x}</b>, then UP <b>${nextPt.y}</b>!`, false);
+        }
+      } else if (step === 4) {
+        document.getElementById('stageBadge').textContent = 'Lesson Step 4 of 4 • The Golden Slope Connection';
+        setCoach(
+          state.guideStep4Answered ? 'win' : 'happy',
+          state.guideStep4Answered
+            ? 'YOU CRACKED THE CODE! Rule, Table, Graph, and Slope are <b>4 views of the EXACT same pattern</b>. Ready for Quests?'
+            : 'Tap <b>Draw Slope Steps</b> to see how the graph’s <b>Rise ÷ Run</b> matches the table’s <b>+2 jump</b> and the rule <b>y = 2x + 1</b>!',
+          state.guideStep4Answered,
+          '🚀 Start Practice Quests!'
+        );
+      }
+
+      renderTopTabs();
+      renderSubNav();
+      renderWorkspace();
+    }
+
+    function loadQuest(idx) {
+      state.mainMode = 'practice';
+      state.questIndex = idx;
+      const q = QUESTS[idx];
+      state.qWrongDot = null;
+      state.rideProgress = 0;
+      state.riding = false;
+
+      // Initialize quest sub-phases based on quest type
+      state.qFilledRows = [];
+      state.qPlotted = [];
+
+      if (q.kind === 'rule_to_plot') {
+        q.points.forEach((pt, i) => { if (pt.given) state.qFilledRows.push(i); });
+        state.qActiveRow = q.points.findIndex(pt => !pt.given);
+        state.qPhase = 'table';
+        document.getElementById('stageBadge').textContent = `${q.title} • Part 1: Fill Table`;
+        setCoach('happy', `Use the rule <span class="px-2.5 py-0.5 bg-yellow-300 rounded-xl border-2 border-slate-900">${q.eq}</span> (${q.ruleDesc}) to tap the missing <b>y</b> output for <b>x = ${q.points[state.qActiveRow].x}</b>!`, false);
+      } else if (q.kind === 'table_to_rule') {
+        state.qFilledRows = q.points.map((_, i) => i);
+        state.qPhase = 'plot';
+        document.getElementById('stageBadge').textContent = `${q.title} • Part 1: Click-Plot Table`;
+        const pt = q.points[0];
+        setCoach('happy', `A mystery function created this table! Click-to-plot <span class="px-2.5 py-0.5 bg-yellow-300 rounded-xl border-2 border-slate-900">(${pt.x}, ${pt.y})</span> on the coordinate grid first!`, false);
+      } else if (q.kind === 'graph_to_table') {
+        state.qPhase = 'inspect_graph';
+        document.getElementById('stageBadge').textContent = `${q.title} • Part 1: Click Graph Points`;
+        setCoach('happy', `Click each glowing <b>yellow dot</b> on the graphed line to copy its <b>(x, y)</b> coordinates into the Function Table!`, false);
+      }
+
+      renderTopTabs();
+      renderSubNav();
+      renderWorkspace();
+    }
+
+    function handleNextAction() {
+      playNote(5);
+      if (state.mainMode === 'guide') {
+        if (state.guideStep < 4) {
+          loadGuideStep(state.guideStep + 1);
+        } else {
+          loadQuest(0);
+        }
+      } else {
+        if (state.questIndex + 1 < QUESTS.length) {
+          loadQuest(state.questIndex + 1);
+        } else {
+          // Loop back to Quest 1 or celebrate mastery
+          spawnBurst('FACTORY MASTER!');
+          playWin();
+          loadQuest(0);
+        }
+      }
+    }
+
+    function renderTopTabs() {
+      const g = document.getElementById('tabGuide');
+      const p = document.getElementById('tabPractice');
+      if (state.mainMode === 'guide') {
+        g.className = 'px-4 py-2 rounded-xl border-2 border-slate-900 font-comic text-base font-bold bg-yellow-300 text-slate-900 shadow-[2px_2px_0_#0f172a]';
+        p.className = 'px-4 py-2 rounded-xl border-2 border-slate-900 font-comic text-base font-bold bg-slate-100 hover:bg-lime-100 text-slate-700';
+      } else {
+        g.className = 'px-4 py-2 rounded-xl border-2 border-slate-900 font-comic text-base font-bold bg-slate-100 hover:bg-yellow-100 text-slate-700';
+        p.className = 'px-4 py-2 rounded-xl border-2 border-slate-900 font-comic text-base font-bold bg-lime-300 text-slate-900 shadow-[2px_2px_0_#0f172a]';
+      }
+    }
+
+    function renderSubNav() {
+      const bar = document.getElementById('subNavBar');
+      if (state.mainMode === 'guide') {
+        const steps = [
+          { n: 1, label: '1. Function Machine ⚙️' },
+          { n: 2, label: '2. Table Jumps 📊' },
+          { n: 3, label: '3. Click-Plot Graph 📍' },
+          { n: 4, label: '4. Slope Connection 📐' }
+        ];
+        bar.innerHTML = steps.map(s => `
+          <button onclick="loadGuideStep(${s.n})" class="px-3.5 py-1.5 rounded-full border-2 border-slate-900 font-comic text-sm sm:text-base font-bold transition
+            ${state.guideStep === s.n ? 'bg-violet-400 text-white shadow-[2px_2px_0_#0f172a]' : 'bg-white hover:bg-violet-100 text-slate-800'}">
+            ${s.label}
+          </button>
+        `).join('');
+      } else {
+        bar.innerHTML = QUESTS.map((q, i) => {
+          const done = state.completedQuests.has(q.id);
+          const active = state.questIndex === i;
+          return `
+            <button onclick="loadQuest(${i})" class="px-3.5 py-1.5 rounded-full border-2 border-slate-900 font-comic text-sm sm:text-base font-bold transition
+              ${active ? 'bg-amber-300 text-slate-900 shadow-[2px_2px_0_#0f172a]' : done ? 'bg-lime-200 text-slate-900' : 'bg-white hover:bg-amber-100 text-slate-700'}">
+              ${done ? '✅ ' : ''}Q${q.id}
+            </button>
+          `;
+        }).join('');
+      }
+    }
+
+    function addStar() {
+      state.score++;
+      state.streak++;
+      document.getElementById('scoreVal').textContent = state.score;
+      document.getElementById('streakVal').textContent = state.streak;
+    }
+
+    function resetStreak() {
+      state.streak = 0;
+      document.getElementById('streakVal').textContent = 0;
+    }
+
+    /* =========================================================================
+       6. SHARED INTERACTIVE COORDINATE GRID SVG BUILDER (x: 0..6, y: 0..10)
+       ========================================================================= */
+    const SVG_W = 460, SVG_H = 440;
+    const PAD_L = 54, PAD_R = 28, PAD_T = 28, PAD_B = 52;
+    const PLOT_W = SVG_W - PAD_L - PAD_R;
+    const PLOT_H = SVG_H - PAD_T - PAD_B;
+    const MAX_X = 6, MAX_Y = 10;
+
+    function gxToPx(x) { return PAD_L + (x / MAX_X) * PLOT_W; }
+    function gyToPx(y) { return (SVG_H - PAD_B) - (y / MAX_Y) * PLOT_H; }
+
+    function buildCoordinateSvg(opts) {
+      /*
+        opts: {
+          plottedPoints: [{x,y}, ...],
+          showLine: boolean,
+          showSlopeSteps: boolean,
+          clickableGrid: boolean,
+          onDotClickFn: 'guidePlotClick' | 'questPlotClick',
+          wrongDot: {x,y} | null,
+          inspectablePoints: [{x,y,idx,collected}] | null, // for Quest 4 Graph Detective
+          highlightYInt: boolean,
+          cartProgress: number (0..1)
+        }
+      */
+      let s = '';
+
+      // 1. Vertical Grid Lines (x: 0..6)
+      for (let x = 0; x <= MAX_X; x++) {
+        const px = gxToPx(x);
+        s += `<line x1="${px}" y1="${PAD_T}" x2="${px}" y2="${SVG_H - PAD_B}" stroke="${x === 0 ? '#0f172a' : '#cbd5e1'}" stroke-width="${x === 0 ? 3.5 : 1.5}"/>`;
+        s += `<text x="${px}" y="${SVG_H - PAD_B + 22}" text-anchor="middle" font-family="Fredoka" font-size="15" font-weight="700" fill="#1e293b">${x}</text>`;
+      }
+
+      // 2. Horizontal Grid Lines (y: 0..10)
+      for (let y = 0; y <= MAX_Y; y++) {
+        const py = gyToPx(y);
+        s += `<line x1="${PAD_L}" y1="${py}" x2="${SVG_W - PAD_R}" y2="${py}" stroke="${y === 0 ? '#0f172a' : '#cbd5e1'}" stroke-width="${y === 0 ? 3.5 : 1.5}"/>`;
+        s += `<text x="${PAD_L - 14}" y="${py + 5}" text-anchor="end" font-family="Fredoka" font-size="14" font-weight="700" fill="#1e293b">${y}</text>`;
+      }
+
+      // Axis Titles
+      s += `<text x="${PAD_L + PLOT_W / 2}" y="${SVG_H - 8}" text-anchor="middle" font-family="Fredoka" font-size="15" font-weight="700" fill="#0284c7">INPUT x (RUN) ➔</text>`;
+      s += `<text x="16" y="${PAD_T + PLOT_H / 2}" text-anchor="middle" font-family="Fredoka" font-size="15" font-weight="700" fill="#e11d48" transform="rotate(-90 16 ${PAD_T + PLOT_H / 2})">OUTPUT y (RISE) ➔</text>`;
+
+      // 3. Connecting Line (if >= 2 plotted points or showLine is forced)
+      const pts = opts.plottedPoints || [];
+      if (opts.showLine && pts.length >= 2) {
+        const pStart = pts[0];
+        const pEnd = pts[pts.length - 1];
+        s += `<line x1="${gxToPx(pStart.x)}" y1="${gyToPx(pStart.y)}" x2="${gxToPx(pEnd.x)}" y2="${gyToPx(pEnd.y)}" stroke="#0f172a" stroke-width="9" stroke-linecap="round"/>`;
+        s += `<line x1="${gxToPx(pStart.x)}" y1="${gyToPx(pStart.y)}" x2="${gxToPx(pEnd.x)}" y2="${gyToPx(pEnd.y)}" stroke="#fb923c" stroke-width="5" stroke-linecap="round"/>`;
+      }
+
+      // 4. Visual Rise-over-Run Slope Stair-Steps!
+      if (opts.showSlopeSteps && pts.length >= 2) {
+        // Draw crisp stair-step triangle between point 0 and point 1 (and faint step between 1 and 2)
+        const pairsToDraw = Math.min(2, pts.length - 1);
+        for (let k = 0; k < pairsToDraw; k++) {
+          const a = pts[k], b = pts[k + 1];
+          const x1 = gxToPx(a.x), y1 = gyToPx(a.y);
+          const x2 = gxToPx(b.x), y2 = gyToPx(b.y);
+          const run = b.x - a.x;
+          const rise = b.y - a.y;
+
+          // Shaded right triangle
+          s += `<polygon points="${x1},${y1} ${x2},${y1} ${x2},${y2}" fill="rgba(250, 204, 21, 0.30)"/>`;
+          // RUN (Cyan horizontal dashed)
+          s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y1}" stroke="#0284c7" stroke-width="4.5" stroke-dasharray="7 5" stroke-linecap="round"/>`;
+          // RISE (Rose vertical dashed)
+          s += `<line x1="${x2}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#e11d48" stroke-width="4.5" stroke-dasharray="7 5" stroke-linecap="round"/>`;
+
+          // Labels on first triangle so it stays super clean & readable
+          if (k === 0) {
+            const runMidX = (x1 + x2) / 2;
+            const runLblY = rise >= 0 ? y1 + 20 : y1 - 10;
+            s += `<rect x="${runMidX - 33}" y="${runLblY - 14}" width="66" height="20" rx="7" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>`;
+            s += `<text x="${runMidX}" y="${runLblY}" text-anchor="middle" font-family="Fredoka" font-size="12.5" font-weight="700" fill="#0369a1">Run +${run}</text>`;
+
+            const riseMidY = (y1 + y2) / 2;
+            const riseLblX = Math.min(SVG_W - PAD_R - 36, x2 + 40);
+            s += `<rect x="${riseLblX - 36}" y="${riseMidY - 10}" width="72" height="20" rx="7" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/>`;
+            s += `<text x="${riseLblX}" y="${riseMidY + 4}" text-anchor="middle" font-family="Fredoka" font-size="12.5" font-weight="700" fill="#be123c">Rise ${rise >= 0 ? '+' + rise : rise}</text>`;
+          }
+        }
+      }
+
+      // 5. Clickable Lattice Grid Dots (for Click-to-Plot interactions!)
+      if (opts.clickableGrid) {
+        for (let gx = 0; gx <= MAX_X; gx++) {
+          for (let gy = 0; gy <= MAX_Y; gy++) {
+            const cx = gxToPx(gx), cy = gyToPx(gy);
+            s += `
+              <g class="grid-hit"
+                 onclick="${opts.onDotClickFn}(${gx}, ${gy})"
+                 onmouseenter="showHoverCoord(${gx}, ${gy})"
+                 onmouseleave="clearHoverCoord()">
+                <circle cx="${cx}" cy="${cy}" r="14" fill="transparent"/>
+                <circle class="hover-halo" cx="${cx}" cy="${cy}" r="9" fill="#8b5cf6" opacity="0"/>
+              </g>`;
+          }
+        }
+      }
+
+      // 6. Inspectable Glowing Dots (for Quest 4 Graph Detective)
+      if (opts.inspectablePoints) {
+        opts.inspectablePoints.forEach(pt => {
+          const cx = gxToPx(pt.x), cy = gyToPx(pt.y);
+          s += `
+            <g class="grid-hit" onclick="questInspectGraphPoint(${pt.idx})">
+              <circle cx="${cx}" cy="${cy}" r="18" fill="transparent"/>
+              <circle cx="${cx}" cy="${cy}" r="${pt.collected ? 10 : 12}" fill="${pt.collected ? '#84cc16' : '#fde047'}" stroke="#0f172a" stroke-width="3.5"/>
+              ${pt.collected
+                ? `<text x="${cx}" y="${cy - 15}" text-anchor="middle" font-family="Fredoka" font-size="13" font-weight="700" fill="#0f172a">(${pt.x}, ${pt.y})</text>`
+                : `<text x="${cx}" y="${cy + 5}" text-anchor="middle" font-family="Fredoka" font-size="14" font-weight="700" fill="#0f172a">?</text>`}
+            </g>`;
+        });
+      }
+
+      // 7. Wrong-Click Flash Feedback Dot
+      if (opts.wrongDot) {
+        const wx = gxToPx(opts.wrongDot.x), wy = gyToPx(opts.wrongDot.y);
+        s += `<circle cx="${wx}" cy="${wy}" r="12" fill="#fb7185" stroke="#0f172a" stroke-width="3"/>`;
+        s += `<text x="${wx}" y="${wy + 5}" text-anchor="middle" font-family="Fredoka" font-size="14" font-weight="700" fill="#ffffff">✕</text>`;
+      }
+
+      // 8. Plotted Success Points
+      if (!opts.inspectablePoints) {
+        pts.forEach(pt => {
+          const cx = gxToPx(pt.x), cy = gyToPx(pt.y);
+          const isYInt = opts.highlightYInt && pt.x === 0;
+          s += `<circle cx="${cx}" cy="${cy}" r="${isYInt ? 13 : 9.5}" fill="${isYInt ? '#fde047' : '#84cc16'}" stroke="#0f172a" stroke-width="3.5"/>`;
+          s += `<text x="${cx + (pt.x === 0 ? 28 : 0)}" y="${cy - 14}" text-anchor="middle" font-family="Fredoka" font-size="13.5" font-weight="700" fill="#0f172a">(${pt.x}, ${pt.y})</text>`;
+        });
+      }
+
+      // 9. Animated Coaster Cart Zipping Along Completed Line!
+      if (opts.cartProgress > 0 && pts.length >= 2) {
+        const p0 = pts[0], pN = pts[pts.length - 1];
+        const t = opts.cartProgress;
+        const cx = gxToPx(p0.x) + (gxToPx(pN.x) - gxToPx(p0.x)) * t;
+        const cy = gyToPx(p0.y) + (gyToPx(pN.y) - gyToPx(p0.y)) * t;
+        const deg = Math.atan2(gyToPx(pN.y) - gyToPx(p0.y), gxToPx(pN.x) - gxToPx(p0.x)) * (180 / Math.PI);
+        s += `<g transform="translate(${cx}, ${cy - 14}) rotate(${deg})"><text x="0" y="0" text-anchor="middle" font-size="28">🎢</text></g>`;
+      }
+
+      return `
+        <div class="w-full max-w-[490px] mx-auto comic-card bg-sky-50 p-2 sm:p-3 relative">
+          <div id="hoverCoordBadge" class="absolute top-3 right-3 px-3 py-1 rounded-full bg-slate-900 text-yellow-300 font-comic text-sm font-bold pointer-events-none opacity-0 transition-opacity">
+            (0, 0)
+          </div>
+          <svg viewBox="0 0 ${SVG_W} ${SVG_H}" class="w-full h-auto block select-none">
+            ${s}
+          </svg>
+        </div>`;
+    }
+
+    function showHoverCoord(x, y) {
+      const badge = document.getElementById('hoverCoordBadge');
+      if (badge) {
+        badge.textContent = `Tap: (${x}, ${y})`;
+        badge.classList.remove('opacity-0');
+      }
+    }
+    function clearHoverCoord() {
+      const badge = document.getElementById('hoverCoordBadge');
+      if (badge) badge.classList.add('opacity-0');
+    }
+
+    function animateCartRide(onDone) {
+      state.riding = true;
+      const start = performance.now();
+      const duration = 650;
+      function frame(now) {
+        state.rideProgress = Math.min(1, (now - start) / duration);
+        renderWorkspace();
+        if (state.rideProgress < 1) requestAnimationFrame(frame);
+        else {
+          state.riding = false;
+          if (onDone) onDone();
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+
+    /* =========================================================================
+       7. MAIN WORKSPACE ROUTER
+       ========================================================================= */
+    function renderWorkspace() {
+      if (state.mainMode === 'guide') {
+        if (state.guideStep === 1) renderGuideStep1();
+        else if (state.guideStep === 2) renderGuideStep2();
+        else if (state.guideStep === 3) renderGuideStep3();
+        else renderGuideStep4();
+      } else {
+        renderQuestWorkspace();
+      }
+    }
+
+    /* =========================================================================
+       8. GUIDED LESSON — STEP 1: INTERACTIVE FUNCTION MACHINE
+       ========================================================================= */
+    function renderGuideStep1() {
+      const ws = document.getElementById('workspace');
+      const last = state.guideLastAnim;
+
+      const inputBtns = GUIDE_RULE.points.map((pt, idx) => {
+        const ran = state.guideMachineRan.includes(idx);
+        return `
+          <button onclick="runGuideMachine(${idx})" class="comic-btn px-5 py-3 text-2xl font-bold flex items-center gap-2
+            ${ran ? 'bg-lime-300 text-slate-900' : 'bg-sky-300 hover:bg-sky-200 text-slate-900'}">
+            <span>x = ${pt.x}</span>
+            <span class="text-base">${ran ? '✅' : '⬇'}</span>
+          </button>`;
+      }).join('');
+
+      const tableRows = GUIDE_RULE.points.map((pt, idx) => {
+        const ran = state.guideMachineRan.includes(idx);
+        return `
+          <tr class="${ran ? 'bg-lime-50' : 'bg-slate-50'} border-b-2 border-slate-900 text-center">
+            <td class="py-3 font-comic text-2xl font-bold text-sky-700">${pt.x}</td>
+            <td class="py-3 font-bold text-base text-slate-500">${ran ? `2(${pt.x}) + 1` : '—'}</td>
+            <td class="py-3 font-comic text-3xl font-bold ${ran ? 'text-rose-600 pop-in' : 'text-slate-300'}">${ran ? pt.y : '?'}</td>
+            <td class="py-3 font-comic text-xl font-bold ${ran ? 'text-slate-900' : 'text-slate-300'}">${ran ? `(${pt.x}, ${pt.y})` : '(?, ?)'}</td>
+          </tr>`;
+      }).join('');
+
+      ws.innerHTML = `
+        <div class="grid lg:grid-cols-12 gap-6 items-center">
+          <!-- LEFT: Interactive Animated Function Machine -->
+          <div class="lg:col-span-6 flex flex-col items-center gap-4">
+            <div class="text-center">
+              <div class="text-xs font-black uppercase tracking-widest text-violet-600 mb-2">Tap Every Input Button to Drop Into the Machine!</div>
+              <div class="flex flex-wrap justify-center gap-2.5">${inputBtns}</div>
+            </div>
+
+            <!-- Visual Cartoon Function Machine Box -->
+            <div id="machineBox" class="w-full max-w-md comic-card bg-gradient-to-b from-violet-500 to-indigo-600 p-5 text-white text-center relative ${last ? 'machine-chug' : ''}">
+              <div class="inline-block px-4 py-1 rounded-full bg-yellow-300 text-slate-900 border-2 border-slate-900 font-comic text-lg font-bold mb-3">
+                FUNCTION RULE: y = 2x + 1
+              </div>
+
+              <!-- Spinning Gears + Live Calculation Display -->
+              <div class="bg-slate-900 rounded-2xl border-3 border-white/30 p-4 flex flex-col items-center gap-2">
+                <div class="flex items-center justify-center gap-3 text-3xl">
+                  <span class="inline-block gear-spin">⚙️</span>
+                  <span class="font-comic text-2xl sm:text-3xl text-yellow-300">Multiply by 2, then + 1</span>
+                  <span class="inline-block gear-spin">⚙️</span>
+                </div>
+
+                ${last ? `
+                  <div class="pop-in mt-2 px-5 py-2 rounded-xl bg-white text-slate-900 border-2 border-yellow-300 font-comic text-2xl sm:text-3xl font-bold">
+                    2 × <span class="text-sky-600">${last.x}</span> + 1 = <span class="text-rose-600">${last.y}</span>!
+                  </div>
+                ` : `
+                  <div class="mt-2 text-slate-300 font-bold text-lg">Waiting for an Input (x)... Tap a blue button above!</div>
+                `}
+              </div>
+
+              <!-- Output Chute -->
+              <div class="mt-3 flex items-center justify-center gap-3">
+                <span class="font-comic text-lg text-violet-100">OUTPUT CHUTE ➔</span>
+                <span class="px-5 py-1.5 rounded-2xl bg-rose-400 border-3 border-slate-900 font-comic text-3xl font-bold text-white shadow-[3px_3px_0_#0f172a]">
+                  y = ${last ? last.y : '?'}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT: Live Auto-Filling Function Table -->
+          <div class="lg:col-span-6 flex flex-col gap-3">
+            <div class="comic-card overflow-hidden">
+              <div class="bg-slate-900 text-white px-4 py-3 flex items-center justify-between">
+                <span class="font-comic text-2xl font-bold text-yellow-300">📊 Live Function Table</span>
+                <span class="text-sm font-extrabold text-sky-300">${state.guideMachineRan.length} / 4 Filled</span>
+              </div>
+              <table class="w-full border-collapse">
+                <thead>
+                  <tr class="bg-sky-100 border-b-3 border-slate-900 font-comic text-lg">
+                    <th class="py-2.5 text-sky-800">Input (x)</th>
+                    <th class="py-2.5 text-slate-700">Rule: 2x + 1</th>
+                    <th class="py-2.5 text-rose-700">Output (y)</th>
+                    <th class="py-2.5 text-slate-900">Point (x, y)</th>
+                  </tr>
+                </thead>
+                <tbody>${tableRows}</tbody>
+              </table>
+            </div>
+            <p class="text-center text-sm sm:text-base font-extrabold text-slate-600">
+              💡 Every Input <b>x</b> produces <b>EXACTLY ONE</b> Output <b>y</b> — that's what makes it a <b>Function</b>!
+            </p>
+          </div>
+        </div>
+      `;
+    }
+
+    function runGuideMachine(idx) {
+      const pt = GUIDE_RULE.points[idx];
+      if (!state.guideMachineRan.includes(idx)) {
+        state.guideMachineRan.push(idx);
+      }
+      state.guideLastAnim = pt;
+      playNote(idx + 2);
+
+      if (state.guideMachineRan.length === GUIDE_RULE.points.length) {
+        playWin();
+        spawnBurst('TABLE BUILT!');
+        addStar();
+        loadGuideStep(1);
+      } else {
+        renderGuideStep1();
+      }
+    }
+
+    /* =========================================================================
+       9. GUIDED LESSON — STEP 2: DISCOVERING TABLE PATTERNS (Δx & Δy)
+       ========================================================================= */
+    function renderGuideStep2() {
+      const ws = document.getElementById('workspace');
+      const rev = state.guideJumpsRevealed;
+
+      const rowsHtml = GUIDE_RULE.points.map((pt, i) => `
+        <div class="grid grid-cols-12 items-center gap-2">
+          <!-- Left x Jump Pill -->
+          <div class="col-span-3 flex justify-end">
+            ${i > 0 && rev ? `<span class="pop-in px-2.5 py-1 rounded-full bg-sky-200 border-2 border-slate-900 font-comic text-base font-bold text-sky-900">⤵ +1</span>` : ''}
+          </div>
+          <!-- Table Row Pair -->
+          <div class="col-span-6 comic-card px-4 py-3 bg-white flex items-center justify-around">
+            <span class="font-comic text-3xl font-bold text-sky-600">x = ${pt.x}</span>
+            <span class="font-comic text-2xl text-slate-400">➔</span>
+            <span class="font-comic text-3xl font-bold text-rose-600">y = ${pt.y}</span>
+          </div>
+          <!-- Right y Jump Pill -->
+          <div class="col-span-3 flex justify-start">
+            ${i > 0 && rev ? `<span class="pop-in px-2.5 py-1 rounded-full bg-rose-200 border-2 border-slate-900 font-comic text-base font-bold text-rose-900">⤵ +2</span>` : ''}
+          </div>
+        </div>
+      `).join('');
+
+      ws.innerHTML = `
+        <div class="grid lg:grid-cols-12 gap-6 items-center">
+          <!-- LEFT: Interactive Table with Revealable Jump Arrows -->
+          <div class="lg:col-span-7 flex flex-col gap-3">
+            <div class="text-center font-comic text-2xl font-bold text-slate-900">
+              Table for <span class="px-3 py-0.5 bg-yellow-300 rounded-xl border-2 border-slate-900">y = 2x + 1</span>
+            </div>
+            <div class="flex flex-col gap-2.5">${rowsHtml}</div>
+            <div class="text-center mt-2">
+              <button onclick="revealGuideJumps()" class="comic-btn ${rev ? 'bg-lime-300' : 'bg-violet-400 text-white'} text-2xl font-bold px-8 py-4">
+                ${rev ? '✅ Jump Arrows Revealed!' : '🔍 Tap to Reveal Jump Arrows!'}
+              </button>
+            </div>
+          </div>
+
+          <!-- RIGHT: Interactive Pattern Check -->
+          <div class="lg:col-span-5 flex flex-col gap-4">
+            <div class="comic-card p-5 bg-amber-50 text-center">
+              <div class="text-xs font-black uppercase tracking-widest text-amber-700">Quick Table Check</div>
+              <p class="font-comic text-2xl font-bold text-slate-900 mt-2">
+                Every time <b>x</b> goes up by <span class="text-sky-600">+1</span>, how much does <b>y</b> jump?
+              </p>
+              <div class="grid grid-cols-3 gap-3 mt-4">
+                ${['+1', '+2', '+3'].map(ch => `
+                  <button onclick="checkGuideStep2('${ch}')" class="comic-btn ${state.guideStep2Answered && ch === '+2' ? 'bg-lime-400' : 'bg-white hover:bg-yellow-200'} py-4 text-3xl font-bold">
+                    ${ch}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            ${state.guideStep2Answered ? `
+              <div class="pop-in comic-card p-4 bg-slate-900 text-white text-center">
+                <div class="text-xs font-extrabold uppercase text-yellow-300">Secret Math Connection!</div>
+                <div class="font-comic text-2xl mt-1">
+                  y = <span class="px-2 bg-rose-500 rounded-lg">2</span>x + 1 &nbsp;↔&nbsp; Table jumps by <span class="px-2 bg-rose-500 rounded-lg">+2</span>!
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function revealGuideJumps() {
+      state.guideJumpsRevealed = true;
+      playNote(5);
+      renderGuideStep2();
+    }
+
+    function checkGuideStep2(ans) {
+      if (ans === '+2') {
+        state.guideJumpsRevealed = true;
+        if (!state.guideStep2Answered) {
+          state.guideStep2Answered = true;
+          addStar();
+        }
+        playWin();
+        spawnBurst('PATTERN FOUND!');
+        loadGuideStep(2);
+      } else {
+        resetStreak();
+        playBoing();
+        setCoach('oops', `Look at the y column: <b>1 ➔ 3 ➔ 5 ➔ 7</b>. How much do you add each step? Tap <b>Reveal Jump Arrows</b>!`, false);
+      }
+    }
+
+    /* =========================================================================
+       10. GUIDED LESSON — STEP 3: CLICK-TO-PLOT ON THE COORDINATE GRID
+       ========================================================================= */
+    function renderGuideStep3() {
+      const ws = document.getElementById('workspace');
+      const plottedPts = state.guidePlotted.map(i => GUIDE_RULE.points[i]);
+      const allPlotted = state.guidePlotted.length === GUIDE_RULE.points.length;
+
+      const listHtml = GUIDE_RULE.points.map((pt, i) => {
+        const done = state.guidePlotted.includes(i);
+        const isNext = i === state.guidePlotted.length;
+        return `
+          <div class="comic-card px-4 py-3 flex items-center justify-between transition
+            ${done ? 'bg-lime-100' : isNext ? 'bg-yellow-200 scale-[1.03]' : 'bg-white opacity-60'}">
+            <div class="font-comic text-2xl font-bold text-slate-900">
+              (${pt.x}, ${pt.y})
+            </div>
+            <div class="text-sm sm:text-base font-extrabold text-slate-700">
+              Right <b>${pt.x}</b>, Up <b>${pt.y}</b>
+            </div>
+            <span class="text-2xl">${done ? '✅' : isNext ? '👈 Plot!' : '⏳'}</span>
+          </div>`;
+      }).join('');
+
+      ws.innerHTML = `
+        <div class="grid lg:grid-cols-12 gap-6 items-center">
+          <!-- LEFT: Table Checklist -->
+          <div class="lg:col-span-5 flex flex-col gap-3">
+            <div class="comic-card p-4 bg-slate-900 text-white text-center">
+              <div class="text-xs font-extrabold uppercase text-yellow-300">Click-Plot Checklist</div>
+              <div class="font-comic text-3xl font-bold">y = 2x + 1</div>
+              <div class="text-sm font-bold text-sky-300 mt-1">${state.guidePlotted.length} of 4 Points Plotted</div>
+            </div>
+            ${listHtml}
+          </div>
+
+          <!-- RIGHT: Interactive Click-to-Plot Graph -->
+          <div class="lg:col-span-7 flex flex-col items-center">
+            ${buildCoordinateSvg({
+              plottedPoints: plottedPts,
+              showLine: plottedPts.length >= 2,
+              showSlopeSteps: false,
+              clickableGrid: !allPlotted,
+              onDotClickFn: 'guidePlotClick',
+              wrongDot: state.guideWrongDot,
+              cartProgress: state.rideProgress
+            })}
+            <p class="text-sm sm:text-base font-extrabold text-slate-600 mt-2 text-center">
+              💡 Click directly on the grid intersections to plot each point from the table!
+            </p>
+          </div>
+        </div>
+      `;
+    }
+
+    function guidePlotClick(gx, gy) {
+      const nextIdx = state.guidePlotted.length;
+      if (nextIdx >= GUIDE_RULE.points.length) return;
+      const target = GUIDE_RULE.points[nextIdx];
+
+      if (gx === target.x && gy === target.y) {
+        state.guideWrongDot = null;
+        state.guidePlotted.push(nextIdx);
+        playNote(nextIdx + 3);
+
+        if (state.guidePlotted.length === GUIDE_RULE.points.length) {
+          addStar();
+          animateCartRide(() => {
+            playWin();
+            spawnBurst('STRAIGHT LINE!');
+            loadGuideStep(3);
+          });
+        } else {
+          loadGuideStep(3);
+        }
+      } else {
+        state.guideWrongDot = { x: gx, y: gy };
+        resetStreak();
+        playBoing();
+        setCoach('oops', `You clicked <b>(${gx}, ${gy})</b>! We want <span class="px-2 py-0.5 bg-yellow-300 rounded-lg border-2 border-slate-900">(${target.x}, ${target.y})</span> — go right to <b>x = ${target.x}</b> and UP to <b>y = ${target.y}</b>!`, false);
+        renderGuideStep3();
+      }
+    }
+
+    /* =========================================================================
+       11. GUIDED LESSON — STEP 4: THE GOLDEN SLOPE CONNECTION
+       ========================================================================= */
+    function renderGuideStep4() {
+      const ws = document.getElementById('workspace');
+
+      ws.innerHTML = `
+        <div class="grid lg:grid-cols-12 gap-6 items-center">
+          <!-- LEFT: Interactive Plotted Graph with Slope Stair-Steps -->
+          <div class="lg:col-span-7 flex flex-col items-center gap-3">
+            ${buildCoordinateSvg({
+              plottedPoints: GUIDE_RULE.points,
+              showLine: true,
+              showSlopeSteps: state.guideSlopeDrawn,
+              clickableGrid: false,
+              highlightYInt: state.guideStep4Answered,
+              cartProgress: 0
+            })}
+            <button onclick="toggleGuideSlopeSteps()" class="comic-btn ${state.guideSlopeDrawn ? 'bg-lime-300' : 'bg-rose-400 text-white'} text-xl sm:text-2xl font-bold px-8 py-3">
+              ${state.guideSlopeDrawn ? '✅ Slope Stair-Steps Shown!' : '📐 Tap to Draw Rise & Run Steps!'}
+            </button>
+          </div>
+
+          <!-- RIGHT: The 3-Way Connection Cards + Final Mastery Check -->
+          <div class="lg:col-span-5 flex flex-col gap-3">
+            <div class="comic-card p-4 bg-slate-900 text-white">
+              <div class="text-xs font-extrabold uppercase text-yellow-300 text-center mb-2">The Big 3-Way Slope Connection</div>
+              <div class="space-y-2 text-base sm:text-lg font-bold">
+                <div class="p-2 rounded-xl bg-slate-800 flex justify-between">
+                  <span>1. Rule:</span>
+                  <span class="font-comic text-yellow-300">y = <u class="text-rose-400">2</u>x + <u class="text-sky-300">1</u></span>
+                </div>
+                <div class="p-2 rounded-xl bg-slate-800 flex justify-between">
+                  <span>2. Table Jump:</span>
+                  <span class="font-comic text-rose-400">+2 in y per +1 in x</span>
+                </div>
+                <div class="p-2 rounded-xl bg-slate-800 flex justify-between">
+                  <span>3. Graph Slope:</span>
+                  <span class="font-comic text-lime-300">Rise (+2) / Run (+1) = 2</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Final Guided Tap Check (y-intercept!) -->
+            <div class="comic-card p-4 bg-amber-50 text-center">
+              <div class="text-xs font-black uppercase text-amber-700">Final Lesson Check</div>
+              <p class="font-comic text-xl font-bold text-slate-900 mt-1">
+                In <b>y = 2x + 1</b>, where does the line START on the y-axis (when x = 0)?
+              </p>
+              <div class="grid grid-cols-3 gap-2.5 mt-3">
+                ${['(0, 0)', '(0, 1)', '(0, 2)'].map(ch => `
+                  <button onclick="checkGuideStep4('${ch}')" class="comic-btn ${state.guideStep4Answered && ch === '(0, 1)' ? 'bg-lime-400' : 'bg-white hover:bg-yellow-200'} py-3 text-xl font-bold">
+                    ${ch}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleGuideSlopeSteps() {
+      state.guideSlopeDrawn = true;
+      playNote(6);
+      renderGuideStep4();
+    }
+
+    function checkGuideStep4(ans) {
+      if (ans === '(0, 1)') {
+        state.guideSlopeDrawn = true;
+        if (!state.guideStep4Answered) {
+          state.guideStep4Answered = true;
+          addStar();
+        }
+        playWin();
+        spawnBurst('LESSON COMPLETE!');
+        loadGuideStep(4);
+      } else {
+        resetStreak();
+        playBoing();
+        setCoach('oops', `Look at the vertical y-axis where <b>x = 0</b>: the dot sits at <b>(0, 1)</b> — that's the <b>+1</b> in y = 2x + 1!`, false);
+      }
+    }
+
+    /* =========================================================================
+       12. PRACTICE QUESTS WORKSPACE (Interactive Table + Click-Plot + Slope Quiz)
+       ========================================================================= */
+    function renderQuestWorkspace() {
+      const ws = document.getElementById('workspace');
+      const q = QUESTS[state.questIndex];
+
+      // Determine which points should be rendered on the coordinate grid
+      let graphPlotted = [];
+      let inspectable = null;
+      let showLine = false;
+      let showSlope = false;
+      let clickableGrid = false;
+
+      if (q.kind === 'graph_to_table') {
+        // Line is always shown; points are glowing clickable dots to extract table
+        graphPlotted = q.points;
+        showLine = true;
+        showSlope = (state.qPhase === 'quiz' || state.qPhase === 'done');
+        inspectable = q.points.map((pt, idx) => ({
+          x: pt.x, y: pt.y, idx,
+          collected: state.qFilledRows.includes(idx)
+        }));
+      } else {
+        graphPlotted = state.qPlotted.map(i => q.points[i]);
+        showLine = graphPlotted.length >= 2;
+        showSlope = (state.qPhase === 'quiz' || state.qPhase === 'done');
+        clickableGrid = (state.qPhase === 'plot');
+      }
+
+      // Build Interactive Function Table HTML
+      const tableRowsHtml = q.points.map((pt, idx) => {
+        const filled = state.qFilledRows.includes(idx);
+        const plotted = state.qPlotted.includes(idx);
+        const isFillingThis = (state.qPhase === 'table' && state.qActiveRow === idx);
+        const isPlottingThis = (state.qPhase === 'plot' && idx === state.qPlotted.length);
+
+        return `
+          <tr class="border-b-2 border-slate-900 text-center transition
+            ${isFillingThis || isPlottingThis ? 'bg-yellow-200' : filled ? 'bg-lime-50' : 'bg-white'}">
+            <td class="py-2.5 font-comic text-2xl font-bold text-sky-700">${pt.x}</td>
+            <td class="py-2.5 font-comic text-2xl font-bold ${filled ? 'text-rose-600' : 'text-slate-400'}">
+              ${filled ? pt.y : (isFillingThis ? '❓' : '—')}
+            </td>
+            <td class="py-2.5 font-comic text-lg font-bold text-slate-800">
+              ${filled ? `(${pt.x}, ${pt.y})` : '—'}
+            </td>
+            <td class="py-2.5 text-xl">
+              ${q.kind === 'graph_to_table'
+                ? (filled ? '✅' : '👈 Click graph')
+                : (plotted ? '📍' : isPlottingThis ? '👈 Plot!' : filled ? '✅' : '⏳')}
+            </td>
+          </tr>`;
+      }).join('');
+
+      // Dynamic Right/Left Action Panel depending on Quest Phase
+      let actionPanel = '';
+
+      if (state.qPhase === 'table') {
+        const curX = q.points[state.qActiveRow].x;
+        actionPanel = `
+          <div class="comic-card p-4 bg-amber-50 text-center">
+            <div class="text-xs font-black uppercase text-amber-700">Step 1: Fill the Table</div>
+            <div class="font-comic text-2xl font-bold text-slate-900 mt-1">
+              Plug <span class="text-sky-600">x = ${curX}</span> into <span class="px-2 bg-yellow-300 rounded-lg border-2 border-slate-900">${q.eq}</span>:
+            </div>
+            <div class="flex flex-wrap justify-center gap-2.5 mt-3">
+              ${q.tableChoices.map(num => `
+                <button onclick="questPickTableVal(${num})" class="comic-btn bg-white hover:bg-yellow-300 w-14 h-14 text-2xl font-bold">
+                  ${num}
+                </button>
+              `).join('')}
+            </div>
+          </div>`;
+      } else if (state.qPhase === 'plot') {
+        const nextPt = q.points[state.qPlotted.length];
+        actionPanel = `
+          <div class="comic-card p-4 bg-violet-100 text-center">
+            <div class="text-xs font-black uppercase text-violet-700">Click-to-Plot on the Grid!</div>
+            <div class="font-comic text-3xl font-bold text-slate-900 mt-1">
+              Plot (${nextPt.x}, ${nextPt.y})
+            </div>
+            <p class="text-sm font-extrabold text-slate-700 mt-1">
+              Go right to <b>x = ${nextPt.x}</b>, then UP to <b>y = ${nextPt.y}</b> and tap!
+            </p>
+          </div>`;
+      } else if (state.qPhase === 'inspect_graph') {
+        actionPanel = `
+          <div class="comic-card p-4 bg-sky-100 text-center">
+            <div class="text-xs font-black uppercase text-sky-800">Graph Detective Mode</div>
+            <div class="font-comic text-2xl font-bold text-slate-900 mt-1">
+              Click all 4 glowing yellow <b>?</b> dots on the line!
+            </div>
+            <div class="text-base font-extrabold text-slate-700 mt-1">
+              Collected: <b>${state.qFilledRows.length} / 4</b> points
+            </div>
+          </div>`;
+      } else if (state.qPhase === 'quiz' || state.qPhase === 'done') {
+        actionPanel = `
+          <div class="pop-in comic-card p-4 ${state.qPhase === 'done' ? 'bg-lime-100' : 'bg-rose-50'} text-center">
+            <div class="text-xs font-black uppercase text-rose-700">Final Slope &amp; Function Check</div>
+            <p class="font-comic text-xl font-bold text-slate-900 mt-1">${q.finalQuestion}</p>
+            <div class="grid grid-cols-2 gap-2.5 mt-3">
+              ${q.finalChoices.map(ch => `
+                <button onclick="questCheckFinal('${ch}')" ${state.qPhase === 'done' ? 'disabled' : ''} class="comic-btn ${state.qPhase === 'done' && ch === q.finalAnswer ? 'bg-lime-400' : 'bg-white hover:bg-yellow-200'} py-3.5 text-xl sm:text-2xl font-bold">
+                  ${ch}
+                </button>
+              `).join('')}
+            </div>
+          </div>`;
+      }
+
+      ws.innerHTML = `
+        <div class="grid lg:grid-cols-12 gap-6 items-center">
+          <!-- LEFT: Rule Banner + Function Table + Active Interaction Controls -->
+          <div class="lg:col-span-5 flex flex-col gap-4">
+            <div class="comic-card p-3.5 bg-slate-900 text-white flex items-center justify-between">
+              <div>
+                <div class="text-xs font-extrabold uppercase text-yellow-300">${q.title}</div>
+                <div class="font-comic text-3xl font-bold">
+                  ${q.kind === 'rule_to_plot' || state.qPhase === 'done' ? q.eq : 'y = ?'}
+                </div>
+              </div>
+              <span class="px-3 py-1 rounded-xl bg-violet-500 border-2 border-white font-comic text-sm font-bold">
+                ${q.kind === 'rule_to_plot' ? q.ruleDesc : (state.qPhase === 'done' ? `Slope m = ${q.mText}` : 'Discover Rule!')}
+              </span>
+            </div>
+
+            <div class="comic-card overflow-hidden">
+              <table class="w-full border-collapse">
+                <thead>
+                  <tr class="bg-sky-100 border-b-3 border-slate-900 font-comic text-lg">
+                    <th class="py-2 text-sky-800">x</th>
+                    <th class="py-2 text-rose-700">y</th>
+                    <th class="py-2 text-slate-900">(x, y)</th>
+                    <th class="py-2 text-slate-600">Status</th>
+                  </tr>
+                </thead>
+                <tbody>${tableRowsHtml}</tbody>
+              </table>
+            </div>
+
+            ${actionPanel}
+          </div>
+
+          <!-- RIGHT: Interactive Coordinate Grid -->
+          <div class="lg:col-span-7 flex flex-col items-center">
+            ${buildCoordinateSvg({
+              plottedPoints: graphPlotted,
+              showLine: showLine,
+              showSlopeSteps: showSlope,
+              clickableGrid: clickableGrid,
+              onDotClickFn: 'questPlotClick',
+              wrongDot: state.qWrongDot,
+              inspectablePoints: inspectable,
+              highlightYInt: state.qPhase === 'done',
+              cartProgress: state.rideProgress
+            })}
+            <p class="text-sm sm:text-base font-extrabold text-slate-600 mt-2 text-center">
+              ${clickableGrid
+                ? '💡 Tap directly on the coordinate grid to plot each point!'
+                : q.kind === 'graph_to_table' && state.qPhase === 'inspect_graph'
+                ? '💡 Tap each glowing yellow dot on the line to read its (x, y) coordinates!'
+                : '📐 Look at the Rise (pink) and Run (blue) triangle to read the slope!'}
+            </p>
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       13. PRACTICE QUEST INTERACTION HANDLERS
+       ========================================================================= */
+    function questPickTableVal(val) {
+      const q = QUESTS[state.questIndex];
+      const expected = q.points[state.qActiveRow].y;
+
+      if (val === expected) {
+        playNote(state.qActiveRow + 2);
+        state.qFilledRows.push(state.qActiveRow);
+
+        // Find next unfilled row
+        const nextRow = q.points.findIndex((_, idx) => !state.qFilledRows.includes(idx));
+        if (nextRow !== -1) {
+          state.qActiveRow = nextRow;
+          setCoach('happy', `Nice! Now plug <b>x = ${q.points[nextRow].x}</b> into <span class="px-2 py-0.5 bg-yellow-300 rounded-lg border-2 border-slate-900">${q.eq}</span>!`, false);
+        } else {
+          // Table complete -> Transition smoothly to Click-to-Plot!
+          state.qPhase = 'plot';
+          document.getElementById('stageBadge').textContent = `${q.title} • Part 2: Click-Plot Graph`;
+          const firstPt = q.points[0];
+          playWin();
+          setCoach('happy', `Table complete! Now click-to-plot <span class="px-2 py-0.5 bg-yellow-300 rounded-lg border-2 border-slate-900">(${firstPt.x}, ${firstPt.y})</span> on the coordinate grid!`, false);
+        }
+        renderQuestWorkspace();
+      } else {
+        resetStreak();
+        playBoing();
+        const curX = q.points[state.qActiveRow].x;
+        setCoach('oops', `Not quite <b>${val}</b>! Try plugging <b>x = ${curX}</b> into <b>${q.eq}</b> (${q.ruleDesc}).`, false);
+      }
+    }
+
+    function questPlotClick(gx, gy) {
+      if (state.qPhase !== 'plot') return;
+      const q = QUESTS[state.questIndex];
+      const nextIdx = state.qPlotted.length;
+      const target = q.points[nextIdx];
+
+      if (gx === target.x && gy === target.y) {
+        state.qWrongDot = null;
+        state.qPlotted.push(nextIdx);
+        playNote(nextIdx + 3);
+
+        if (state.qPlotted.length === q.points.length) {
+          animateCartRide(() => {
+            state.qPhase = 'quiz';
+            document.getElementById('stageBadge').textContent = `${q.title} • Final Slope Check`;
+            playWin();
+            setCoach('happy', `Awesome straight line! Check out the glowing <b>Rise / Run</b> triangle, then answer the final question below!`, false);
+            renderQuestWorkspace();
+          });
+        } else {
+          const upcoming = q.points[state.qPlotted.length];
+          setCoach('happy', `Spot on! Next, click-to-plot <span class="px-2 py-0.5 bg-yellow-300 rounded-lg border-2 border-slate-900">(${upcoming.x}, ${upcoming.y})</span>!`, false);
+          renderQuestWorkspace();
+        }
+      } else {
+        state.qWrongDot = { x: gx, y: gy };
+        resetStreak();
+        playBoing();
+        setCoach('oops', `Oops, you clicked <b>(${gx}, ${gy})</b>! Find <b>(${target.x}, ${target.y})</b> — go right to <b>x = ${target.x}</b> and UP to <b>y = ${target.y}</b>!`, false);
+        renderQuestWorkspace();
+      }
+    }
+
+    function questInspectGraphPoint(idx) {
+      const q = QUESTS[state.questIndex];
+      if (!state.qFilledRows.includes(idx)) {
+        state.qFilledRows.push(idx);
+        playNote(idx + 3);
+      }
+      if (state.qFilledRows.length === q.points.length) {
+        state.qPhase = 'quiz';
+        document.getElementById('stageBadge').textContent = `${q.title} • Final Function Check`;
+        playWin();
+        setCoach('happy', `Every point is in the table AND the <b>Rise / Run</b> triangle is lit up! Pick the matching Function Rule!`, false);
+      }
+      renderQuestWorkspace();
+    }
+
+    function questCheckFinal(choice) {
+      const q = QUESTS[state.questIndex];
+      if (choice === q.finalAnswer) {
+        state.qPhase = 'done';
+        state.completedQuests.add(q.id);
+        addStar();
+        playWin();
+        spawnBurst();
+        const isLast = state.questIndex + 1 >= QUESTS.length;
+        setCoach(
+          'win',
+          `BOOM! <b>${q.eq}</b> has slope <b>m = ${q.mText}</b> and crosses the y-axis at <b>(0, ${q.b})</b>!`,
+          true,
+          isLast ? '🎉 Replay Quests!' : `Next: Quest ${q.id + 1}`
+        );
+        renderSubNav();
+        renderQuestWorkspace();
+      } else {
+        resetStreak();
+        playBoing();
+        setCoach('oops', `Not quite <b>${choice}</b>! Check the pink <b>Rise (${q.mNum})</b> over blue <b>Run (+${q.mDen})</b> and where the line crosses <b>x = 0</b> (at y = ${q.b})!`, false);
+      }
+    }
+
+    /* =========================================================================
+       14. BOOT ON PAGE LOAD
+       ========================================================================= */
+    window.addEventListener('DOMContentLoaded', () => {
+      loadGuideStep(1);
+    });
+  </script>
+</body>
+</html>

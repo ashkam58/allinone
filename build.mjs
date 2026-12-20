@@ -442,7 +442,9 @@ ${booking({})}
 // ---------- write everything ----------
 fs.rmSync(OUT, { recursive: true, force: true });
 for (const dir of ["assets", "play"]) fs.cpSync(path.join(ROOT, dir), path.join(OUT, dir), { recursive: true });
-const PLAY = [...new Set(APPS.filter(a => a.url.startsWith("/play/")).map(a => a.url.split("#")[0]))];
+const PLAY = [...new Set([...APPS.filter(a => a.url.startsWith("/play/")).map(a => a.url.split("#")[0]),
+  // Math Warm-Up has its own page for every grade and topic
+  ...fs.readdirSync(path.join(ROOT, "play/warm-up/math-warm-up"), { recursive: true }).map(String).filter(f => f.endsWith("index.html")).map(f => "/play/warm-up/math-warm-up/" + f.replaceAll("\\", "/").replace(/index\.html$/, "")).sort()])];
 for (const [from, to] of [["site.js", "site.js"], ["apps.js", "apps.js"], ["src/cards.js", "cards.js"], ["src/app.js", "app.js"], ["src/style.css", "style.css"], ["courses.js", "courses.js"], ["src/skills.js", "skills.js"], ["src/check.js", "check.js"]]) fs.copyFileSync(path.join(ROOT, from), path.join(OUT, "assets", to));
 const write = (file, text) => { const f = path.join(OUT, file); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, text); };
 write("index.html", home());

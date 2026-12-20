@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jersey Shore Slope Skater! — NJ Grade 7 Math</title>
+<link rel="canonical" href="https://learnfunlive.com/play/slope-skater/">
+<meta name="description" content="Build a ramp and see rise over run. A Grade 7 lab on slope and the constant of proportionality, by LearnFun.">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tone.js for procedural comic sound effects -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+  <!-- Playful Big Comic Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ink: #0f172a;
+      --sun: #fde047;
+      --ocean: #38bdf8;
+      --coral: #fb7185;
+      --lime: #a3e635;
+      --boardwalk: #fdba74;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(180deg, #38bdf8 0%, #bae6fd 52%, #fef08a 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-comic {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Bold Comic-Book Panels & Tactile Buttons */
+    .comic-panel {
+      background: #ffffff;
+      border: 4px solid var(--ink);
+      border-radius: 28px;
+      box-shadow: 7px 7px 0 var(--ink);
+    }
+
+    .comic-card {
+      background: #ffffff;
+      border: 3.5px solid var(--ink);
+      border-radius: 22px;
+      box-shadow: 5px 5px 0 var(--ink);
+    }
+
+    .comic-btn {
+      font-family: 'Fredoka', sans-serif;
+      border: 3.5px solid var(--ink);
+      border-radius: 20px;
+      box-shadow: 0 6px 0 var(--ink);
+      transition: transform 0.1s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.1s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .comic-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 0 var(--ink);
+    }
+
+    .comic-btn:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 var(--ink);
+    }
+
+    .comic-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .halftone {
+      background-image: radial-gradient(rgba(15, 23, 42, 0.06) 1.5px, transparent 1.5px);
+      background-size: 14px 14px;
+    }
+
+    /* Animations */
+    @keyframes popIn {
+      0% { transform: scale(0.5) rotate(-5deg); opacity: 0; }
+      70% { transform: scale(1.08) rotate(2deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    @keyframes wobble {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px) rotate(-2deg); }
+      40% { transform: translateX(8px) rotate(2deg); }
+      60% { transform: translateX(-5px) rotate(-1deg); }
+      80% { transform: translateX(5px) rotate(1deg); }
+    }
+
+    @keyframes burstUp {
+      0% { transform: translate(-50%, -40%) scale(0.3) rotate(-12deg); opacity: 0; }
+      30% { transform: translate(-50%, -65%) scale(1.22) rotate(6deg); opacity: 1; }
+      100% { transform: translate(-50%, -140%) scale(1) rotate(-4deg); opacity: 0; }
+    }
+
+    .pop-in { animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+    .wobble { animation: wobble 0.42s ease-in-out; }
+
+    .comic-burst {
+      position: fixed;
+      z-index: 80;
+      pointer-events: none;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 2.7rem;
+      color: #fde047;
+      -webkit-text-stroke: 2.5px #0f172a;
+      text-shadow: 4px 4px 0 #0f172a;
+      animation: burstUp 1.05s ease-out forwards;
+    }
+
+    /* Interactive Grid Hit Targets */
+    .grid-hit {
+      cursor: pointer;
+    }
+    .grid-hit:hover circle.hover-ring {
+      opacity: 0.45;
+    }
+  </style>
+</head>
+<body class="p-3 sm:p-5 flex flex-col items-center relative">
+
+  <!-- Decorative Jersey Boardwalk Sun & Ferris Wheel Silhouette -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
+    <div class="absolute -top-12 -right-12 w-52 h-52 rounded-full bg-yellow-300/70 blur-xl"></div>
+    <div class="absolute top-5 right-8 w-20 h-20 rounded-full bg-yellow-300 border-4 border-amber-500/40"></div>
+    <svg class="absolute bottom-0 left-0 w-full h-24 opacity-20" viewBox="0 0 1200 100" preserveAspectRatio="none">
+      <path d="M0 100 L0 60 Q200 10 420 60 T860 55 T1200 45 L1200 100 Z" fill="#0284c7"/>
+    </svg>
+  </div>
+
+  <!-- ==================== TOP COMIC HUD ==================== -->
+  <header class="relative z-10 w-full max-w-6xl mb-4">
+    <div class="comic-card bg-white px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand + NJSLS Badge -->
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-2xl bg-amber-300 border-3 border-slate-900 flex items-center justify-center text-3xl shadow-[3px_3px_0_#0f172a] -rotate-6">
+          🛹
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="font-comic text-2xl sm:text-3xl font-bold leading-none text-slate-900">
+              Boardwalk Slope Skater!
+            </h1>
+            <span class="px-2.5 py-0.5 rounded-full bg-sky-500 text-white border-2 border-slate-900 font-comic text-xs sm:text-sm uppercase tracking-wider">
+              NJ Grade 7 • 7.RP.A.2
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm font-extrabold text-slate-500">Visual Rise-over-Run &amp; Constant of Proportionality Lab</p>
+        </div>
+      </div>
+
+      <!-- 3 Interactive Slope Mode Tabs -->
+      <nav class="flex flex-wrap items-center gap-1.5 sm:gap-2" aria-label="Slope Modes">
+        <button onclick="selectMode('build')" data-mode="build" class="mode-tab px-3 py-1.5 rounded-xl border-2 border-slate-900 font-comic text-sm sm:text-base font-bold transition">
+          🛹 1. Build Ramp
+        </button>
+        <button onclick="selectMode('read')" data-mode="read" class="mode-tab px-3 py-1.5 rounded-xl border-2 border-slate-900 font-comic text-sm sm:text-base font-bold transition">
+          🎯 2. Spot Slope
+        </button>
+        <button onclick="selectMode('signs')" data-mode="signs" class="mode-tab px-3 py-1.5 rounded-xl border-2 border-slate-900 font-comic text-sm sm:text-base font-bold transition">
+          🎢 3. Up / Down / Flat
+        </button>
+      </nav>
+
+      <!-- Score, Streak & Sound -->
+      <div class="flex items-center gap-2">
+        <div class="px-3 py-1.5 rounded-xl bg-lime-300 border-2 border-slate-900 font-comic text-lg font-bold flex items-center gap-1 shadow-[2px_2px_0_#0f172a]" title="Ramps Mastered">
+          <span>⭐</span><span id="scoreVal">0</span>
+        </div>
+        <div class="px-3 py-1.5 rounded-xl bg-orange-300 border-2 border-slate-900 font-comic text-lg font-bold flex items-center gap-1 shadow-[2px_2px_0_#0f172a]" title="Hot Streak">
+          <span>🔥</span><span id="streakVal">0</span>
+        </div>
+        <button id="soundBtn" onclick="toggleSound()" class="w-11 h-11 rounded-xl bg-cyan-200 hover:bg-cyan-300 border-2 border-slate-900 text-xl flex items-center justify-center shadow-[2px_2px_0_#0f172a]" title="Toggle Sound">
+          🔊
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN GAME STAGE ==================== -->
+  <main class="relative z-10 w-full max-w-6xl flex-1 flex flex-col gap-4">
+
+    <!-- Sammy the Jersey Seagull Coach Strip (Zero Pop-Ups!) -->
+    <section id="coachBar" class="comic-card bg-white p-4 sm:p-5 flex flex-col sm:flex-row items-center gap-4 transition-colors duration-300">
+      <div id="mascotBox" class="shrink-0 w-20 h-20 rounded-2xl bg-sky-200 border-3 border-slate-900 shadow-[4px_4px_0_#0f172a] flex items-center justify-center">
+        <!-- Sammy SVG injected via JS -->
+      </div>
+
+      <div class="flex-1 text-center sm:text-left">
+        <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-1">
+          <span class="px-3 py-0.5 rounded-full bg-amber-300 border-2 border-slate-900 font-comic text-sm font-bold">
+            Sammy the Seagull 🐦
+          </span>
+          <span id="modeBadge" class="px-3 py-0.5 rounded-full bg-violet-200 border-2 border-slate-900 font-extrabold text-xs sm:text-sm uppercase">
+            Proportional Slope (Through 0,0)
+          </span>
+        </div>
+        <p id="coachText" class="text-xl sm:text-2xl font-black text-slate-900 leading-snug">
+          Yo! Tap the grid or use Rise &amp; Run to build my boardwalk skate ramp!
+        </p>
+      </div>
+
+      <div class="shrink-0 flex items-center gap-2">
+        <button id="nextBtn" onclick="nextChallenge()" class="hidden comic-btn bg-lime-400 hover:bg-lime-300 text-slate-900 text-2xl font-bold px-6 py-4 flex items-center gap-2 pop-in">
+          <span>NEXT!</span> <span>➔</span>
+        </button>
+        <button onclick="generateProblem()" class="comic-btn bg-slate-100 hover:bg-slate-200 text-slate-800 text-base font-bold px-4 py-3" title="New Ramp">
+          🎲 New
+        </button>
+      </div>
+    </section>
+
+    <!-- Split Interactive Coordinate Workspace + Live Math Controls -->
+    <section class="comic-panel halftone bg-white p-4 sm:p-6 grid lg:grid-cols-12 gap-6 items-center">
+
+      <!-- LEFT/CENTER: Interactive Coordinate Grid SVG (7 columns on desktop) -->
+      <div class="lg:col-span-7 flex flex-col items-center">
+        <div class="w-full max-w-[500px] comic-card bg-sky-50 p-2 sm:p-3 relative">
+          <svg id="coordSvg" viewBox="0 0 460 460" class="w-full h-auto select-none block">
+            <!-- Dynamically drawn by renderGraph() -->
+          </svg>
+        </div>
+        <p id="gridHint" class="text-sm sm:text-base font-extrabold text-slate-600 mt-2 text-center">
+          💡 Tip: Tap ANY dot on the grid OR use the chunky Rise &amp; Run buttons!
+        </p>
+      </div>
+
+      <!-- RIGHT: Live Visual Slope Equation, Rise/Run Breakdown & Controls (5 columns on desktop) -->
+      <div id="controlPanel" class="lg:col-span-5 flex flex-col gap-4">
+        <!-- Dynamically rendered by renderControls() -->
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ==================== JAVASCRIPT ENGINE ==================== -->
+  <script>
+    /* =========================================================================
+       1. PROCEDURAL AUDIO ENGINE (Tone.js)
+       ========================================================================= */
+    let soundOn = true;
+    let audioReady = false;
+    let synth = null;
+    let boing = null;
+
+    async function ensureAudio() {
+      if (!soundOn) return;
+      if (!audioReady) {
+        try {
+          await Tone.start();
+          synth = new Tone.PolySynth(Tone.Synth, {
+            oscillator: { type: 'triangle' },
+            envelope: { attack: 0.01, decay: 0.25, sustain: 0.1, release: 0.4 }
+          }).toDestination();
+          synth.volume.value = -8;
+
+          boing = new Tone.Synth({
+            oscillator: { type: 'sine' },
+            envelope: { attack: 0.01, decay: 0.18, sustain: 0, release: 0.12 }
+          }).toDestination();
+          boing.volume.value = -8;
+          audioReady = true;
+        } catch (e) {}
+      }
+    }
+
+    function playNote(idx = 0) {
+      if (!soundOn) return;
+      ensureAudio().then(() => {
+        if (!synth) return;
+        const notes = ['C4', 'D4', 'E4', 'G4', 'A4', 'C5', 'D5', 'E5'];
+        synth.triggerAttackRelease(notes[Math.abs(idx) % notes.length], '16n');
+      });
+    }
+
+    function playWin() {
+      if (!soundOn) return;
+      ensureAudio().then(() => {
+        if (!synth) return;
+        const now = Tone.now();
+        ['C4', 'E4', 'G4', 'C5', 'G5'].forEach((n, i) => synth.triggerAttackRelease(n, '8n', now + i * 0.07));
+      });
+    }
+
+    function playBoing() {
+      if (!soundOn) return;
+      ensureAudio().then(() => {
+        if (!boing) return;
+        const now = Tone.now();
+        boing.triggerAttack('E3', now);
+        boing.frequency.exponentialRampToValueAtTime('A2', now + 0.18);
+        boing.triggerRelease(now + 0.22);
+      });
+    }
+
+    function toggleSound() {
+      soundOn = !soundOn;
+      document.getElementById('soundBtn').textContent = soundOn ? '🔊' : '🔇';
+      if (soundOn) playNote(4);
+    }
+
+    /* =========================================================================
+       2. MATH HELPERS (Fraction Simplifier & Slope Formatter)
+       ========================================================================= */
+    function gcd(a, b) {
+      a = Math.abs(a);
+      b = Math.abs(b);
+      while (b) { [a, b] = [b, a % b]; }
+      return a || 1;
+    }
+
+    function simplifySlope(rise, run) {
+      if (run === 0) return { undefined: true, text: 'Undefined' };
+      if (rise === 0) return { num: 0, den: 1, text: '0' };
+      const sign = (rise * run < 0) ? -1 : 1;
+      const g = gcd(rise, run);
+      const num = sign * (Math.abs(rise) / g);
+      const den = Math.abs(run) / g;
+      return {
+        num,
+        den,
+        text: den === 1 ? `${num}` : `${num}/${den}`,
+        decimal: (num / den).toFixed(2).replace(/\.00$/, '')
+      };
+    }
+
+    function sameSlope(r1, c1, r2, c2) {
+      if (c1 === 0 || c2 === 0) return false;
+      return r1 * c2 === r2 * c1;
+    }
+
+    /* =========================================================================
+       3. COMIC MASCOT & EFFECTS
+       ========================================================================= */
+    const BURSTS = ['RADICAL!', 'TUBULAR!', 'SLOPE PRO!', 'NJ LEGEND!', 'GNARLY!', 'BOOM!'];
+
+    function spawnBurst(word) {
+      const el = document.createElement('div');
+      el.className = 'comic-burst';
+      el.textContent = word || BURSTS[Math.floor(Math.random() * BURSTS.length)];
+      el.style.left = (35 + Math.random() * 30) + 'vw';
+      el.style.top = (36 + Math.random() * 14) + 'vh';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 1100);
+    }
+
+    function renderMascot(mood = 'happy') {
+      const box = document.getElementById('mascotBox');
+      const eye = mood === 'win'
+        ? '<path d="M35 38 Q41 31 47 38" fill="none" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/>'
+        : mood === 'oops'
+        ? '<circle cx="41" cy="37" r="6" fill="#fff" stroke="#0f172a" stroke-width="3"/><circle cx="41" cy="37" r="2.5" fill="#0f172a"/>'
+        : '<circle cx="41" cy="37" r="5" fill="#fff" stroke="#0f172a" stroke-width="3"/><circle cx="42" cy="37" r="2.2" fill="#0f172a"/>';
+
+      box.innerHTML = `
+        <svg viewBox="0 0 90 90" class="w-full h-full">
+          <!-- Seagull Head -->
+          <circle cx="44" cy="46" r="26" fill="#ffffff" stroke="#0f172a" stroke-width="4"/>
+          <!-- Backwards Skater Cap -->
+          <path d="M22 36 Q44 12 66 36 Z" fill="#f43f5e" stroke="#0f172a" stroke-width="3.5"/>
+          <rect x="12" y="32" width="18" height="7" rx="3" fill="#0f172a"/>
+          <!-- Orange Beak -->
+          <polygon points="56,42 82,48 56,55" fill="#fb923c" stroke="#0f172a" stroke-width="3.5" stroke-linejoin="round"/>
+          <!-- Shades / Eye -->
+          ${eye}
+          <!-- Smile Line on Beak -->
+          <line x1="58" y1="49" x2="72" y2="49" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>`;
+    }
+
+    function setCoach(mood, html, showNext = false) {
+      renderMascot(mood);
+      const bar = document.getElementById('coachBar');
+      document.getElementById('coachText').innerHTML = html;
+      bar.classList.remove('bg-white', 'bg-lime-100', 'bg-rose-100', 'wobble');
+      if (mood === 'win') bar.classList.add('bg-lime-100');
+      else if (mood === 'oops') {
+        bar.classList.add('bg-rose-100');
+        void bar.offsetWidth;
+        bar.classList.add('wobble');
+      } else bar.classList.add('bg-white');
+
+      document.getElementById('nextBtn').classList.toggle('hidden', !showNext);
+    }
+
+    /* =========================================================================
+       4. GAME STATE & PROBLEM GENERATORS
+       ========================================================================= */
+    const state = {
+      mode: 'build', // 'build' | 'read' | 'signs'
+      score: 0,
+      streak: 0,
+      solved: false,
+      skating: false,
+      skateProgress: 0, // 0..1 animation along ramp
+      prob: null
+    };
+
+    const MODE_ORDER = ['build', 'read', 'signs'];
+
+    function selectMode(mode) {
+      playNote(2);
+      state.mode = mode;
+      updateModeTabs();
+      generateProblem();
+    }
+
+    function nextChallenge() {
+      playNote(5);
+      generateProblem();
+    }
+
+    function updateModeTabs() {
+      const colors = { build: 'bg-amber-300', read: 'bg-cyan-300', signs: 'bg-pink-300' };
+      document.querySelectorAll('.mode-tab').forEach(btn => {
+        const m = btn.getAttribute('data-mode');
+        if (m === state.mode) {
+          btn.className = `mode-tab px-3 py-1.5 rounded-xl border-2 border-slate-900 font-comic text-sm sm:text-base font-bold ${colors[m]} text-slate-900 shadow-[2px_2px_0_#0f172a]`;
+        } else {
+          btn.className = 'mode-tab px-3 py-1.5 rounded-xl border-2 border-slate-900 font-comic text-sm sm:text-base font-bold bg-slate-100 hover:bg-yellow-100 text-slate-700';
+        }
+      });
+    }
+
+    function generateProblem() {
+      state.solved = false;
+      state.skating = false;
+      state.skateProgress = 0;
+
+      if (state.mode === 'build') initBuildMode();
+      else if (state.mode === 'read') initReadMode();
+      else initSignsMode();
+    }
+
+    // MODE 1: Build a Proportional Ramp from (0,0) with Target Slope (NJSLS 7.RP.A.2)
+    function initBuildMode() {
+      document.getElementById('modeBadge').textContent = 'NJ 7.RP.A.2 • Build Proportional Slope';
+      document.getElementById('gridHint').textContent = '💡 Tap ANY dot on the grid (or use Rise/Run buttons) to set the ramp endpoint!';
+
+      const targets = [
+        { num: 2, den: 1, label: '2', story: 'y = 2x' },
+        { num: 3, den: 1, label: '3', story: 'y = 3x' },
+        { num: 1, den: 2, label: '1/2', story: 'y = (1/2)x' },
+        { num: 3, den: 2, label: '3/2', story: 'y = (3/2)x' },
+        { num: 2, den: 3, label: '2/3', story: 'y = (2/3)x' },
+        { num: 1, den: 3, label: '1/3', story: 'y = (1/3)x' },
+        { num: 4, den: 3, label: '4/3', story: 'y = (4/3)x' },
+        { num: 1, den: 1, label: '1', story: 'y = 1x' }
+      ];
+      const pick = targets[Math.floor(Math.random() * targets.length)];
+
+      state.prob = {
+        gridType: 'q1', // 0..8
+        x1: 0, y1: 0,
+        x2: 2, y2: 2, // default starting handle (ensure it's not already solved)
+        targetNum: pick.num,
+        targetDen: pick.den,
+        targetLabel: pick.label,
+        eqText: pick.story
+      };
+      if (sameSlope(state.prob.y2, state.prob.x2, pick.num, pick.den)) {
+        state.prob.x2 = 3; state.prob.y2 = 1;
+      }
+
+      setCoach('happy', `Build a boardwalk ramp starting at <b>(0, 0)</b> with a slope (unit rate) of <span class="px-2.5 py-0.5 bg-amber-300 rounded-xl border-2 border-slate-900">m = ${pick.label}</span>!`, false);
+      renderAll();
+    }
+
+    // MODE 2: Spot the Slope & Constant of Proportionality from a Graph (NJSLS 7.RP.A.2.b/d)
+    function initReadMode() {
+      document.getElementById('modeBadge').textContent = 'NJ 7.RP.A.2 • Read Slope & Unit Rate';
+      document.getElementById('gridHint').textContent = '💡 Tap any glowing dot ON the ramp to see its Rise & Run triangle!';
+
+      const configs = [
+        { num: 2, den: 1, choices: ['1/2', '2', '3', '4'] },
+        { num: 3, den: 1, choices: ['1/3', '2', '3', '6'] },
+        { num: 1, den: 2, choices: ['1/2', '2', '1/4', '3/2'] },
+        { num: 3, den: 2, choices: ['2/3', '3/2', '3', '1/2'] },
+        { num: 2, den: 3, choices: ['2/3', '3/2', '1/3', '2'] },
+        { num: 1, den: 4, choices: ['1/4', '4', '1/2', '2'] }
+      ];
+      const pick = configs[Math.floor(Math.random() * configs.length)];
+      // Find all clean lattice points on the line within 0..8
+      const linePoints = [];
+      for (let k = 1; k * pick.den <= 8 && k * pick.num <= 8; k++) {
+        linePoints.push({ x: k * pick.den, y: k * pick.num });
+      }
+      // Default inspect the second point (or first if only 1)
+      const inspectPt = linePoints.length > 1 ? linePoints[1] : linePoints[0];
+
+      state.prob = {
+        gridType: 'q1',
+        x1: 0, y1: 0,
+        x2: inspectPt.x, y2: inspectPt.y,
+        targetNum: pick.num,
+        targetDen: pick.den,
+        targetLabel: pick.den === 1 ? `${pick.num}` : `${pick.num}/${pick.den}`,
+        linePoints,
+        choices: pick.choices
+      };
+
+      setCoach('happy', `Inspect this proportional ramp! What is its <b>Slope (Constant of Proportionality k = y/x)</b>?`, false);
+      renderAll();
+    }
+
+    // MODE 3: 4-Quadrant Positive, Negative & Zero Slopes (Visual Intuition Lab)
+    function initSignsMode() {
+      document.getElementById('modeBadge').textContent = 'Slope Lab • Positive, Negative & Zero';
+      document.getElementById('gridHint').textContent = '💡 Uphill = Positive (+), Downhill = Negative (−), Flat = Zero (0)!';
+
+      const configs = [
+        { x1: -2, y1: 3, num: -1, den: 1, label: '-1', desc: 'Downhill (Negative)' },
+        { x1: -2, y1: 4, num: -2, den: 1, label: '-2', desc: 'Steep Downhill (Negative)' },
+        { x1: -3, y1: 2, num: -1, den: 2, label: '-1/2', desc: 'Gentle Downhill (Negative)' },
+        { x1: -3, y1: 1, num: 0, den: 1, label: '0', desc: 'Flat Boardwalk (Zero Slope)' },
+        { x1: -3, y1: -2, num: 1, den: 1, label: '1', desc: 'Uphill (Positive)' },
+        { x1: -2, y1: -3, num: 2, den: 1, label: '2', desc: 'Steep Uphill (Positive)' },
+        { x1: -2, y1: -1, num: 1, den: 2, label: '1/2', desc: 'Gentle Uphill (Positive)' }
+      ];
+      const pick = configs[Math.floor(Math.random() * configs.length)];
+
+      // Place initial handle 2 units right and slightly off target
+      const initX2 = pick.x1 + 2;
+      let initY2 = pick.y1 + (pick.num === 0 ? 2 : 0);
+      if (sameSlope(initY2 - pick.y1, initX2 - pick.x1, pick.num, pick.den)) {
+        initY2 = Math.max(-4, Math.min(4, initY2 + 1));
+      }
+
+      state.prob = {
+        gridType: 'q4', // -5..5
+        x1: pick.x1, y1: pick.y1,
+        x2: initX2, y2: initY2,
+        targetNum: pick.num,
+        targetDen: pick.den,
+        targetLabel: pick.label,
+        desc: pick.desc
+      };
+
+      setCoach('happy', `Start at the blue anchor <b>(${pick.x1}, ${pick.y1})</b> and build a <b>${pick.desc}</b> ramp with slope <span class="px-2.5 py-0.5 bg-pink-300 rounded-xl border-2 border-slate-900">m = ${pick.label}</span>!`, false);
+      renderAll();
+    }
+
+    /* =========================================================================
+       5. COORDINATE MAPPING & INTERACTIVE SVG RENDERER
+       ========================================================================= */
+    const PAD_L = 54, PAD_R = 32, PAD_T = 32, PAD_B = 54;
+    const PLOT_SIZE = 460 - PAD_L - PAD_R; // 374
+
+    function toSvgX(x, gridType) {
+      if (gridType === 'q1') return PAD_L + (x / 8) * PLOT_SIZE;
+      return PAD_L + ((x + 5) / 10) * PLOT_SIZE;
+    }
+
+    function toSvgY(y, gridType) {
+      if (gridType === 'q1') return (460 - PAD_B) - (y / 8) * PLOT_SIZE;
+      return (460 - PAD_B) - ((y + 5) / 10) * PLOT_SIZE;
+    }
+
+    function renderAll() {
+      renderGraph();
+      renderControls();
+    }
+
+    function renderGraph() {
+      const p = state.prob;
+      const svg = document.getElementById('coordSvg');
+      const isQ1 = p.gridType === 'q1';
+      const minV = isQ1 ? 0 : -5;
+      const maxV = isQ1 ? 8 : 5;
+
+      let out = '';
+
+      // 1. Grid Lines & Axis Numbers
+      for (let v = minV; v <= maxV; v++) {
+        const gx = toSvgX(v, p.gridType);
+        const gy = toSvgY(v, p.gridType);
+        const isAxis = (v === 0);
+
+        // Vertical grid line
+        out += `<line x1="${gx}" y1="${PAD_T}" x2="${gx}" y2="${460 - PAD_B}" stroke="${isAxis ? '#0f172a' : '#cbd5e1'}" stroke-width="${isAxis ? 3.5 : 1.5}"/>`;
+        // Horizontal grid line
+        out += `<line x1="${PAD_L}" y1="${gy}" x2="${460 - PAD_R}" y2="${gy}" stroke="${isAxis ? '#0f172a' : '#cbd5e1'}" stroke-width="${isAxis ? 3.5 : 1.5}"/>`;
+
+        // Axis labels
+        out += `<text x="${gx}" y="${460 - PAD_B + 22}" text-anchor="middle" font-family="Fredoka" font-size="14" font-weight="700" fill="#334155">${v}</text>`;
+        out += `<text x="${PAD_L - 16}" y="${gy + 5}" text-anchor="end" font-family="Fredoka" font-size="14" font-weight="700" fill="#334155">${v}</text>`;
+      }
+
+      // Axis Titles
+      out += `<text x="${PAD_L + PLOT_SIZE / 2}" y="452" text-anchor="middle" font-family="Fredoka" font-size="15" font-weight="700" fill="#0284c7">RUN (x-axis) ➔</text>`;
+      out += `<text x="16" y="${PAD_T + PLOT_SIZE / 2}" text-anchor="middle" font-family="Fredoka" font-size="15" font-weight="700" fill="#e11d48" transform="rotate(-90 16 ${PAD_T + PLOT_SIZE / 2})">RISE (y-axis) ➔</text>`;
+
+      // 2. Full Extended Line in Read Mode (or faint guide when solved)
+      if (state.mode === 'read' || state.solved) {
+        const lastPt = state.mode === 'read' ? p.linePoints[p.linePoints.length - 1] : { x: p.x2, y: p.y2 };
+        const ex1 = toSvgX(p.x1, p.gridType);
+        const ey1 = toSvgY(p.y1, p.gridType);
+        const ex2 = toSvgX(lastPt.x, p.gridType);
+        const ey2 = toSvgY(lastPt.y, p.gridType);
+        out += `<line x1="${ex1}" y1="${ey1}" x2="${ex2}" y2="${ey2}" stroke="#f59e0b" stroke-width="8" stroke-linecap="round" opacity="0.9"/>`;
+      }
+
+      // 3. Visual RISE & RUN Slope Triangle
+      const x1Px = toSvgX(p.x1, p.gridType);
+      const y1Px = toSvgY(p.y1, p.gridType);
+      const x2Px = toSvgX(p.x2, p.gridType);
+      const y2Px = toSvgY(p.y2, p.gridType);
+      const rise = p.y2 - p.y1;
+      const run = p.x2 - p.x1;
+
+      // Shaded right triangle fill
+      if (run !== 0 && rise !== 0) {
+        out += `<polygon points="${x1Px},${y1Px} ${x2Px},${y1Px} ${x2Px},${y2Px}" fill="rgba(250, 204, 21, 0.25)"/>`;
+      }
+
+      // RUN leg (Horizontal Cyan Dashed)
+      if (run !== 0) {
+        out += `<line x1="${x1Px}" y1="${y1Px}" x2="${x2Px}" y2="${y1Px}" stroke="#0284c7" stroke-width="5" stroke-dasharray="8 5" stroke-linecap="round"/>`;
+        const runMidX = (x1Px + x2Px) / 2;
+        const runLabelY = rise >= 0 ? y1Px + 22 : y1Px - 12;
+        out += `<rect x="${runMidX - 36}" y="${runLabelY - 15}" width="72" height="22" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>`;
+        out += `<text x="${runMidX}" y="${runLabelY}" text-anchor="middle" font-family="Fredoka" font-size="13" font-weight="700" fill="#0369a1">Run ${run > 0 ? '+' + run : run}</text>`;
+      }
+
+      // RISE leg (Vertical Rose Dashed)
+      if (rise !== 0) {
+        out += `<line x1="${x2Px}" y1="${y1Px}" x2="${x2Px}" y2="${y2Px}" stroke="#e11d48" stroke-width="5" stroke-dasharray="8 5" stroke-linecap="round"/>`;
+        const riseMidY = (y1Px + y2Px) / 2;
+        const riseLabelX = run >= 0 ? x2Px + 42 : x2Px - 42;
+        const clampedX = Math.max(PAD_L + 38, Math.min(460 - PAD_R - 38, riseLabelX));
+        out += `<rect x="${clampedX - 38}" y="${riseMidY - 11}" width="76" height="22" rx="8" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/>`;
+        out += `<text x="${clampedX}" y="${riseMidY + 4}" text-anchor="middle" font-family="Fredoka" font-size="13" font-weight="700" fill="#be123c">Rise ${rise > 0 ? '+' + rise : rise}</text>`;
+      }
+
+      // 4. Active Skateboard Ramp Beam (from Anchor to Endpoint)
+      out += `<line x1="${x1Px}" y1="${y1Px}" x2="${x2Px}" y2="${y2Px}" stroke="#0f172a" stroke-width="9" stroke-linecap="round"/>`;
+      out += `<line x1="${x1Px}" y1="${y1Px}" x2="${x2Px}" y2="${y2Px}" stroke="${state.solved ? '#84cc16' : '#fb923c'}" stroke-width="5" stroke-linecap="round"/>`;
+
+      // 5. Interactive Clickable Grid Dots
+      if (state.mode !== 'read') {
+        for (let gx = minV; gx <= maxV; gx++) {
+          for (let gy = minV; gy <= maxV; gy++) {
+            if (gx === p.x1 && gy === p.y1) continue; // don't allow zero-length ramp
+            const cx = toSvgX(gx, p.gridType);
+            const cy = toSvgY(gy, p.gridType);
+            out += `
+              <g class="grid-hit" onclick="setEndpoint(${gx}, ${gy})">
+                <circle cx="${cx}" cy="${cy}" r="14" fill="transparent"/>
+                <circle class="hover-ring" cx="${cx}" cy="${cy}" r="9" fill="#f43f5e" opacity="0"/>
+              </g>`;
+          }
+        }
+      } else {
+        // In Read Mode, highlight clickable lattice points ON the line
+        p.linePoints.forEach(pt => {
+          const cx = toSvgX(pt.x, p.gridType);
+          const cy = toSvgY(pt.y, p.gridType);
+          const isSelected = (pt.x === p.x2 && pt.y === p.y2);
+          out += `
+            <g class="grid-hit" onclick="inspectReadPoint(${pt.x}, ${pt.y})">
+              <circle cx="${cx}" cy="${cy}" r="16" fill="transparent"/>
+              <circle cx="${cx}" cy="${cy}" r="${isSelected ? 11 : 8}" fill="${isSelected ? '#f43f5e' : '#fde047'}" stroke="#0f172a" stroke-width="3"/>
+              <text x="${cx}" y="${cy - 15}" text-anchor="middle" font-family="Fredoka" font-size="13" font-weight="700" fill="#0f172a">(${pt.x}, ${pt.y})</text>
+            </g>`;
+        });
+      }
+
+      // 6. Start Anchor Point
+      out += `<circle cx="${x1Px}" cy="${y1Px}" r="10" fill="#38bdf8" stroke="#0f172a" stroke-width="3.5"/>`;
+
+      // 7. Draggable/Tappable Target Handle (in Build & Signs modes)
+      if (state.mode !== 'read') {
+        out += `<circle cx="${x2Px}" cy="${y2Px}" r="12" fill="#f43f5e" stroke="#0f172a" stroke-width="3.5"/>`;
+        out += `<text x="${x2Px}" y="${y2Px - 16}" text-anchor="middle" font-family="Fredoka" font-size="14" font-weight="700" fill="#0f172a">(${p.x2}, ${p.y2})</text>`;
+      }
+
+      // 8. Animated Skateboarding Seagull along the Ramp!
+      const t = state.skateProgress;
+      const sx = x1Px + (x2Px - x1Px) * t;
+      const sy = y1Px + (y2Px - y1Px) * t;
+      const angleDeg = Math.atan2(y2Px - y1Px, x2Px - x1Px) * (180 / Math.PI);
+      out += `
+        <g transform="translate(${sx}, ${sy - 14}) rotate(${angleDeg})">
+          <text x="0" y="0" text-anchor="middle" font-size="30">🛹</text>
+          <text x="0" y="-14" text-anchor="middle" font-size="24">🐦</text>
+        </g>`;
+
+      svg.innerHTML = out;
+    }
+
+    /* =========================================================================
+       6. RIGHT-SIDE VISUAL EQUATION & CONTROLS
+       ========================================================================= */
+    function renderControls() {
+      const p = state.prob;
+      const panel = document.getElementById('controlPanel');
+      const rise = p.y2 - p.y1;
+      const run = p.x2 - p.x1;
+      const simp = simplifySlope(rise, run);
+
+      // Live Visual Fraction Card
+      const liveSlopeCard = `
+        <div class="comic-card p-4 bg-slate-900 text-white text-center">
+          <div class="text-xs font-extrabold uppercase tracking-widest text-amber-300 mb-1">
+            ${state.mode === 'read' ? 'Inspected Stair-Step Triangle' : 'Your Live Ramp Slope'}
+          </div>
+          <div class="flex items-center justify-center gap-4">
+            <div class="flex flex-col items-center">
+              <span class="font-comic text-2xl sm:text-3xl font-bold text-rose-400">Rise = ${rise}</span>
+              <div class="w-full h-1 bg-white rounded-full my-0.5"></div>
+              <span class="font-comic text-2xl sm:text-3xl font-bold text-sky-400">Run = ${run}</span>
+            </div>
+            <span class="font-comic text-4xl font-bold text-slate-400">=</span>
+            <div class="px-4 py-2 rounded-2xl bg-amber-300 text-slate-900 border-2 border-white font-comic text-4xl sm:text-5xl font-bold">
+              ${state.mode === 'read' && !state.solved ? '?' : simp.text}
+            </div>
+          </div>
+        </div>
+      `;
+
+      if (state.mode === 'build' || state.mode === 'signs') {
+        const minV = p.gridType === 'q1' ? 0 : -5;
+        const maxV = p.gridType === 'q1' ? 8 : 5;
+
+        panel.innerHTML = `
+          <!-- Target Goal Card -->
+          <div class="comic-card p-4 ${state.mode === 'build' ? 'bg-amber-100' : 'bg-pink-100'} text-center">
+            <div class="text-xs font-black uppercase tracking-wider text-slate-600">Target Boardwalk Slope</div>
+            <div class="font-comic text-5xl font-bold text-slate-900 mt-1">m = ${p.targetLabel}</div>
+            ${p.eqText ? `<div class="text-sm font-extrabold text-slate-700 mt-1">Equation: <b>${p.eqText}</b></div>` : ''}
+          </div>
+
+          ${liveSlopeCard}
+
+          <!-- Tactile Rise & Run Steppers -->
+          <div class="grid grid-cols-2 gap-3">
+            <div class="comic-card p-3 bg-rose-50 flex flex-col items-center gap-2">
+              <span class="font-comic text-lg font-bold text-rose-700">RISE (y)</span>
+              <div class="flex items-center gap-2">
+                <button onclick="nudgeEndpoint(0, -1)" ${p.y2 <= minV ? 'disabled' : ''} class="comic-btn bg-white hover:bg-rose-200 w-12 h-12 text-2xl font-bold">▼</button>
+                <button onclick="nudgeEndpoint(0, 1)" ${p.y2 >= maxV ? 'disabled' : ''} class="comic-btn bg-rose-400 hover:bg-rose-300 text-white w-12 h-12 text-2xl font-bold">▲</button>
+              </div>
+            </div>
+
+            <div class="comic-card p-3 bg-sky-50 flex flex-col items-center gap-2">
+              <span class="font-comic text-lg font-bold text-sky-700">RUN (x)</span>
+              <div class="flex items-center gap-2">
+                <button onclick="nudgeEndpoint(-1, 0)" ${p.x2 <= minV ? 'disabled' : ''} class="comic-btn bg-white hover:bg-sky-200 w-12 h-12 text-2xl font-bold">◀</button>
+                <button onclick="nudgeEndpoint(1, 0)" ${p.x2 >= maxV ? 'disabled' : ''} class="comic-btn bg-sky-400 hover:bg-sky-300 text-white w-12 h-12 text-2xl font-bold">▶</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Launch Skate Test Button -->
+          <button onclick="testRamp()" class="comic-btn bg-lime-400 hover:bg-lime-300 text-slate-900 text-3xl font-bold py-4 w-full">
+            🛹 SKATE THIS RAMP!
+          </button>
+        `;
+      } else {
+        // MODE 2: Spot the Slope Multiple Choice
+        panel.innerHTML = `
+          <div class="comic-card p-4 bg-cyan-100 text-center">
+            <div class="text-xs font-black uppercase tracking-wider text-cyan-800">NJSLS 7.RP.A.2 • Unit Rate &amp; Slope</div>
+            <div class="font-comic text-2xl sm:text-3xl font-bold text-slate-900 mt-1">
+              Find the Slope (m = Rise / Run)
+            </div>
+            <div class="text-sm font-extrabold text-slate-700 mt-1">
+              Point inspected: <b>(${p.x2}, ${p.y2})</b>
+            </div>
+          </div>
+
+          ${liveSlopeCard}
+
+          <div class="grid grid-cols-2 gap-3">
+            ${p.choices.map(ch => `
+              <button onclick="checkReadChoice('${ch}')" class="comic-btn bg-white hover:bg-amber-200 text-slate-900 text-3xl sm:text-4xl font-bold py-5">
+                ${ch}
+              </button>
+            `).join('')}
+          </div>
+        `;
+      }
+    }
+
+    /* =========================================================================
+       7. INTERACTION HANDLERS & SKATE ANIMATION
+       ========================================================================= */
+    function setEndpoint(gx, gy) {
+      if (state.skating) return;
+      state.prob.x2 = gx;
+      state.prob.y2 = gy;
+      state.skateProgress = 0;
+      playNote(gx + gy + 10);
+      renderAll();
+    }
+
+    function nudgeEndpoint(dx, dy) {
+      if (state.skating) return;
+      const p = state.prob;
+      const minV = p.gridType === 'q1' ? 0 : -5;
+      const maxV = p.gridType === 'q1' ? 8 : 5;
+      const nx = Math.max(minV, Math.min(maxV, p.x2 + dx));
+      const ny = Math.max(minV, Math.min(maxV, p.y2 + dy));
+      if (nx === p.x1 && ny === p.y1) return;
+      p.x2 = nx;
+      p.y2 = ny;
+      state.skateProgress = 0;
+      playNote(nx + ny + 10);
+      renderAll();
+    }
+
+    function inspectReadPoint(x, y) {
+      state.prob.x2 = x;
+      state.prob.y2 = y;
+      playNote(x + y);
+      renderAll();
+    }
+
+    function animateSkate(onDone) {
+      state.skating = true;
+      const start = performance.now();
+      const duration = 550;
+
+      function step(now) {
+        const elapsed = now - start;
+        state.skateProgress = Math.min(1, elapsed / duration);
+        renderGraph();
+        if (state.skateProgress < 1) {
+          requestAnimationFrame(step);
+        } else {
+          state.skating = false;
+          if (onDone) onDone();
+        }
+      }
+      requestAnimationFrame(step);
+    }
+
+    function handleWin(msg) {
+      if (!state.solved) {
+        state.solved = true;
+        state.score++;
+        state.streak++;
+        document.getElementById('scoreVal').textContent = state.score;
+        document.getElementById('streakVal').textContent = state.streak;
+      }
+      playWin();
+      spawnBurst();
+      setCoach('win', msg, true);
+      renderAll();
+    }
+
+    function handleOops(msg) {
+      state.streak = 0;
+      document.getElementById('streakVal').textContent = 0;
+      playBoing();
+      setCoach('oops', msg, false);
+    }
+
+    function testRamp() {
+      if (state.skating) return;
+      const p = state.prob;
+      const rise = p.y2 - p.y1;
+      const run = p.x2 - p.x1;
+
+      if (run === 0) {
+        handleOops(`Whoa! A vertical wall has <b>Run = 0</b> (undefined slope)—Sammy can't skate straight up a wall! Move <b>Run</b> left or right.`);
+        return;
+      }
+
+      const isCorrect = sameSlope(rise, run, p.targetNum, p.targetDen);
+      if (isCorrect) {
+        animateSkate(() => {
+          const simp = simplifySlope(rise, run);
+          handleWin(`RADICAL RIDE! Rise <b>${rise}</b> ÷ Run <b>${run}</b> simplifies to <b>m = ${simp.text}</b>!`);
+        });
+      } else {
+        const simp = simplifySlope(rise, run);
+        handleOops(`Wipeout! Your ramp has <b>Rise ${rise} / Run ${run} = ${simp.text}</b>. Aim for <b>m = ${p.targetLabel}</b> (Rise <b>${p.targetNum}</b> for every Run <b>${p.targetDen}</b>)!`);
+      }
+    }
+
+    function checkReadChoice(choice) {
+      const p = state.prob;
+      if (choice === p.targetLabel) {
+        animateSkate(() => {
+          handleWin(`BULLSEYE! Every point on this line has <b>y / x = ${p.y2} / ${p.x2} = ${p.targetLabel}</b>, so the slope is <b>${p.targetLabel}</b>!`);
+        });
+      } else {
+        handleOops(`Not quite <b>${choice}</b>! Look at the triangle: <b>Rise (${p.y2}) ÷ Run (${p.x2})</b>. Don't flip Rise and Run!`);
+      }
+    }
+
+    /* =========================================================================
+       8. BOOT ON LOAD
+       ========================================================================= */
+    window.addEventListener('DOMContentLoaded', () => {
+      updateModeTabs();
+      generateProblem();
+    });
+  </script>
+</body>
+</html>

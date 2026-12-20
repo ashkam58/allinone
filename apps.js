@@ -33,10 +33,12 @@ const LAGOON = "/play/logic-lagoon/#";
 window.APPS = [
   // ---------- MATHS: warm-ups and mixed practice ----------
   { id: "galaxy", title: "Warm-Up Galaxy", subject: "maths", topic: "Warm-ups and mixed practice", grades: [1, 12], about: "Pick your grade, choose a planet and play a 15-minute warm-up.", url: "https://warriors-warmups.vercel.app" },
+  { id: "mathwarmup", title: "Math Warm-Up", subject: "maths", topic: "Warm-ups and mixed practice", grades: [1, 10], about: "Endless questions that get harder or gentler as you play.", url: "/play/warm-up/" },
   { id: "pip", title: "Pip's Outback Maths Arcade", subject: "maths", topic: "Warm-ups and mixed practice", grades: [1, 1], about: "Ten-frames, make 10, patterns, skip counting and Australian coins.", url: PIP },
   { id: "safari", title: "Maths Safari", subject: "maths", topic: "Warm-ups and mixed practice", grades: [1, 1], about: "Fifteen short activities on numbers, patterns, measuring and shapes.", url: "/play/maths-safari/" },
   { id: "g3mix", title: "Grade 3 Maths Playground", subject: "maths", topic: "Warm-ups and mixed practice", grades: [3, 3], about: "Place value, arrays, fractions, time, shapes and graphs in one place.", url: IXL + "grade3/grade3Mega.html" },
   { id: "ninja", title: "Math Ninja Dojo", subject: "maths", topic: "Warm-ups and mixed practice", grades: [3, 8], about: "Fast mental maths with combos and three difficulty levels.", url: FLIX + "mathNinjaDojo.html" },
+  { id: "cosmic", title: "Cosmic Crunch", subject: "maths", topic: "Warm-ups and mixed practice", grades: [7, 7], about: "Four labs on integers, equations, percentages and angles.", url: "/play/cosmic-crunch/" },
   { id: "mathflix", title: "MathFlix", subject: "maths", topic: "Warm-ups and mixed practice", grades: [3, 12], about: "The full game shelf, including circle theorems and calculus.", url: "https://mathflix-xi.vercel.app" },
 
   // ---------- MATHS: number sense ----------
@@ -120,6 +122,10 @@ window.APPS = [
   { id: "areafactor", title: "Area Model Factoring", subject: "maths", topic: "Algebra", grades: [7, 8], about: "Find the common factor using an area model.", url: IXL + "grade7/areaModelFactor.html" },
   { id: "inequality", title: "Inequality Island", subject: "maths", topic: "Algebra", grades: [7, 9], about: "Twelve mini skills on inequalities, with adaptive practice.", url: "https://chapterinequalities.vercel.app" },
   { id: "functions", title: "Function Heroes", subject: "maths", topic: "Algebra", grades: [8, 9], about: "Function notation in a comic, with a lab and a boss exam.", url: "https://mcdaougalllittlehighschoolalgebracl.vercel.app" },
+  { id: "funcfactory", title: "Function Factory", subject: "maths", topic: "Algebra", grades: [8, 9], about: "Fill the table, plot the points and find the slope.", url: "/play/function-factory/" },
+  { id: "skater", title: "Boardwalk Slope Skater", subject: "maths", topic: "Algebra", grades: [7, 8], about: "Build a ramp to see what rise over run means.", url: "/play/slope-skater/" },
+  { id: "turbo", title: "Algebra 1 Turbo Warm-Up", subject: "maths", topic: "Algebra", grades: [8, 9], about: "Four stations: equations, systems, exponents and area models.", url: "/play/algebra-turbo/" },
+  { id: "systems", title: "Systems Quest", subject: "maths", topic: "Algebra", grades: [8, 9], about: "Find where two lines meet, by graphing, substitution and elimination.", url: "/play/systems-quest/", laptop: true },
 
   // ---------- MATHS: geometry ----------
   { id: "shapehero", title: "Shape Hero", subject: "maths", topic: "Geometry", grades: [3, 4], about: "Name triangles and quadrilaterals by their sides and angles.", url: IXL + "grade3/shape3.html" },

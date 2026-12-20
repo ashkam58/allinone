@@ -129,7 +129,7 @@ window.COURSES = [
     ],
     aims: ["Solve equations with the variable on both sides","Expand and factorise with identities","Find squares, cubes and roots","Calculate compound interest and percentage change","Find surface area and volume of solids"],
     stuck: [["Memorising (a + b)²","We cut a square into four pieces, so 2ab is something to see."], ["Factorising","We expand first, then run it backwards."], ["A dozen volume formulas","We build them all from base area × height."]],
-    apps: ["eqquest","areafactor","parallel","congruent","scatter","functions"]
+    apps: ["eqquest","turbo","areafactor","skater","congruent","functions"]
   },
   {
     id: "c9", slug: "class-9-maths", group: "maths", tile: "9", name: "Class 9 maths",
@@ -148,7 +148,7 @@ window.COURSES = [
     ],
     aims: ["Place irrational numbers on a number line","Use the remainder and factor theorems","Plot points and draw the graph of a line","Write a geometry proof with reasons","Use Heron's formula and read grouped data"],
     stuck: [["Writing proofs","We use one layout every time: given, to prove, proof."], ["Is √2 a real number?","We draw it with a right triangle."], ["Graphs of equations","We plot three points, so the third checks the first two."]],
-    apps: ["anglelab","congruent","chords","zombie","scatter","transform"]
+    apps: ["systems","funcfactory","anglelab","congruent","chords","zombie"]
   },
   {
     id: "c10", slug: "class-10-maths", group: "maths", tile: "10", name: "Class 10 maths",

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>LearnFun Math Warm-Up — The Ultimate Interactive Math Playground</title>
+  <meta name="description" content="Free interactive maths warm-ups for Kindergarten to Grade 10. Jump on number lines, slice fraction pizzas, balance equations and practise with unlimited questions that adapt to your child.">
+  <link rel="canonical" href="https://learnfunlive.com/play/warm-up/">
+  <meta name="theme-color" content="#7B4DFF">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="LearnFun">
+  <meta property="og:title" content="LearnFun Math Warm-Up — The Ultimate Interactive Math Playground">
+  <meta property="og:description" content="Wake up your brain, explore numbers and become a math superstar! Interactive visual maths practice for Kindergarten to Grade 10.">
+  <meta property="og:url" content="https://learnfunlive.com/play/warm-up/">
+  <meta property="og:image" content="https://learnfunlive.com/play/warm-up/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="LearnFun Math Warm-Up: colourful maths playground with friendly characters">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="LearnFun Math Warm-Up — The Ultimate Interactive Math Playground">
+  <meta name="twitter:description" content="Interactive visual maths practice with unlimited adaptive questions, for Kindergarten to Grade 10.">
+  <meta name="twitter:image" content="https://learnfunlive.com/play/warm-up/assets/og-image.png">
+  <link rel="icon" href="/play/warm-up/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/play/warm-up/assets/icon-192.png">
+  <link rel="manifest" href="/play/warm-up/manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="/play/warm-up/css/base.css">
+  <link rel="stylesheet" href="/play/warm-up/css/app.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[
+    {"@type":"Organization","@id":"https://learnfun.in/#org","name":"LearnFun","url":"https://learnfunlive.com/play/warm-up/","slogan":"Learn. Explore. Play.","description":"Interactive learning in Mathematics, Coding, and more.","contactPoint":{"@type":"ContactPoint","telephone":"+91-8002416363","contactType":"customer support","url":"https://wa.me/918002416363"}},
+    {"@type":"WebSite","@id":"https://learnfun.in/#site","url":"https://learnfunlive.com/play/warm-up/","name":"LearnFun","publisher":{"@id":"https://learnfun.in/#org"}},
+    {"@type":"WebApplication","name":"LearnFun Math Warm-Up","url":"https://learnfunlive.com/play/warm-up/","applicationCategory":"EducationalApplication","operatingSystem":"Any (web browser)","isAccessibleForFree":true,"educationalLevel":"Kindergarten to Grade 10","audience":{"@type":"EducationalAudience","educationalRole":"student"},"publisher":{"@id":"https://learnfun.in/#org"}}
+  ]}
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script type="module" src="/play/warm-up/js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="deco" aria-hidden="true">
+    <canvas id="hero3d" class="hero3d"></canvas>
+    <span class="fl f1">+</span><span class="fl f2">÷</span><span class="fl f3">×</span><span class="fl f4">π</span><span class="fl f5">7</span><span class="fl f6">%</span><span class="fl f7">=</span><span class="fl f8">½</span><span class="fl f9">△</span><span class="fl f10">○</span><span class="fl f11">3</span><span class="fl f12">√</span>
+    <span class="cloud c1"></span><span class="cloud c2"></span><span class="cloud c3"></span>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="#/" aria-label="LearnFun Math Warm-Up home">
+      <img src="/play/warm-up/assets/favicon.svg" alt="" width="40" height="40">
+      <span class="brand-text"><strong>LearnFun</strong><small>Math Warm-Up</small></span>
+    </a>
+    <nav class="mainnav" aria-label="Main">
+      <a class="nav-link" data-nav="grades" href="#/grades"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Grades</a>
+      <a class="nav-link" data-nav="topics" href="#/explore"><i class="fa-solid fa-compass" aria-hidden="true"></i> Topics</a>
+      <a class="nav-link" data-nav="daily" href="#/daily"><i class="fa-solid fa-calendar-day" aria-hidden="true"></i> Daily Challenge</a>
+      <a class="nav-link" data-nav="progress" href="#/progress"><i class="fa-solid fa-chart-simple" aria-hidden="true"></i> Progress</a>
+    </nav>
+    <div class="top-actions">
+      <a id="grade-chip" class="grade-chip" href="#/grades" title="Change grade"><i class="fa-solid fa-school" aria-hidden="true"></i> <span>Choose grade</span></a>
+      <button id="music-btn" class="icon-btn" type="button" aria-pressed="false" title="Turn music on"><i class="fa-solid fa-volume-high" aria-hidden="true"></i><span class="sr-only">Music</span></button>
+      <button id="settings-btn" class="icon-btn" type="button" title="Sound and comfort settings"><i class="fa-solid fa-sliders" aria-hidden="true"></i><span class="sr-only">Settings</span></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="home" class="view view-home" aria-labelledby="hero-title">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><i class="fa-solid fa-star" aria-hidden="true"></i> Free maths warm-ups · Kindergarten to Grade 10</p>
+          <h1 id="hero-title">WELCOME TO THE <span class="pop-word">MATH PLAYGROUND!</span></h1>
+          <p class="lead">Wake up your brain, explore numbers, and become a math superstar!</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-xl" href="#/start"><i class="fa-solid fa-rocket" aria-hidden="true"></i><span>Start Practicing</span></a>
+            <a class="btn btn-sky btn-lg" href="#/grades"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span>Select Your Grade</span></a>
+            <a class="btn btn-mint btn-lg" href="#/explore"><i class="fa-solid fa-compass" aria-hidden="true"></i><span>Explore Topics</span></a>
+            <a class="btn btn-coral btn-lg" href="#/daily"><i class="fa-solid fa-calendar-day" aria-hidden="true"></i><span>Daily Math Challenge <small id="daily-status">6 fresh questions today</small></span></a>
+          </div>
+        </div>
+        <div class="hero-stage">
+          <div class="bubble hero-bubble" id="hero-bubble">Hi! I'm Digit. Let's wake up those number muscles!</div>
+          <div class="hero-mascot" id="hero-mascot" role="img" aria-label="Digit, the friendly purple number buddy, waving hello"></div>
+          <div class="hero-plinth" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <section class="card progress-overview" aria-labelledby="po-h">
+        <h2 id="po-h"><i class="fa-solid fa-chart-simple" aria-hidden="true"></i> Your progress</h2>
+        <div id="home-progress"><p class="muted">Your stars, streaks and badges will appear here after your first warm-up.</p></div>
+      </section>
+
+      <section class="how" aria-labelledby="how-h">
+        <h2 id="how-h" class="section-title">How the warm-up works</h2>
+        <ol class="how-steps">
+          <li><span class="how-n">1</span><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><h3>Pick your grade</h3><p>Only the topics that fit your grade appear, in a sensible learning order.</p></li>
+          <li><span class="how-n">2</span><i class="fa-solid fa-hand-pointer" aria-hidden="true"></i><h3>Play with the idea</h3><p>Every topic has a picture you can drag, tap and change — number lines, pizzas, balances, 3D cubes and more.</p></li>
+          <li><span class="how-n">3</span><i class="fa-solid fa-infinity" aria-hidden="true"></i><h3>Warm up without limits</h3><p>Fresh questions keep coming. They get trickier when you are ready and gentler when you need it.</p></li>
+        </ol>
+      </section>
+
+      <section class="cast" aria-labelledby="cast-h">
+        <h2 id="cast-h" class="section-title">Meet your maths buddies</h2>
+        <div class="cast-row">
+          <figure data-char="digit"><div class="cast-art"></div><figcaption><strong>Digit</strong><span>Number sense</span></figcaption></figure>
+          <figure data-char="professor"><div class="cast-art"></div><figcaption><strong>Professor Multiplication</strong><span>Arithmetic</span></figcaption></figure>
+          <figure data-char="chef"><div class="cast-art"></div><figcaption><strong>Fraction Chef</strong><span>Fractions &amp; decimals</span></figcaption></figure>
+          <figure data-char="captain"><div class="cast-art"></div><figcaption><strong>Captain Integer</strong><span>Integers</span></figcaption></figure>
+          <figure data-char="alien"><div class="cast-art"></div><figcaption><strong>Algebra Alien</strong><span>Algebra</span></figcaption></figure>
+          <figure data-char="bot"><div class="cast-art"></div><figcaption><strong>Geometry Bot</strong><span>Geometry</span></figcaption></figure>
+          <figure data-char="dino"><div class="cast-art"></div><figcaption><strong>Data Dino</strong><span>Measurement &amp; data</span></figcaption></figure>
+        </div>
+      </section>
+
+      <section class="grades-strip" aria-labelledby="gs-h">
+        <h2 id="gs-h" class="section-title">Maths warm-ups for every grade</h2>
+        <ul class="grade-links">
+          <li><a href="/play/warm-up/math-warm-up/kindergarten/" style="--gc:#FF5FA2"><b>K</b><span>Kindergarten</span></a></li>
+          <li><a href="/play/warm-up/math-warm-up/grade-1/" style="--gc:#FF7A59"><b>1</b><span>Grade 1</span></a></li>
+          <li><a href="/play/warm-up/math-warm-up/grade-2/" style="--gc:#FFB020"><b>2</b><span>Grade 2</span></a></li>
+          <li><a href="/play/warm-up/math-warm-up/grade-3/" style="--gc:#2ED9A3"><b>3</b><span>Grade 3</span></a></li>
+          <li><a href="/play/warm-up/math-warm-up/grade-4/" style="--gc:#3BB3FF"><b>4</b><span>Grade 4</span></a></li>
+          <li><a href="/play/warm-up/math-warm-up/grade-5/" style="--gc:#7B4DFF"><b>5</b><span>Grade 5</span></a></li>
+          <li><a href="/play/warm-up/math-warm-up/grade-6/" style="--gc:#FF5FA2"><b>6</b><span>Grade 6</span></a></li>
+          <li><a href="/play/warm-up/math-warm-up/grade-7/" style="--gc:#FF7A59"><b>7</b><span>Grade 7</span></a></li>
+          <li><a href="/play/warm-up/math-warm-up/grade-8/" style="--gc:#2ED9A3"><b>8</b><span>Grade 8</span></a></li>
+          <li><a href="/play/warm-up/math-warm-up/grade-9/" style="--gc:#3BB3FF"><b>9</b><span>Grade 9</span></a></li>
+          <li><a href="/play/warm-up/math-warm-up/grade-10/" style="--gc:#7B4DFF"><b>10</b><span>Grade 10</span></a></li>
+        </ul>
+        <p class="center"><a class="link-btn" href="/play/warm-up/math-warm-up/">Browse all maths warm-up topics <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></p>
+      </section>
+
+      <section class="parents card" aria-labelledby="par-h">
+        <div class="parents-icon" aria-hidden="true"><i class="fa-solid fa-people-roof"></i></div>
+        <div>
+          <h2 id="par-h">A short note for parents</h2>
+          <p>LearnFun Math Warm-Up is a short daily practice routine. Children choose their grade, explore a topic with a hands-on picture, then answer an unlimited stream of questions that are generated and checked by the computer — so every answer is mathematically exact.</p>
+          <ul class="ticks">
+            <li><i class="fa-solid fa-check" aria-hidden="true"></i> Difficulty adapts: three correct answers in a row unlock harder questions; repeated mistakes bring a simpler explanation and a similar question.</li>
+            <li><i class="fa-solid fa-check" aria-hidden="true"></i> Mistakes are never punished. Every wrong answer gets a hint, a second try and a step-by-step explanation.</li>
+            <li><i class="fa-solid fa-check" aria-hidden="true"></i> No sign-up and no ads. Progress is saved only in this browser on this device.</li>
+            <li><i class="fa-solid fa-check" aria-hidden="true"></i> Ten to fifteen minutes a day works well. Music is optional and starts only when your child turns it on.</li>
+          </ul>
+        </div>
+      </section>
+
+      <div class="duo">
+        <section class="contact-card" aria-labelledby="contact-h">
+          <div class="contact-art" data-char="professor" aria-hidden="true"></div>
+          <div class="contact-body">
+            <p class="contact-brand">LearnFun</p>
+            <h3 id="contact-h">Learn. Explore. Play.</h3>
+            <p>Interactive learning in Mathematics, Coding, and more.</p>
+            <ul class="contact-list">
+              <li><i class="fa-solid fa-globe" aria-hidden="true"></i><a href="https://learnfun.in">learnfun.in</a></li>
+              <li><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><a href="https://wa.me/918002416363" target="_blank" rel="noopener">+91 80024 16363</a></li>
+            </ul>
+            <a class="btn btn-whatsapp btn-lg" href="https://wa.me/918002416363?text=Hello%20LearnFun!%20I%20would%20like%20to%20know%20more%20about%20your%20interactive%20mathematics%20learning%20classes." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>Chat with LearnFun on WhatsApp</span></a>
+          </div>
+        </section>
+        <section class="share-card card" aria-labelledby="share-h">
+          <div class="share-art" data-char="digit" data-mood="cheer" aria-hidden="true"></div>
+          <div>
+            <h3 id="share-h">Having fun with mathematics?</h3>
+            <p>Invite your friends to LearnFun!</p>
+            <div class="share-actions">
+              <button class="btn btn-primary" type="button" data-share><i class="fa-solid fa-share-nodes" aria-hidden="true"></i><span>Share</span></button>
+              <a class="btn btn-whatsapp" href="https://wa.me/?text=I'm%20practising%20maths%20on%20LearnFun%20Math%20Warm-Up%20%E2%80%94%20puzzles%2C%20number%20lines%20and%20pizzas!%20Come%20and%20play%3A%20https%3A%2F%2Flearnfunlive.com%2Fplay%2Fwarm-up%2F" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span></a>
+              <button class="btn btn-ghost" type="button" data-copy><i class="fa-solid fa-link" aria-hidden="true"></i><span>Copy link</span></button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <div id="view" class="view" hidden></div>
+  </main>
+
+  <nav class="tabbar" aria-label="Quick navigation">
+    <a href="#/" data-nav="home"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Home</span></a>
+    <a href="#/explore" data-nav="topics"><i class="fa-solid fa-compass" aria-hidden="true"></i><span>Topics</span></a>
+    <a href="#/daily" data-nav="daily"><i class="fa-solid fa-calendar-day" aria-hidden="true"></i><span>Daily</span></a>
+    <a href="#/progress" data-nav="progress"><i class="fa-solid fa-chart-simple" aria-hidden="true"></i><span>Progress</span></a>
+  </nav>
+
+  <a class="wa-fab" href="https://wa.me/918002416363?text=Hello%20LearnFun!%20I%20would%20like%20to%20know%20more%20about%20your%20interactive%20mathematics%20learning%20classes." target="_blank" rel="noopener" aria-label="Chat with LearnFun on WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+
+  <footer class="site-footer">
+    <div class="foot-grid">
+      <div><p class="foot-brand"><img src="/play/warm-up/assets/favicon.svg" alt="" width="32" height="32"> LearnFun</p><p>Learn. Explore. Play.<br>Interactive learning in Mathematics, Coding, and more.</p></div>
+      <nav aria-label="Maths warm-up pages"><h2>Maths warm-ups</h2><ul><li><a href="/play/warm-up/math-warm-up/">All topics</a></li><li><a href="/play/warm-up/math-warm-up/grade-1/">Grade 1</a></li><li><a href="/play/warm-up/math-warm-up/grade-3/">Grade 3</a></li><li><a href="/play/warm-up/math-warm-up/grade-6/">Grade 6</a></li><li><a href="/play/warm-up/math-warm-up/grade-6/integers/">Grade 6 integers</a></li><li><a href="/play/warm-up/math-warm-up/grade-8/">Grade 8</a></li></ul></nav>
+      <nav aria-label="Play"><h2>Play</h2><ul><li><a href="#/grades">Select your grade</a></li><li><a href="#/daily">Daily Math Challenge</a></li><li><a href="#/progress">My progress</a></li></ul></nav>
+      <div><h2>Contact</h2><ul><li><a href="https://learnfun.in">learnfun.in</a></li><li><a href="https://wa.me/918002416363" target="_blank" rel="noopener">WhatsApp +91 80024 16363</a></li></ul></div>
+    </div>
+    <p class="foot-copy">© <span id="yr">2026</span> LearnFun · Progress is stored only on your device.</p>
+  </footer>
+  <noscript><p class="noscript">LearnFun Math Warm-Up needs JavaScript for its interactive practice. You can still read our <a href="/play/warm-up/math-warm-up/">maths topic guides</a>.</p></noscript>
+  <script type="module">
+    import { characterSVG } from '/play/warm-up/js/data/characters.js';
+    import { shareApp, copyLink } from '/play/warm-up/js/ui/share.js';
+    document.querySelectorAll('[data-char]').forEach((el) => { const t = el.querySelector('.cast-art') || el; t.innerHTML = characterSVG(el.dataset.char, el.dataset.mood || 'happy'); });
+    document.querySelectorAll('[data-share]').forEach((b) => b.addEventListener('click', () => shareApp()));
+    document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', () => copyLink()));
+    document.getElementById('yr').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
