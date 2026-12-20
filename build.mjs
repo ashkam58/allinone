@@ -4,11 +4,19 @@ import fs from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
+import { COURSE, LESSONS } from "./codequest/search.js";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url)), OUT = path.join(ROOT, "dist");
 globalThis.window = {};
 for (const f of ["site.js", "apps.js", "courses.js", "guides.js", "src/cards.js", "src/skills.js"]) (0, eval)(fs.readFileSync(path.join(ROOT, f), "utf8"));
 const { SITE, APPS, COURSES, GUIDES, GUIDES_UPDATED, SKILLS, LF } = window, { SUBJECTS, esc, slug, plural, gradeText, cards, groups } = LF;
+
+const lessons = JSON.parse(fs.readFileSync(path.join(ROOT, "codequest/lessons.json"), "utf8")).map(l => {
+  if (!LESSONS[l.id]) throw new Error(`codequest/search.js: lesson ${l.id} needs an address, a question and an answer`);
+  const [s, q, a] = LESSONS[l.id];
+  return { ...l, q, a, path: `${COURSE.path}${s}/` };
+});
+if (new Set(lessons.map(l => l.path)).size !== lessons.length) throw new Error("codequest/search.js: two lessons have the same address");
 
 const host = process.env.SITE_URL || SITE.address;
 const BASE = (host.startsWith("http") ? host : "https://" + host).replace(/\/$/, "");
@@ -56,11 +64,13 @@ const TOPICS = {
   "Data and statistics": ["statistics", "Data and statistics apps", "Make charts, read scatter plots and see what one outlier does to a trend."],
   "First steps in coding": ["learn-coding", "Coding for beginners", "No experience needed. Give a computer its first instructions, find out what code is, and build a first project."],
   "Python": ["python", "Python for kids and teens", "Type real Python in the browser: print, variables, strings, loops and functions, with practice from first class to interview level."],
+  "Web development": ["html-css-javascript", "HTML, CSS and JavaScript for kids", `Learn to build websites, free. ${lessons.length} lessons go from a first heading to games, a to-do app and a portfolio. Read a lesson here, then write the code in an editor that checks it.`,
+    `HTML, CSS & JavaScript for Kids: ${lessons.length} Free Lessons`],
   "Computer science and algorithms": ["computer-science", "Computer science and algorithms", "Watch algorithms run step by step: trace tables, flowcharts, sliding windows and Big-O, for GCSE and for first interviews."]
 };
 const SUBJECT_INFO = {
   maths: ["Maths games and apps", "From first counting to algebra and trigonometry. Every app gives the student something to move, build or test, then asks questions about it."],
-  coding: ["Coding apps for kids and teens", "Start with what a computer does, write real Python in the browser, then watch algorithms run line by line."],
+  coding: ["Coding apps for kids and teens", "Start with what a computer does, write real Python in the browser, build websites with HTML, CSS and JavaScript, then watch algorithms run line by line."],
   logic: ["Logic puzzles for kids", "Clue grids, odd one out, number paths and picture sudoku. Short puzzles that train careful thinking."],
   science: ["Science apps", "Read a measuring cylinder, move electrons and explore the periodic table."],
   chess: ["Chess endgame practice", "Learn the checkmates every player needs, on a board that answers back."],
@@ -89,15 +99,40 @@ for (const [key, [h1, intro]] of Object.entries(SUBJECT_INFO)) {
     body: groups(apps, { pages: Object.fromEntries(Object.entries(TOPICS).map(([t, [s]]) => [t, `/${s}/`])) })
   });
 }
-for (const [topic, [s, h1, intro]] of Object.entries(TOPICS)) {
+const lessonList = list => `<ol class="lessons">${list.map(l => `<li value="${l.id}"><a href="${l.path}">${esc(l.q)}</a></li>`).join("")}</ol>`;
+for (const [topic, [s, h1, intro, title]] of Object.entries(TOPICS)) {
   const apps = APPS.filter(a => a.topic === topic);
   if (!apps.length) continue;
   const subject = apps[0].subject;
   pages.push({
     path: `/${s}/`, crumb: topic, parent: [SUBJECTS[subject], `/${subject}/`], topic, subject, apps, tone: pages.find(p => p.path === `/${subject}/`).tone,
-    h1, title: `${h1}: ${apps.length} Free Apps for ${span12(apps)} | LearnFun`, intro, body: cards(apps)
+    h1, title: `${title || `${h1}: ${apps.length} Free Apps for ${span12(apps)}`} | LearnFun`, intro,
+    body: cards(apps) + (`/${s}/` === COURSE.path ? Object.entries(COURSE.worlds).map(([w, name]) => `<section class="topic"><h2>${esc(name)}</h2>${lessonList(lessons.filter(l => l.world === w))}</section>`).join("") : "")
   });
 }
+
+// ---------- one page for all maths classes, and one for all coding classes ----------
+const CLASS_PAGES = {
+  maths: {
+    path: "/classes/online-maths-classes/", crumb: "Online maths classes", h1: "Online maths classes for school students", title: "Online Maths Classes for Class 1 to 10 and 12: Fees",
+    intro: "Live maths classes that follow your child's board and textbook, one to one or in a small group of up to 6. Choose a class to see its chapters, week by week.",
+    heading: "What each class covers", head: ["Class", "First chapters in the plan"],
+    rows: () => COURSES.filter(c => c.group === "maths").map(c => [c, c.weeks.slice(0, 3).map(w => w[1]).join("; ")]),
+    faqs: [["Which boards do you teach?", "CBSE, ICSE and state boards. Tell us your board and textbook, and the teacher follows that order."],
+      ["How do I know where my child should start?", "Take the free maths check. It asks eight questions for your child's grade and shows what is going well and what to practise. The teacher looks again in the demo class."]],
+    next: ["Not sure where to start?", "Eight questions show what is going well and what to practise.", "/maths-check/", "Take the free maths check"], apps: ["mathwarmup", "slicer", "eqquest"]
+  },
+  coding: {
+    path: "/classes/coding-for-kids/", crumb: "Coding classes for kids", h1: "Online coding classes for kids", title: "Online Coding Classes for Kids: Courses, Ages & Fees",
+    intro: "Live classes in Scratch, Python, web development, game development and AI, one to one or in a small group of up to 6. Each course has a weekly plan and a clear price.",
+    heading: "Which course should my child start with?", head: ["Course", "A good choice if your child"],
+    rows: () => Object.entries({ scratch: "is 7 to 11 and new to coding. They join blocks to make games, so there is no typing to slow them down.", games: "is 9 or older and wants to make games.", python: "is 10 or older and ready to type real code.",
+      ai: "is 11 or older and curious about how AI works.", web: "is 12 or older and wants to build websites with HTML, CSS and JavaScript." }).map(([id, t]) => [COURSES.find(c => c.id === id), t]),
+    faqs: [["Does my child need any experience?", "No. Each course starts from the beginning, and the teacher moves faster if your child already knows some of it."],
+      ["What do we need at home?", "A computer with a browser and an internet connection. A laptop is best for typing code."]],
+    next: ["Scratch or Python?", "A short answer by age, with something free to try in each.", "/parents/scratch-or-python/", "Help me choose"], apps: ["codekids", "jungle", "loopquest"]
+  }
+};
 
 // ---------- pieces used on every page ----------
 const wa = text => `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(text)}`;
@@ -130,7 +165,7 @@ const footer = `<footer class="foot"><div class="wrap">
 <address><a href="https://wa.me/${SITE.whatsapp}" target="_blank" rel="noopener">WhatsApp ${SITE.whatsappText}</a><a href="tel:${SITE.phone}">Call ${SITE.phoneText}</a><a href="${SITE.website}">learnfun.in</a><a href="${SITE.instagram}" target="_blank" rel="noopener">Instagram</a><a href="${SITE.facebook}" target="_blank" rel="noopener">Facebook</a><a href="${SITE.linkedin}" target="_blank" rel="noopener">LinkedIn</a></address></div>
 <nav aria-label="All pages"><h2>Free apps</h2><ul>${pages.map(p => `<li><a href="${p.path}">${esc(p.crumb)}</a></li>`).join("")}</ul>
 <h2>Help for parents</h2><ul><li><a href="/maths-check/">Free maths check</a></li>${GUIDES.map(g => `<li><a href="/parents/${g.slug}/">${esc(g.crumb)}</a></li>`).join("")}</ul>
-<h2>Live classes</h2><ul><li><a href="/classes/">All classes and fees</a></li>${COURSES.map(c => `<li><a href="${c.path}">${esc(c.name)}</a></li>`).join("")}</ul></nav>
+<h2>Live classes</h2><ul><li><a href="/classes/">All classes and fees</a></li>${Object.values(CLASS_PAGES).map(g => `<li><a href="${g.path}">${esc(g.crumb)}</a></li>`).join("")}${COURSES.map(c => `<li><a href="${c.path}">${esc(c.name)}</a></li>`).join("")}</ul></nav>
 </div></footer>`;
 
 // ---------- live classes: picker, fees and reasons ----------
@@ -193,6 +228,9 @@ const player = `<section id="player" class="player" aria-label="App" hidden>
 <div id="stage" class="stage"></div></section>
 <div id="toast" class="toast" role="status"></div>`;
 
+// Google shows about 160 characters, so a description ends at the last whole sentence that fits
+const brief = t => { const all = t.split(/(?<=[.!?]) (?=[A-Z0-9&<|])/); let s = ""; for (const x of all) { if (s && (s + " " + x).length > 165) break; s = s ? s + " " + x : x; } if (s.length < 80) s = t; return s.length <= 200 ? s : s.slice(0, 160).replace(/[ ,;:]+\S*$/, "") + "…"; };
+
 function html(p, main) {
   const url = BASE + p.path, graph = { "@context": "https://schema.org", "@graph": p.schema };
   return `<!DOCTYPE html>
@@ -201,11 +239,11 @@ function html(p, main) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(p.title)}</title>
-<meta name="description" content="${esc(p.description)}">
+<meta name="description" content="${esc(brief(p.description))}">
 ${p.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">`}
 <meta name="theme-color" content="#FFD23F">
 <meta property="og:type" content="website"><meta property="og:site_name" content="LearnFun"><meta property="og:url" content="${url}">
-<meta property="og:title" content="${esc(p.title)}"><meta property="og:description" content="${esc(p.description)}">
+<meta property="og:title" content="${esc(p.title)}"><meta property="og:description" content="${esc(brief(p.description))}">
 <meta property="og:image" content="${BASE}/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="LearnFun: maths you can play, code you can run">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/site.webmanifest">
@@ -244,7 +282,7 @@ const TONE = { maths: "blue", coding: "purple", contests: "yellow", skills: "gre
 
 function coursePage(c) {
   const isMaths = c.group === "maths", topics = c.weeks.map(w => w[1]);
-  const title = `${isMaths ? `${c.name.replace(" maths", "")} Online Maths Classes: Syllabus & Fees` : `${c.h1.replace(/ online$/, "").replace(/ online classes$/, " Classes")}: Plan & Fees`} | LearnFun`;
+  const title = c.title ? c.title + " | LearnFun" : `${isMaths ? `${c.name.replace(" maths", "")} Online Maths Classes: Syllabus & Fees` : `${c.h1.replace(/ online$/, "").replace(/ online classes$/, " Classes")}: Plan & Fees`} | LearnFun`;
   const faqs = [
     [`How much do ${c.name} online classes cost?`, `In India, a small group class is ${rupees(c.group1)} and one to one is ${rupees(c.one1)}. The full course of ${c.classes} classes is ${rupees(c.group1 * c.classes)} in a group or ${rupees(c.one1 * c.classes)} one to one. Choose your country above to see other prices.`],
     ["Is the demo class free?", "Yes. It is a normal class with a real teacher, and you do not need to give any payment details."],
@@ -268,9 +306,65 @@ function coursePage(c) {
 ${isMaths && c.id !== "c12" ? `<aside class="nudge"><p><b>Not sure this is the right place to start?</b> Eight questions show what is going well and what to practise.</p><a class="btn ink" href="/maths-check/?grade=${/^c(\d+)$/.exec(c.id)[1]}">Take the free maths check</a></aside>` : ""}
 <section id="results"><h2>Try these free before you join</h2>${cards(c.apps.map(id => APPS.find(a => a.id === id)))}</section>
 <section class="faq"><div><h2>Parents ask</h2><div>${faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div></div></section>
-<nav class="chips" aria-label="Other classes">${more.map(x => `<a href="${x.path}">${esc(x.name)}</a>`).join("")}<a href="/classes/">All classes and fees</a></nav></div>
+${c.id === "web" ? `<section><h2>Read the lessons first</h2><p class="note">${lessons.length} free lessons cover the same ground, from a first web page to a portfolio.</p>${lessonList([1, 8, 18, 24, 36, 42].map(id => lessons.find(l => l.id === id)))}<p class="actions"><a class="btn" href="${COURSE.path}">See all ${lessons.length} lessons</a></p></section>` : ""}
+<nav class="chips" aria-label="Other classes">${CLASS_PAGES[c.group] ? `<a href="${CLASS_PAGES[c.group].path}">${esc(CLASS_PAGES[c.group].crumb)}</a>` : ""}${more.map(x => `<a href="${x.path}">${esc(x.name)}</a>`).join("")}<a href="/classes/">All classes and fees</a></nav></div>
 ${why}
 ${booking({ course: c, grade: 0 })}`);
+}
+
+const courseTable = g => `<div class="scroll"><table class="all"><thead><tr><th scope="col">Course</th><th scope="col">For</th><th scope="col">Length</th><th scope="col">Small group</th><th scope="col">One to one</th></tr></thead><tbody>${COURSES.filter(c => c.group === g).map(c => `<tr><th scope="row"><a href="${c.path}">${esc(c.name)}</a></th><td>${esc(c.ages)}</td><td>${c.classes} classes, ${c.span} weeks</td><td>${money(c.group1)}</td><td>${money(c.one1)}</td></tr>`).join("")}</tbody></table></div>`;
+
+function classGroupPage(g) {
+  const p = CLASS_PAGES[g], list = COURSES.filter(c => c.group === g), low = k => Math.min(...list.map(c => c[k])), high = k => Math.max(...list.map(c => c[k]));
+  const faqs = [
+    ["How much do the classes cost?", `In India, a small group class costs ${rupees(low("group1"))} to ${rupees(high("group1"))}, and one to one costs ${rupees(low("one1"))} to ${rupees(high("one1"))}. It depends on the course. Choose your country above to see other prices.`],
+    ["Is the demo class free?", "Yes. It is a normal class with a real teacher, and you do not need to give any payment details."], ...p.faqs
+  ];
+  const [q, text, to, go] = p.next;
+  return html({
+    kind: "listing", path: p.path, crumb: p.crumb, title: p.title + " | LearnFun", description: `${p.intro} Book a free demo class.`,
+    schema: [ORG, { "@type": "ItemList", name: p.h1, itemListElement: list.map((c, i) => ({ "@type": "ListItem", position: i + 1, url: BASE + c.path })) }, crumbs([["Home", "/"], ["Classes and fees", "/classes/"], [p.crumb, p.path]])]
+  }, `${lead([["Home", "/"], ["Classes and fees", "/classes/"]], p.h1, p.intro, TONE[g], `<p class="facts"><span>${list.length} courses</span><span>From ${money(low("group1"))} a class</span><span>Free demo class</span></p>`)}
+<div class="wrap course both"><section>${country}<h2>Courses and fees</h2>${courseTable(g)}<p class="note">Prices are for one live class.</p></section>
+<section><h2>${esc(p.heading)}</h2><div class="scroll"><table class="facts-table"><thead><tr>${p.head.map(h => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${p.rows().map(([c, t]) => `<tr><th scope="row"><a href="${c.path}">${esc(c.name)}</a></th><td>${esc(t)}</td></tr>`).join("")}</tbody></table></div></section>
+<aside class="nudge"><p><b>${esc(q)}</b> ${esc(text)}</p><a class="btn ink" href="${to}">${esc(go)}</a></aside>
+<section id="results"><h2>Try these free before you join</h2>${cards(p.apps.map(id => APPS.find(a => a.id === id)))}</section>
+<section class="faq"><div><h2>Parents ask</h2><div>${faqs.map(([a, b]) => `<details><summary>${esc(a)}</summary><p>${esc(b)}</p></details>`).join("")}</div></div></section></div>
+${why}
+${booking({ subject: g })}`);
+}
+
+// ---------- one page for each HTML, CSS and JavaScript lesson ----------
+const words = t => esc(t).split(/(`` .+? ``|`[^`]+`)/).map(x => /^`.+`$/.test(x) ? `<code>${x.replace(/^(``|`)\s?|\s?(``|`)$/g, "")}</code>` : x.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/(^|[\s(])\*([^*\s][^*]*)\*/g, "$1<em>$2</em>")).join("").replace(/\*\*/g, "");
+const prose = t => t.split(/\n+(?=- )|(?<=\n- .*)\n(?!- )|\n{2,}/).map(b => b.trim()).filter(Boolean).reduce((out, b) => {
+  if (!b.startsWith("- ")) return [...out, `<p>${words(b).replace(/\n/g, "<br>")}</p>`];
+  const li = `<li>${words(b.slice(2))}</li>`;
+  return out.at(-1)?.startsWith("<ul") ? [...out.slice(0, -1), out.at(-1).replace("</ul>", li + "</ul>")] : [...out, `<ul class="ticks">${li}</ul>`];
+}, []).join("");
+const code = (t, name) => `<figure class="code"><figcaption>${name}</figcaption><pre tabindex="0"><code>${esc(t)}</code></pre></figure>`;
+const LANG = { html: "HTML", css: "CSS", js: "JavaScript" };
+function example(l, e) {
+  const has = ["html", "css", "js"].filter(k => e[k]);
+  if (e.js) return `${code(e.js, "JavaScript")}${has.length > 1 ? `<details class="rest"><summary>The HTML and CSS for this example</summary>${has.filter(k => k !== "js").map(k => code(e[k], LANG[k])).join("")}</details>` : ""}`;
+  const doc = `<!doctype html><html lang="en"><meta name="viewport" content="width=device-width"><style>body{font-family:system-ui,sans-serif}</style>${e.css ? `<style>${e.css}</style>` : ""}${e.html || ""}`;
+  return `<div class="pair"><div>${(l.world === "css" ? ["css", "html"] : has).filter(k => e[k]).map(k => code(e[k], LANG[k])).join("")}</div><figure class="code result"><figcaption>What you see</figcaption><iframe title="What this example looks like" loading="lazy" sandbox srcdoc="${esc(doc)}"></iframe></figure></div>`;
+}
+function lessonPage(l, i) {
+  const trail = [["Home", "/"], ["Coding", "/coding/"], [COURSE.name, COURSE.path]], web = COURSES.find(c => c.id === "web"), open = `/play/codequest-kids/#/lesson/${l.id}`;
+  const near = [lessons[i - 1], lessons[i + 1]], plain = t => t.replace(/[`*]/g, "");
+  return html({
+    kind: "listing", path: l.path, crumb: l.title, title: `${l.q} | LearnFun`, description: l.a,
+    schema: [ORG, { "@type": "LearningResource", name: l.q, description: l.a, url: BASE + l.path, learningResourceType: "Lesson", educationalLevel: "Beginner", typicalAgeRange: "9-18", teaches: l.goals.map(plain), inLanguage: "en", isAccessibleForFree: true, provider: { "@id": ORG["@id"] }, isPartOf: { "@type": "CreativeWork", name: "HTML, CSS and JavaScript for kids", url: BASE + COURSE.path } }, crumbs([...trail, [l.title, l.path]])]
+  }, `${lead(trail, l.q, l.a, "purple", `<p class="facts"><span>Lesson ${l.id} of ${lessons.length}: ${esc(l.title)}</span><span>Ages 9 and up</span><span>Free</span></p><div class="actions"><a class="btn big ink" href="${open}">Try it in the editor</a></div>`)}
+<article class="wrap course guide lesson">
+<section><h2>What you will learn</h2><ul class="ticks">${l.goals.map(g => `<li>${words(g)}</li>`).join("")}</ul></section>
+${l.concepts.map(c => `<section><h2>${esc(c.title)}</h2>${prose(c.body)}${example(l, c.example)}<p><b>Watch out:</b> ${words(c.bug)}</p>${c.goDeeper ? `<p><b>Go deeper:</b> ${words(c.goDeeper).replace(/\n/g, "<br>")}</p>` : ""}</section>`).join("\n")}
+<section><h2>Quick reference</h2><div class="scroll"><table class="facts-table ref"><thead><tr><th scope="col">Code</th><th scope="col">What it does</th></tr></thead><tbody>${l.cheatSheet.map(x => `<tr><td><code>${esc(x.code)}</code></td><td>${words(x.label)}</td></tr>`).join("")}</tbody></table></div></section>
+<section><h2>Check yourself</h2>${l.quiz.map(q => `<div class="ask"><p>${words(q.q)}</p>${q.code ? code(q.code, "Code") : ""}<ul>${q.options.map(o => `<li><code>${esc(plain(o))}</code></li>`).join("")}</ul><details><summary>Show the answer</summary><p><code>${esc(plain(q.options[q.answer]))}</code></p><p>${words(q.explain)}</p></details></div>`).join("")}</section>
+<section><h2>Build something with it</h2>${l.projects.map((p, n) => `<h3>${esc(p.title)}</h3><p class="kind">${n ? "On your own" : "Step by step"}</p>${prose(p.brief)}`).join("")}<p class="actions"><a class="btn big ink" href="${open}">Open this lesson in the editor</a></p><p class="note">The editor is free, with no email or password. It checks your code and saves your work in your browser.</p></section>
+<aside class="nudge"><p><b>Want a teacher beside you?</b> ${esc(web.name)} classes are live, for ages 12 and up, from ${money(web.group1)} a class.</p><a class="btn ink" href="${web.path}">See the weekly plan</a></aside>
+<nav class="near" aria-label="Other lessons">${near.map((x, n) => x ? `<a href="${x.path}" rel="${n ? "next" : "prev"}"><small>${n ? "Next" : "Previous"} lesson</small>${esc(x.q)}</a>` : "").join("")}<a href="${COURSE.path}"><small>The whole course</small>All ${lessons.length} lessons</a></nav></article>
+${booking({ course: web })}`);
 }
 
 function classesPage() {
@@ -280,7 +374,7 @@ function classesPage() {
     description: `Live online classes for Class 1 to 12: maths, coding, Python, AI, olympiad, Rubik's Cube and chess. Weekly plans and fees from ${rupees(275)} a class. Free demo.`,
     schema: [ORG, { "@type": "ItemList", name: h1, itemListElement: COURSES.map((c, i) => ({ "@type": "ListItem", position: i + 1, url: BASE + c.path })) }, crumbs([["Home", "/"], ["Classes and fees", "/classes/"]])]
   }, `${lead([["Home", "/"]], h1, intro, "yellow")}
-<div class="wrap hub">${country}${Object.entries(GROUPS).map(([g, t]) => `<section class="topic"><h2>${t}</h2><div class="scroll"><table class="all"><thead><tr><th scope="col">Course</th><th scope="col">For</th><th scope="col">Length</th><th scope="col">Small group</th><th scope="col">One to one</th></tr></thead><tbody>${COURSES.filter(c => c.group === g).map(c => `<tr><th scope="row"><a href="${c.path}">${esc(c.name)}</a></th><td>${esc(c.ages)}</td><td>${c.classes} classes, ${c.span} weeks</td><td>${money(c.group1)}</td><td>${money(c.one1)}</td></tr>`).join("")}</tbody></table></div></section>`).join("")}
+<div class="wrap hub">${country}${Object.entries(GROUPS).map(([g, t]) => `<section class="topic"><h2>${CLASS_PAGES[g] ? `<a href="${CLASS_PAGES[g].path}">${t}</a>` : t}</h2>${courseTable(g)}</section>`).join("")}
 <p class="note">Prices are for one live class. LearnFun also teaches school subjects, languages, music and more. <a href="${SITE.website}/online-courses">See every course on learnfun.in</a></p></div>
 ${fees}
 ${why}
@@ -454,10 +548,21 @@ write("maths-check/index.html", checkPage());
 write("parents/index.html", parentsPage());
 for (const g of GUIDES) write(`parents/${g.slug}/index.html`, guidePage(g));
 for (const c of COURSES) write(c.path + "index.html", coursePage(c));
+for (const g in CLASS_PAGES) write(CLASS_PAGES[g].path + "index.html", classGroupPage(g));
+lessons.forEach((l, i) => write(l.path + "index.html", lessonPage(l, i)));
 for (const f of fs.readdirSync(ROOT).filter(f => /^google[0-9a-f]+\.html$/.test(f))) fs.copyFileSync(path.join(ROOT, f), path.join(OUT, f)); // Google Search Console
 write("404.html", html({ kind: "listing", noindex: true, path: "/404", title: "Page not found | LearnFun", description: "This page does not exist.", schema: [ORG] },
   `<div class="lead yellow"><div class="wrap"><h1>This page is missing</h1><p class="intro">The address may have changed. Search above, or start again from the grades.</p><div class="actions"><a class="btn big ink" href="/#grades">Pick a grade</a></div></div></div>`));
-write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${["/", "/maths-check/", "/classes/", "/parents/", ...GUIDES.map(g => `/parents/${g.slug}/`), ...COURSES.map(c => c.path), ...pages.map(p => p.path), ...PLAY].map(u => `<url><loc>${BASE + u}</loc></url>`).join("\n")}\n</urlset>\n`);
+// The sitemap says when each page last changed. page-dates.json remembers what every page looked like, so a rebuild alone does not change a date.
+const DATES = path.join(ROOT, "page-dates.json"), seen = fs.existsSync(DATES) ? JSON.parse(fs.readFileSync(DATES, "utf8")) : {}, today = new Date().toISOString().slice(0, 10), dates = {};
+const changed = u => {
+  const text = fs.readFileSync(path.join(OUT, u, "index.html"), "utf8"), main = (/<main[\s\S]*<\/main>/.exec(u.startsWith("/play/") ? "" : text) || [text])[0].replace(/\?v=[0-9a-f]{8}/g, "");
+  const is = createHash("sha1").update(main).digest("hex").slice(0, 10);
+  dates[u] = seen[u]?.[0] === is ? seen[u] : [is, today];
+  return dates[u][1];
+};
+write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${["/", "/maths-check/", "/classes/", "/parents/", ...GUIDES.map(g => `/parents/${g.slug}/`), ...Object.values(CLASS_PAGES).map(g => g.path), ...COURSES.map(c => c.path), ...pages.map(p => p.path), ...lessons.map(l => l.path), ...PLAY].map(u => `<url><loc>${BASE + u}</loc><lastmod>${changed(u)}</lastmod></url>`).join("\n")}\n</urlset>\n`);
+if (!process.env.SITE_URL) fs.writeFileSync(DATES, JSON.stringify(dates, null, 0).replace(/\],/g, "],\n") + "\n");
 // Hostinger and other Apache-style hosts read this; Vercel uses vercel.json instead
 write(".htaccess", `ErrorDocument 404 /404.html
 Options -Indexes
@@ -483,4 +588,4 @@ Header set Cache-Control "public, max-age=604800"
 fs.copyFileSync(path.join(ROOT, "assets/favicon.ico"), path.join(OUT, "favicon.ico"));
 write("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${BASE}/sitemap.xml\n`);
 write("site.webmanifest", JSON.stringify({ name: "LearnFun Apps", short_name: "LearnFun", start_url: "/", display: "standalone", background_color: "#FFD23F", theme_color: "#FFD23F", icons: [{ src: "/assets/icon-512.png", sizes: "512x512", type: "image/png" }] }));
-console.log(`Built ${pages.length + COURSES.length + GUIDES.length + 4} pages for ${APPS.length} apps at ${BASE}`);
+console.log(`Built ${pages.length + COURSES.length + GUIDES.length + lessons.length + Object.keys(CLASS_PAGES).length + 4} pages for ${APPS.length} apps at ${BASE}`);

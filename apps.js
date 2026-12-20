@@ -186,6 +186,7 @@ window.APPS = [
   { id: "cinematic", title: "Cinematic Lessons", subject: "coding", topic: "First steps in coding", grades: [4, 8], about: "What is coding? Then build a web page piece by piece.", url: "https://demodemodemo-alpha.vercel.app" },
   { id: "adventure", title: "My Coding Adventure", subject: "coding", topic: "First steps in coding", grades: [4, 8], about: "Choose Python or web development for a first project.", url: "https://project-codingal.vercel.app" },
   { id: "comiccode", title: "Comic Coding Class", subject: "coding", topic: "First steps in coding", grades: [4, 8], about: "A comic slide lesson that starts the coding journey.", url: "https://demo-python58.vercel.app", laptop: true },
+  { id: "codekids", title: "CodeQuest Kids", subject: "coding", topic: "Web development", grades: [4, 12], about: "44 lessons on HTML, CSS and JavaScript, with an editor that checks your code.", url: "/play/codequest-kids/", laptop: true },
 
   // ---------- CODING: Python ----------
   { id: "sparky", title: "Sparky's Variable Playground", subject: "coding", topic: "Python", grades: [3, 6], about: "Store names and numbers in magic boxes.", url: IXL + "python/index.html" },

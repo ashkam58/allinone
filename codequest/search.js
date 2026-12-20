@@ -1,0 +1,53 @@
+// What each CodeQuest Kids lesson is called on its own page: its address, the question people search for, and a short answer.
+// The rest of each page comes from the lesson itself (codequest/lessons.json, written by sync-codequest.mjs).
+export const COURSE = {
+  path: "/html-css-javascript/", name: "HTML, CSS and JavaScript",
+  worlds: { html: "HTML: what is on the page", css: "CSS: how the page looks", js: "JavaScript: what the page does", builder: "Projects: games, an app and a portfolio" }
+};
+
+export const LESSONS = {
+  1: ["make-a-web-page", "How do I make my first web page?", "Write a heading in an <h1> tag and a sentence in a <p> tag, and the browser turns them into a page. Every website starts from tags like these."],
+  2: ["html-headings-bold-italic", "How do I use HTML headings, bold and italic?", "Use <h1> to <h6> for headings, <strong> for bold text and <em> for italic text. Each tag wraps around the words it changes."],
+  3: ["html-lists", "How do I make a list in HTML?", "Use <ul> for bullet points or <ol> for numbers, and put each item inside its own <li> tag."],
+  4: ["html-links", "How do I add a link in HTML?", "Wrap the words in an <a> tag and put the address in href. Add target=\"_blank\" if the link should open in a new tab."],
+  5: ["html-images", "How do I add a picture in HTML?", "Use an <img> tag. Put the file in src, and describe the picture in alt for people who cannot see it."],
+  6: ["html-page-structure", "What is the basic structure of an HTML page?", "A page starts with <!DOCTYPE html>. Inside <html>, the <head> holds settings such as the title, and the <body> holds everything people see."],
+  7: ["semantic-html", "What is semantic HTML?", "Semantic tags say what each part of a page is for. <header>, <nav>, <main> and <footer> mark the big areas, and <section> and <article> group what is inside them."],
+  8: ["html-tables", "How do I make a table in HTML?", "Use a <table> with a <tr> for each row. Put column headings in <th> and the data in <td>."],
+  9: ["html-forms", "How do I make a form in HTML?", "Put the inputs inside a <form>, give each one a <label>, and finish with a <button> that submits it."],
+  10: ["html-project-for-beginners", "HTML project for beginners: an All About Me page", "Build a personal page with a photo, a short bio, lists, a table and a guestbook form. It uses everything from the first nine HTML lessons."],
+  11: ["what-is-css", "What is CSS and how do I add colour?", "CSS is the language that styles a web page. Choose a tag, then set a property: h1 { color: blue; } turns every main heading blue."],
+  12: ["css-class-vs-id", "What is the difference between a class and an ID in CSS?", "A class can style many elements and starts with a dot in CSS. An ID names one element on the page and starts with a hash."],
+  13: ["css-fonts", "How do I change the font in CSS?", "Set font-family for the typeface, font-size for how large it is and font-weight for how bold. End the list with a general family such as sans-serif as a backup."],
+  14: ["css-box-model", "What is the CSS box model?", "Every element is a box with four layers: content, padding, border and margin. Padding is the space inside the border, and margin is the space outside it."],
+  15: ["css-rounded-corners-shadows", "How do I make rounded corners and shadows in CSS?", "Use border-radius to round the corners and box-shadow to add a shadow. A border-radius of 50% turns a square into a circle."],
+  16: ["css-colours-gradients", "How do I use colours and gradients in CSS?", "Write a colour as a name, a hex code such as #6C5CE7, or an rgb() or hsl() value. Use linear-gradient() to blend colours in a background."],
+  17: ["css-block-vs-inline", "What is the difference between block and inline in CSS?", "A block element starts on a new line and fills the width. An inline element sits in the line with the words. An inline-block sits in the line but can have its own width and height."],
+  18: ["css-flexbox", "How do I centre things with CSS flexbox?", "Set display: flex on the parent. Then use justify-content: center to centre across, and align-items: center to centre up and down."],
+  19: ["css-flexbox-cards", "How do I make a card layout with flexbox?", "Set display: flex and flex-wrap: wrap on the parent, so cards move to a new line when there is no room. Give each card flex: 1 to share the space."],
+  20: ["css-grid", "How does CSS grid work?", "Set display: grid on the parent and list the columns with grid-template-columns. The items fill the grid in order, and grid-column: span 2 makes one twice as wide."],
+  21: ["css-position", "What is the difference between relative and absolute in CSS?", "position: relative keeps an element in its place and makes it the starting point for its children. position: absolute lifts a child out and pins it to that parent."],
+  22: ["css-hover-effects", "How do I make a hover effect in CSS?", "Write a second rule with :hover for the new look, and add transition to the normal rule so that the change is smooth."],
+  23: ["css-animations", "How do I make an animation in CSS?", "Describe the steps in @keyframes. Then use the animation property to give an element that animation, with a time and how often it repeats."],
+  24: ["responsive-web-design", "How do I make a website work on phones?", "Add the viewport meta tag, let pictures shrink with max-width: 100%, and use @media rules to change the layout at different screen widths."],
+  25: ["what-is-javascript", "What is JavaScript and how do I start?", "JavaScript is the language that makes web pages do things. Start with console.log(\"Hello\"), which prints a message in the browser's console."],
+  26: ["javascript-let-vs-const", "What is the difference between let and const?", "Both store a value under a name. With let you can replace the value later, and with const you cannot. Use const unless you know the value will change."],
+  27: ["javascript-maths-random", "How do I do maths in JavaScript?", "Use + - * / for sums and % for the remainder. Math.round() rounds a number, and Math.random() gives a random number from 0 up to, but not including, 1."],
+  28: ["javascript-strings", "How do I join text in JavaScript?", "Write the text between backticks and put each variable inside ${ }. This is called a template literal, and it is easier to read than joining pieces with +."],
+  29: ["javascript-if-else", "How do if and else work in JavaScript?", "The code after if runs when a condition is true, and the code after else runs when it is not. Compare with ===, which checks both the value and its type."],
+  30: ["javascript-and-or-not", "How do && and || work in JavaScript?", "&& means and: both sides must be true. || means or: at least one side must be true. An exclamation mark, !, turns true into false."],
+  31: ["javascript-functions", "What is a function in JavaScript?", "A function is a named set of steps you can run whenever you need it. It can take in values, called parameters, and send a value back with return."],
+  32: ["javascript-loops", "How do loops work in JavaScript?", "A loop repeats code. Use a for loop when you know how many times, and a while loop to keep going as long as a condition is true."],
+  33: ["javascript-arrays", "What is an array in JavaScript?", "An array keeps an ordered list in one variable. Counting starts at 0, so list[0] is the first item. push() adds an item to the end and pop() removes the last one."],
+  34: ["javascript-objects", "What is an object in JavaScript?", "An object keeps facts about one thing together, as keys and values. Read a value with a dot, as in robot.name."],
+  35: ["javascript-dom", "What is the DOM in JavaScript?", "The DOM is the browser's live model of the page. Find an element with document.querySelector(), and you can change its text, style or classes."],
+  36: ["javascript-button-click", "How do I make a button work in JavaScript?", "Find the button with querySelector(), then use addEventListener(\"click\", ...) to say what should happen on each click."],
+  37: ["javascript-create-element", "How do I add an element to a page with JavaScript?", "Make it with document.createElement(), give it some text, then put it on the page with append()."],
+  38: ["javascript-quiz-game", "How do I make a quiz game in JavaScript?", "Keep the questions in an array of objects. Show one at a time, check the chosen answer, add to the score, and show the result at the end."],
+  39: ["javascript-countdown-timer", "How do I make a countdown timer in JavaScript?", "Use setInterval() to run code every second and take one off the number each time. Stop it at zero with clearInterval()."],
+  40: ["javascript-arrow-keys-game", "How do I move a character with the arrow keys?", "Listen for the keydown event in JavaScript, check event.key to see which arrow was pressed, then change the character's left or top position."],
+  41: ["javascript-catching-game", "How do I make a catching game in JavaScript?", "Make stars fall, compare the position of each star with the player to spot a catch, then update the score and the lives."],
+  42: ["javascript-to-do-list", "How do I make a to-do list in JavaScript?", "Keep the tasks in an array, draw them on the page, and save them in localStorage with JSON.stringify(), so they are still there after a refresh."],
+  43: ["build-a-portfolio-website", "How do I build a portfolio website?", "Plan the sections first and mark them up with semantic HTML. Then use flexbox for the top, CSS grid for the projects, and @media rules for phones."],
+  44: ["website-dark-mode", "How do I add dark mode to a website?", "Keep your colours in CSS variables, then switch a class on the page with JavaScript. Everything that uses those variables changes at once."]
+};

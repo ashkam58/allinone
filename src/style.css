@@ -150,6 +150,22 @@ input::placeholder { color: #62627A; opacity: 1; }
 .guide section p, .guide .ticks { max-width: 38em; font-size: 20px; } .guide section p + p { margin-top: 12px; }
 .facts-table th[scope="row"] { font-weight: 800; }
 .more li a, .answers-list h2 a { text-decoration-thickness: 2px; }
+.lessons { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 0 40px; padding: 0; list-style-position: inside; font-size: 19px; }
+.lessons li { padding: 10px 0; border-bottom: 2px solid rgb(0 0 0 / .14); } .lessons a { display: inline-block; max-width: calc(100% - 44px); padding: 4px 0; vertical-align: top; }
+.lesson { grid-template-columns: minmax(0, 1fr); }
+.both > section, .both > .nudge { margin-bottom: 52px; } .both .country { margin-bottom: 26px; }
+.lesson code { padding: .08em .34em; font: 600 .88em/1.5 ui-monospace, Consolas, monospace; overflow-wrap: anywhere; background: #fff; border: 2px solid rgb(0 0 0 / .16); border-radius: 7px; }
+.code { margin: 18px 0 0; overflow: hidden; background: var(--ink); border: var(--line); border-radius: 16px; }
+.code figcaption { padding: 8px 16px; font-weight: 800; font-size: 16px; color: #fff; border-bottom: 2px solid rgb(255 255 255 / .2); }
+.code pre { margin: 0; padding: 16px; overflow-x: auto; } .code pre code { padding: 0; font-weight: 400; font-size: 16px; color: #fff; overflow-wrap: normal; background: none; border: 0; }
+.code pre:focus-visible { outline-offset: -4px; outline-color: var(--yellow); }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 0 20px; align-items: start; } .pair > * { min-width: 0; }
+.result { background: #fff; } .result figcaption { color: var(--ink); background: var(--yellow); border-color: var(--ink); } .result iframe { display: block; width: 100%; height: 260px; border: 0; }
+.lesson .code + p, .lesson .pair + p, .lesson .rest + p { margin-top: 18px; } .rest summary, .ask summary { min-height: 44px; padding: 10px 0; font-weight: 800; cursor: pointer; }
+.lesson h3 { margin: 22px 0 2px; font: 800 23px/1.3 var(--body); } .guide .kind { font-size: 17px; font-weight: 700; }
+.ref { min-width: 0; } .ref td { padding-block: 12px; } .ref td:first-child { width: 46%; }
+.ask + .ask { margin-top: 30px; } .ask > p { font-weight: 800; } .ask > ul { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 0; padding: 0; list-style: none; }
+.near { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px; } .near a { padding: 14px 18px; font-size: 19px; font-weight: 800; color: var(--ink); background: var(--paper); border: var(--line); border-radius: 16px; } .near small { display: block; font-size: 16px; font-weight: 500; }
 .more li a { display: inline-flex; align-items: center; min-height: 44px; font-size: 19px; }
 .answers-list { max-width: 900px; padding-bottom: 72px; } .answers-list li { padding: 22px 0; border-bottom: var(--line); }
 .course .answers-list h2 { margin: 0 0 6px; font: 800 26px/1.25 var(--body); } .answers-list p { font-size: 19px; }

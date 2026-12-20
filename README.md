@@ -1,6 +1,6 @@
 # LearnFun Apps
 
-The LearnFun site: 154 free learning apps by grade, subject and topic, and the live classes that use them.
+The LearnFun site: 155 free learning apps by grade, subject and topic, and the live classes that use them.
 
 ## Give apps to a student
 
@@ -13,6 +13,7 @@ The LearnFun site: 154 free learning apps by grade, subject and topic, and the l
 | To change | Edit |
 |---|---|
 | Apps | `apps.js`. Copy a line and change it. The notes at the top explain each field |
+| CodeQuest Kids (HTML, CSS and JavaScript) | Change it in its own folder, then run `node sync-codequest.mjs`. The question and short answer on each lesson page are in `codequest/search.js` |
 | Apps made in your own folders (Logic Quest, Number Nights, Logic Lagoon and others) | Change them there, then run `node sync-apps.mjs` to copy them into `play/` |
 | An app's picture | `assets/thumbs/<id>.webp`, 480 x 300. Without one, the site draws a titled tile |
 | Phone, WhatsApp, prices for every country | `site.js` |
