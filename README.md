@@ -31,6 +31,14 @@ npm start
 
 Then open http://localhost:5188. Nothing needs installing except Node.js.
 
+## Put it on Hostinger
+
+1. Build it for your address: `SITE_URL=https://apps.learnfun.in node build.mjs` (in PowerShell: `$env:SITE_URL="https://apps.learnfun.in"; node build.mjs`).
+2. Zip everything inside `dist`, including `.htaccess`.
+3. In hPanel, open the website's File Manager, upload the zip into `public_html` and extract it there. `index.html` must sit directly in `public_html`.
+
+Hostinger does not rebuild by itself, so repeat this after each change.
+
 ## Search engines
 
 Every grade, subject, topic and live course has its own page with its own title, description and structured data. `sitemap.xml` and `robots.txt` are made by the build. Addresses follow the main domain set in Vercel, so connecting your own domain updates them on the next build.

@@ -385,6 +385,26 @@ for (const f of fs.readdirSync(ROOT).filter(f => /^google[0-9a-f]+\.html$/.test(
 write("404.html", html({ kind: "listing", noindex: true, path: "/404", title: "Page not found | LearnFun", description: "This page does not exist.", schema: [ORG] },
   `<div class="lead yellow"><div class="wrap"><h1>This page is missing</h1><p class="intro">The address may have changed. Search above, or start again from the grades.</p><div class="actions"><a class="btn big ink" href="/#grades">Pick a grade</a></div></div></div>`));
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${["/", "/classes/", ...COURSES.map(c => c.path), ...pages.map(p => p.path)].map(u => `<url><loc>${BASE + u}</loc></url>`).join("\n")}\n</urlset>\n`);
+// Hostinger and other Apache-style hosts read this; Vercel uses vercel.json instead
+write(".htaccess", `ErrorDocument 404 /404.html
+Options -Indexes
+AddType font/woff2 .woff2
+AddType image/webp .webp
+AddType application/manifest+json .webmanifest
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+<IfModule mod_headers.c>
+Header set X-Content-Type-Options "nosniff"
+Header set Referrer-Policy "strict-origin-when-cross-origin"
+<FilesMatch "\\.(webp|woff2|svg|png|jpg)$">
+Header set Cache-Control "public, max-age=604800"
+</FilesMatch>
+</IfModule>
+`);
 write("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${BASE}/sitemap.xml\n`);
 write("site.webmanifest", JSON.stringify({ name: "LearnFun Apps", short_name: "LearnFun", start_url: "/", display: "standalone", background_color: "#FFD23F", theme_color: "#FFD23F", icons: [{ src: "/assets/icon-512.png", sizes: "512x512", type: "image/png" }] }));
 console.log(`Built ${pages.length + COURSES.length + 2} pages for ${APPS.length} apps at ${BASE}`);
