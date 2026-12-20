@@ -30,5 +30,5 @@ window.SITE = {
   subjects: ["Maths", "Coding", "Olympiad maths", "AI", "Rubik's Cube", "Chess"],
 
   // Apps shown in the moving strip on the home page
-  posters: ["glim", "loopquest", "galaxy", "grids", "density", "bus", "pip", "algorithms", "salami", "growing", "inequality", "hopper", "repeat", "frogjump", "constellation", "jungle"]
+  posters: ["glim", "loopquest", "lanterns", "dotdisco", "density", "bus", "chessbuddies", "pip", "pon", "growing", "galaxy", "filmreel", "repeat", "islands", "gumnut", "algorithms"]
 };

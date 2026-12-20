@@ -1,6 +1,6 @@
 # LearnFun Apps
 
-The LearnFun site: 127 free learning apps by grade, subject and topic, and the live classes that use them.
+The LearnFun site: 148 free learning apps by grade, subject and topic, and the live classes that use them.
 
 ## Give apps to a student
 
@@ -13,9 +13,12 @@ The LearnFun site: 127 free learning apps by grade, subject and topic, and the l
 | To change | Edit |
 |---|---|
 | Apps | `apps.js`. Copy a line and change it. The notes at the top explain each field |
+| Apps made in your own folders (Logic Quest, Number Nights, Logic Lagoon and others) | Change them there, then run `node sync-apps.mjs` to copy them into `play/` |
 | An app's picture | `assets/thumbs/<id>.webp`, 480 x 300. Without one, the site draws a titled tile |
 | Phone, WhatsApp, prices for every country | `site.js` |
 | Courses: weekly plans, ages, length | `courses.js` |
+| Answers for parents | `guides.js` |
+| Maths check questions | `src/skills.js`, then run `node test-skills.mjs` |
 | Words on the pages, page titles | `build.mjs` |
 | Look and motion | `src/style.css` |
 

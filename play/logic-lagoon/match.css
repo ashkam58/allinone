@@ -1,0 +1,46 @@
+.chess-match{display:inline-flex;background:#107568;box-shadow:0 4px #0a4d50;color:white;margin:12px 0 2px 10px}
+.chess-match:hover{background:#075f59}
+.match .rivals{display:flex;gap:3px;background:#cfebf8;border-radius:18px;padding:4px}
+.match .rivals button{min-height:42px;color:#1a4460}
+.match .rivals [aria-pressed=true]{color:#fff;background:#135abc;box-shadow:0 3px #143b77}
+.match .match-log{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.match-log b{background:#e4f6fa;border-radius:12px;font-size:16px;padding:9px 12px;display:inline-flex;align-items:center;gap:6px}
+.match .guide{line-height:1.35}
+.match .play-buttons button{padding-inline:6px;white-space:nowrap}
+.match .play-buttons [data-action="fresh"]{flex:1.5}
+.match .chess .recent{background:linear-gradient(#fff794,#ffd54b)}
+.match .chess .in-check{background:#ff927f;box-shadow:inset 0 0 0 4px #c5284c}
+.match .chess .picked{background:#b9ee7a;z-index:3}
+.match .chess .chess-dot{width:31%;background:#12627e;box-shadow:0 0 0 2px #fffc}
+.match .chess .take:before{content:'';position:absolute;inset:1%;border-radius:50%;border:3px solid #fb5317;z-index:1}
+.promotions{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.promotions button{flex-direction:column;background:#e3f8f8;padding:8px;text-transform:capitalize}
+.promotions svg{width:72px}
+@media(min-width:761px) and (max-width:970px){
+ .chess-match,.theme-chess .chess-watch{padding-inline:9px;gap:4px;font-size:16px}
+ .match .play-buttons button{font-size:15px;gap:4px}
+}
+@media(max-width:760px),(min-width:761px) and (max-aspect-ratio:9/10){
+ .theme-chess .chess-match{grid-area:5/1/6/3;margin:5px auto 2px;min-height:43px}
+ .playing .match .coach .guide{grid-area:2/1/3/3;min-height:52px}
+ .playing .match .play-head{gap:5px}
+ .match .play-head .how,.match .level-btn{padding-inline:10px}
+ .match .match-log{grid-area:5/1/6/3;justify-content:center;margin:5px 0}
+ .match-log b{font-size:14px;padding:6px 10px}
+ .match .rivals button{padding-inline:9px;font-size:15px}
+ .match .play-buttons button{font-size:16px;gap:5px}
+}
+@media(max-width:480px){
+ .match .level-btn{font-size:15px;gap:4px;padding-inline:6px}
+ .match .play-head .how{min-width:41px;padding-inline:6px}
+ .match .rivals button{padding-inline:7px}
+ .match .play-buttons{gap:6px}
+ .match .play-buttons button{font-size:15px;padding-inline:3px}
+}
+@media(max-width:364px){
+ .match .level-btn .icon,.match .play-buttons [data-action=fresh] .icon{display:none}
+ .match .rivals button{font-size:14px;padding-inline:5px}
+ .match .rivals{padding:2px}
+ .match .play-buttons button{gap:3px}
+ .match .play-buttons [data-action=fresh]{flex:1.15}
+}

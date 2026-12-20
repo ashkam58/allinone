@@ -9,7 +9,7 @@
      topic    the heading the app sits under
      grades   [from, to], for example [5, 6], or [7, 7] for one grade
      about    one short line: what the student does
-     url      the live link
+     url      the live link, or /play/... for an app copied into this site
      laptop   true if it needs a keyboard, or is too small to read on a phone
 
    Picture: save a 480x300 image as thumbs/<id>.webp.
@@ -24,10 +24,17 @@ const QUEST = "https://grade-1-math-arjun.vercel.app/";
 const PATTERN = "https://alldevilpattern.vercel.app/";
 const STUDIO = "https://aisfrontend.vercel.app/";
 
+// Apps that live on this site. sync-apps.mjs copies them into play/
+const QUESTS = "/play/logic-quest/";
+const NIGHTS = "/play/number-nights/";
+const PIP = "/play/year1-outback-arcade/";
+const LAGOON = "/play/logic-lagoon/#";
+
 window.APPS = [
   // ---------- MATHS: warm-ups and mixed practice ----------
   { id: "galaxy", title: "Warm-Up Galaxy", subject: "maths", topic: "Warm-ups and mixed practice", grades: [1, 12], about: "Pick your grade, choose a planet and play a 15-minute warm-up.", url: "https://warriors-warmups.vercel.app" },
-  { id: "pip", title: "Pip's Outback Maths Arcade", subject: "maths", topic: "Warm-ups and mixed practice", grades: [1, 1], about: "Ten-frames, make 10, patterns, skip counting and Australian coins.", url: "https://australiamathgrade1.vercel.app" },
+  { id: "pip", title: "Pip's Outback Maths Arcade", subject: "maths", topic: "Warm-ups and mixed practice", grades: [1, 1], about: "Ten-frames, make 10, patterns, skip counting and Australian coins.", url: PIP },
+  { id: "safari", title: "Maths Safari", subject: "maths", topic: "Warm-ups and mixed practice", grades: [1, 1], about: "Fifteen short activities on numbers, patterns, measuring and shapes.", url: "/play/maths-safari/" },
   { id: "g3mix", title: "Grade 3 Maths Playground", subject: "maths", topic: "Warm-ups and mixed practice", grades: [3, 3], about: "Place value, arrays, fractions, time, shapes and graphs in one place.", url: IXL + "grade3/grade3Mega.html" },
   { id: "ninja", title: "Math Ninja Dojo", subject: "maths", topic: "Warm-ups and mixed practice", grades: [3, 8], about: "Fast mental maths with combos and three difficulty levels.", url: FLIX + "mathNinjaDojo.html" },
   { id: "mathflix", title: "MathFlix", subject: "maths", topic: "Warm-ups and mixed practice", grades: [3, 12], about: "The full game shelf, including circle theorems and calculus.", url: "https://mathflix-xi.vercel.app" },
@@ -35,6 +42,7 @@ window.APPS = [
   // ---------- MATHS: number sense ----------
   { id: "quicklook", title: "Quick Look", subject: "maths", topic: "Number sense", grades: [1, 1], about: "Dots flash for two seconds. See the groups and say how many.", url: QUEST + "quick-look/" },
   { id: "tenpop", title: "Ten Pop", subject: "maths", topic: "Number sense", grades: [1, 1], about: "Pop pairs of bubbles that make 10, then 20.", url: QUEST + "ten-pop/" },
+  { id: "gumnut", title: "The Great Gumnut Spill", subject: "maths", topic: "Number sense", grades: [1, 1], about: "Pack gumnuts in tens and build numbers up to 120.", url: PIP + "app1-gumnut-spill/" },
   { id: "mystery", title: "Mystery Box", subject: "maths", topic: "Number sense", grades: [1, 2], about: "Find the missing number with a balance scale.", url: QUEST + "mystery-box/" },
   { id: "chart100", title: "Hundred Chart", subject: "maths", topic: "Number sense", grades: [2, 2], about: "Find, add and subtract on a 1 to 100 chart.", url: IXL + "grade2/numberChart.html" },
   { id: "dots", title: "Everything Is a Dot", subject: "maths", topic: "Number sense", grades: [2, 5], about: "See numbers, operations, fractions and decimals as dots.", url: IXL + "dotTheory/dotTheory.html" },
@@ -43,6 +51,7 @@ window.APPS = [
   { id: "integers", title: "Integer Counter Lab", subject: "maths", topic: "Number sense", grades: [6, 7], about: "Add and subtract integers with counters and zero pairs.", url: IXL + "grade7/integers.html" },
   { id: "carnival", title: "Integer Carnival", subject: "maths", topic: "Number sense", grades: [6, 7], about: "Zap zero pairs and beat the timer.", url: STUDIO + "games/subtract-integers-b6" },
   { id: "negpowers", title: "Negative Integers and Powers", subject: "maths", topic: "Number sense", grades: [7, 7], about: "Practice sets with instant checking and worked solutions.", url: IXL + "yuvan/Numbers/negativeIntegersAndPowers.html" },
+  { id: "rootcellar", title: "Root Cellar", subject: "maths", topic: "Number sense", grades: [5, 8], about: "Dig down with Midge the mole to square numbers and square roots.", url: NIGHTS + "night04-root-cellar/" },
 
   // ---------- MATHS: abacus ----------
   { id: "soroban", title: "Soroban Kids", subject: "maths", topic: "Abacus", grades: [1, 4], about: "Move the beads on a full Japanese abacus.", url: IXL + "abacus/Soroban.html" },
@@ -74,6 +83,7 @@ window.APPS = [
 
   // ---------- MATHS: factors and primes ----------
   { id: "primes", title: "Prime Sieve Playground", subject: "maths", topic: "Factors and primes", grades: [4, 6], about: "Sweep away multiples until only the primes are left.", url: IXL + "grade4/primeNumbers.html" },
+  { id: "dotdisco", title: "Dot Disco", subject: "maths", topic: "Factors and primes", grades: [4, 8], about: "Make numbers dance to find factors, primes and Goldbach pairs.", url: NIGHTS + "night03-dot-disco/" },
   { id: "chemx", title: "Chemical X Factor Missions", subject: "maths", topic: "Factors and primes", grades: [4, 6], about: "Find every rectangle with a given area to find all the factors.", url: FLIX + "powerPuffFactorMIssion.html" },
   { id: "perfectfit", title: "The Perfect Fit", subject: "maths", topic: "Factors and primes", grades: [4, 6], about: "Arrange cells in rows to discover factor pairs.", url: FLIX + "thePerfectFitFactorGame.html" },
   { id: "divisible", title: "Divisibility Playground", subject: "maths", topic: "Factors and primes", grades: [6, 7], about: "Test divisibility rules and see why they work.", url: IXL + "yuvan/Numbers/DivisionAndDivisibility.html" },
@@ -146,7 +156,22 @@ window.APPS = [
   // ---------- LOGIC ----------
   { id: "braingym", title: "Brain Gym", subject: "logic", topic: "Logic puzzles", grades: [1, 2], about: "Odd one out, pattern trains, analogies and detective grids.", url: QUEST + "brain-gym/" },
   { id: "peak", title: "Puzzle Peak", subject: "logic", topic: "Logic puzzles", grades: [1, 2], about: "Number paths, sum pyramids, picture sudoku and magic lines.", url: QUEST + "puzzle-peak/" },
-  { id: "glim", title: "Glim and the Great Mix-Up", subject: "logic", topic: "Logic puzzles", grades: [1, 3], about: "Read the clues and work out who has which parcel.", url: "https://logicalkids.vercel.app" },
+  { id: "glim", title: "Glim and the Great Mix-Up", subject: "logic", topic: "Clues and deduction", grades: [1, 3], about: "Read the clues and work out who has which parcel.", url: QUESTS + "app1-mix-up/" },
+  { id: "filmreel", title: "Glim's Film Reel", subject: "logic", topic: "Logic puzzles", grades: [1, 2], about: "Put the story pictures in order, then watch them play.", url: QUESTS + "junior1-film-reel/" },
+  { id: "pon", title: "Pon and the Wobbly Islands", subject: "logic", topic: "Paths, loops and bridges", grades: [3, 6], about: "Learn six thinking moves and join every island.", url: QUESTS + "app3-bridges/" },
+  { id: "lanterns", title: "Kage and the Thousand Lanterns", subject: "logic", topic: "Clues and deduction", grades: [5, 8], about: "Light a ninja town with Akari lantern puzzles.", url: QUESTS + "ninja1-lanterns/" },
+  { id: "railrush", title: "Rail Rush", subject: "logic", topic: "Paths, loops and bridges", grades: [3, 6], about: "Lay the track so every row and column total is right.", url: LAGOON + "play/tracks/0" },
+  { id: "islands", title: "Island Bridges", subject: "logic", topic: "Paths, loops and bridges", grades: [2, 6], about: "Connect the numbered islands with planks.", url: LAGOON + "play/bridge/0" },
+  { id: "meadow", title: "Meadow Loop", subject: "logic", topic: "Paths, loops and bridges", grades: [3, 7], about: "Draw one unbroken loop through every stone.", url: LAGOON + "play/loop/0" },
+  { id: "powerloop", title: "Power Loop", subject: "logic", topic: "Paths, loops and bridges", grades: [1, 5], about: "Turn the pipes until the power runs all the way round.", url: LAGOON + "play/pipes/0" },
+  { id: "minisudoku", title: "Mini Sudoku", subject: "logic", topic: "Number puzzles", grades: [1, 5], about: "Fill the grid with no repeats, from 4 by 4 to 6 by 6.", url: LAGOON + "play/sudoku/0" },
+  { id: "gator", title: "Gator Grid", subject: "logic", topic: "Number puzzles", grades: [2, 6], about: "The gator's mouth always opens to the bigger number.", url: LAGOON + "play/gator/0" },
+  { id: "cargo", title: "Cargo Sums", subject: "logic", topic: "Number puzzles", grades: [2, 5], about: "Swap the crates until every bridge total matches.", url: LAGOON + "play/cargo/0" },
+  { id: "vault", title: "Secret Vault", subject: "logic", topic: "Clues and deduction", grades: [3, 7], about: "Combine the clues to crack a code of shapes.", url: LAGOON + "play/vault/0" },
+  { id: "treasure", title: "Treasure Hunt", subject: "logic", topic: "Clues and deduction", grades: [3, 7], about: "Place one gem in every region, row and column.", url: LAGOON + "play/treasure/0" },
+  { id: "sunmoon", title: "Sun and Moon", subject: "logic", topic: "Clues and deduction", grades: [2, 6], about: "Fill the sky without four in a line.", url: LAGOON + "play/eclipse/0" },
+  { id: "pixel", title: "Pixel Pictures", subject: "logic", topic: "Picture and planning puzzles", grades: [2, 6], about: "Use the number clues to paint a hidden picture.", url: LAGOON + "play/pixel/0" },
+  { id: "lights", title: "Light Switch", subject: "logic", topic: "Picture and planning puzzles", grades: [2, 7], about: "Each tap flips its neighbours. Turn on every light.", url: LAGOON + "play/lights/0" },
   { id: "target11", title: "Target 11 Clock", subject: "logic", topic: "Logic puzzles", grades: [3, 6], about: "Find every time whose digits add up to 11.", url: "https://eleven-dusky-five.vercel.app" },
   { id: "f2l", title: "F2L Cube Guide", subject: "logic", topic: "Rubik's Cube", grades: [3, 12], about: "Answer simple questions to solve the first two layers.", url: "https://f2l-six.vercel.app" },
 
@@ -187,6 +212,8 @@ window.APPS = [
   // ---------- CHESS ----------
   { id: "endgame", title: "Chess Endgame Trainer", subject: "chess", topic: "Chess", grades: [3, 12], about: "Queen, rook and other basic checkmates on a live board.", url: IXL + "chess/endgameTrainer.html" },
   { id: "bishops", title: "Two Bishops Mate", subject: "chess", topic: "Chess", grades: [5, 12], about: "Push the king to the corner and finish the game.", url: IXL + "chess/bishopEndgame.html" },
+  { id: "chessbuddies", title: "Chess Buddies", subject: "chess", topic: "Chess", grades: [1, 4], about: "Meet each piece and learn its moves in 180 small activities.", url: LAGOON + "play/chess/0" },
+  { id: "chessmatch", title: "Chess Against the Computer", subject: "chess", topic: "Chess", grades: [1, 8], about: "Play a full game. Choose a gentle buddy or a challenge.", url: LAGOON + "match" },
 
   // ---------- TYPING ----------
   { id: "typingfun", title: "Kids Typing Fun", subject: "typing", topic: "Typing", grades: [1, 4], about: "Short typing lessons that start with a single key.", url: "https://typingapp-pied.vercel.app", laptop: true },

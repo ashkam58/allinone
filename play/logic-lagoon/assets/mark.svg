@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<defs><linearGradient id="o" x2=".3" y2="1"><stop stop-color="#ffbf35"/><stop offset="1" stop-color="#f47517"/></linearGradient></defs>
+<g stroke="#152f59" stroke-linejoin="round" stroke-width="3.2">
+<path fill="url(#o)" d="M7 29Q2 -3 21 12L27 15Q32 13 37 15L43 12Q62 -3 57 29Q68 45 47 55Q32 63 17 55Q-4 45 7 29Z"/>
+<path fill="#fff9e5" stroke="none" d="M7 40Q17 33 32 46Q47 33 57 40Q53 52 32 56Q11 52 7 40"/>
+<path d="M18 12L10 9 11 21M46 12L54 9 53 21" fill="#d05b42" stroke="none"/>
+<rect x="6" y="17" width="52" height="8" rx="4" fill="#775045"/>
+<g fill="#28dad3"><rect x="11" y="12" width="19" height="15" rx="7" transform="rotate(-9 20 19)"/><rect x="34" y="12" width="19" height="15" rx="7" transform="rotate(9 44 19)"/></g>
+<path stroke="white" stroke-width="3.5" stroke-linecap="round" d="M17 21l4-5M40 21l4-5"/>
+<g fill="#152f59" stroke="none"><ellipse cx="20" cy="36" rx="3.1" ry="4.6"/><ellipse cx="44" cy="36" rx="3.1" ry="4.6"/><path d="M27 43Q27 40 32 40Q37 40 37 43L32 47Z"/></g>
+<path fill="none" stroke-linecap="round" stroke-width="2.7" d="M27 48q5 6 10 0"/>
+</g></svg>

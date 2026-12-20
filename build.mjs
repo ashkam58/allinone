@@ -7,8 +7,8 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url)), OUT = path.join(ROOT, "dist");
 globalThis.window = {};
-for (const f of ["site.js", "apps.js", "courses.js", "src/cards.js"]) (0, eval)(fs.readFileSync(path.join(ROOT, f), "utf8"));
-const { SITE, APPS, COURSES, LF } = window, { SUBJECTS, esc, slug, plural, gradeText, cards, groups } = LF;
+for (const f of ["site.js", "apps.js", "courses.js", "guides.js", "src/cards.js", "src/skills.js"]) (0, eval)(fs.readFileSync(path.join(ROOT, f), "utf8"));
+const { SITE, APPS, COURSES, GUIDES, GUIDES_UPDATED, SKILLS, LF } = window, { SUBJECTS, esc, slug, plural, gradeText, cards, groups } = LF;
 
 const host = process.env.SITE_URL || SITE.address;
 const BASE = (host.startsWith("http") ? host : "https://" + host).replace(/\/$/, "");
@@ -17,7 +17,8 @@ const BASE = (host.startsWith("http") ? host : "https://" + host).replace(/\/$/,
 const ids = new Set();
 for (const a of APPS) {
   const bad = !/^[a-z0-9]+$/.test(a.id || "") ? "needs a simple id" : ids.has(a.id) ? "uses an id twice" : !SUBJECTS[a.subject] ? "has an unknown subject"
-    : !(a.grades?.[0] >= 1 && a.grades[1] <= 12 && a.grades[0] <= a.grades[1]) ? "has wrong grades" : !/^https:\/\//.test(a.url || "") ? "needs an https link"
+    : !(a.grades?.[0] >= 1 && a.grades[1] <= 12 && a.grades[0] <= a.grades[1]) ? "has wrong grades" : !/^(https:\/\/|\/play\/)/.test(a.url || "") ? "needs an https link or a /play/ folder"
+    : a.url.startsWith("/play/") && !fs.existsSync(path.join(ROOT, a.url.split("#")[0], "index.html")) ? "points to a folder that is missing from play/. Run sync-apps.mjs"
     : !a.title || !a.topic || !a.about ? "is missing a title, topic or about line" : "";
   if (bad) throw new Error(`apps.js: "${a.title || a.id}" ${bad}`);
   ids.add(a.id);
@@ -30,6 +31,7 @@ for (const c of COURSES) {
   if (lost.length) throw new Error(`courses.js: "${c.name}" lists apps that do not exist: ${lost}`);
   Object.assign(c, { path: `/classes/${c.slug}/`, group1: p.group[tier(c.classes)], one1: p.one[tier(c.classes)], span: Math.round(c.classes / c.perWeek) });
 }
+for (const id of SKILLS.all) for (const app of SKILLS.info(id).apps) if (!ids.has(app)) throw new Error(`src/skills.js: "${id}" lists an app that does not exist: ${app}`);
 const rupees = n => "₹" + n.toLocaleString("en-IN");
 const money = n => `<span class="money" data-inr="${n}">${rupees(n)}</span>`;
 
@@ -103,6 +105,7 @@ const DEMO = wa("Hi LearnFun! I would like to book a free demo class.");
 const v = f => "?v=" + createHash("sha1").update(fs.readFileSync(path.join(ROOT, f))).digest("hex").slice(0, 8);
 const css = `/assets/style.css${v("src/style.css")}`;
 const scripts = [["site.js", "site.js"], ["apps.js", "apps.js"], ["src/cards.js", "cards.js"], ["src/app.js", "app.js"]].map(([f, n]) => `<script defer src="/assets/${n}${v(f)}"></script>`).join("\n");
+const script = (from, to) => `<script defer src="/assets/${to}${v(from)}"></script>`;
 const ORG = {
   "@type": "EducationalOrganization", "@id": "https://learnfun.in/#org", name: "LearnFun", url: SITE.website + "/", logo: BASE + "/assets/icon-512.png",
   contactPoint: { "@type": "ContactPoint", contactType: "customer support", telephone: "+" + SITE.whatsapp, availableLanguage: ["English", "Hindi"] },
@@ -126,6 +129,7 @@ const footer = `<footer class="foot"><div class="wrap">
 <div class="foot-top"><p class="foot-name">LearnFun</p>
 <address><a href="https://wa.me/${SITE.whatsapp}" target="_blank" rel="noopener">WhatsApp ${SITE.whatsappText}</a><a href="tel:${SITE.phone}">Call ${SITE.phoneText}</a><a href="${SITE.website}">learnfun.in</a><a href="${SITE.instagram}" target="_blank" rel="noopener">Instagram</a><a href="${SITE.facebook}" target="_blank" rel="noopener">Facebook</a><a href="${SITE.linkedin}" target="_blank" rel="noopener">LinkedIn</a></address></div>
 <nav aria-label="All pages"><h2>Free apps</h2><ul>${pages.map(p => `<li><a href="${p.path}">${esc(p.crumb)}</a></li>`).join("")}</ul>
+<h2>Help for parents</h2><ul><li><a href="/maths-check/">Free maths check</a></li>${GUIDES.map(g => `<li><a href="/parents/${g.slug}/">${esc(g.crumb)}</a></li>`).join("")}</ul>
 <h2>Live classes</h2><ul><li><a href="/classes/">All classes and fees</a></li>${COURSES.map(c => `<li><a href="${c.path}">${esc(c.name)}</a></li>`).join("")}</ul></nav>
 </div></footer>`;
 
@@ -171,7 +175,7 @@ const why = `<section class="why" id="why" aria-labelledby="why-title"><div clas
 const header = home => `<header class="bar"><div class="wrap">
 <a class="brand" href="/" aria-label="LearnFun home"><span class="brand-mark" aria-hidden="true"></span>LearnFun</a>
 <label class="search"><span class="sr">Search all apps</span><input id="q" type="search" placeholder="Search ${APPS.length} apps" autocomplete="off"></label>
-${home ? `<nav class="bar-nav" aria-label="Main"><a href="#grades">Free apps</a><a href="#courses">Classes and fees</a><a href="#why">Why LearnFun</a></nav>` : ""}
+${home ? `<nav class="bar-nav" aria-label="Main"><a href="#grades">Free apps</a><a href="/maths-check/">Maths check</a><a href="#courses">Classes and fees</a><a href="#why">Why LearnFun</a></nav>` : ""}
 <button id="pick" class="btn" type="button" aria-pressed="false">Make a list</button>
 <a class="btn ink cta" href="${DEMO}" target="_blank" rel="noopener">Book a free demo</a>
 </div></header>`;
@@ -207,7 +211,7 @@ ${p.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" 
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/bangers.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/baloo-2.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${css}">
-${scripts}
+${scripts}${p.scripts || ""}
 <script type="application/ld+json">${JSON.stringify(graph).replace(/</g, "\\u003c")}</script>
 </head>
 <body class="${p.kind}"${p.grade ? ` data-grade="${p.grade}"` : ""}${p.subject ? ` data-subject="${p.subject}"` : ""}${p.topic ? ` data-topic="${esc(p.topic)}"` : ""} data-name="${esc(p.crumb || "LearnFun")}">
@@ -232,7 +236,7 @@ ${player}
 // ---------- class pages ----------
 const gradeClass = p => {
   const c = p.grade && COURSES.find(x => x.id === (p.grade < 3 ? "c1" : "c" + p.grade));
-  return c ? `<aside class="band"><div class="wrap"><p><b>${esc(c.name)}, live online.</b> ${c.classes} classes over ${c.span} weeks, from ${money(c.group1)} a class.</p><a class="btn" href="${c.path}">See the weekly plan</a></div></aside>` : "";
+  return c ? `<aside class="band"><div class="wrap"><p><b>${esc(c.name)}, live online.</b> ${c.classes} classes over ${c.span} weeks, from ${money(c.group1)} a class.</p><p class="band-links">${p.grade <= 10 ? `<a class="btn" href="/maths-check/?grade=${p.grade}">Take the maths check</a>` : ""}<a class="btn" href="${c.path}">See the weekly plan</a></p></div></aside>` : "";
 };
 const crumbs = trail => ({ "@type": "BreadcrumbList", itemListElement: trail.map(([name, to], i) => ({ "@type": "ListItem", position: i + 1, name, item: BASE + to })) });
 const lead = (trail, h1, intro, tone, extra = "") => `<div class="lead ${tone}"><div class="wrap"><p class="trail">${trail.map(([n, to]) => `<a href="${to}">${esc(n)}</a>`).join(" / ")}</p><h1>${esc(h1)}</h1><p class="intro">${esc(intro)}</p>${extra}</div></div>`;
@@ -261,6 +265,7 @@ function coursePage(c) {
 <div><h2>${isMaths ? `${esc(c.name)} chapters, week by week` : "The plan, week by week"}</h2>${path_(c)}<p class="note">The order and pace change to suit your child${isMaths ? "'s board and textbook" : ""}.</p></div></div>
 <div class="two"><section><h2>What your child works towards</h2><ul class="ticks">${c.aims.map(a => `<li>${esc(a)}</li>`).join("")}</ul></section>
 <section><h2>Where children get stuck, and how we help</h2><dl>${c.stuck.map(([q, a]) => `<dt>${esc(q)}</dt><dd>${esc(a)}</dd>`).join("")}</dl></section></div>
+${isMaths && c.id !== "c12" ? `<aside class="nudge"><p><b>Not sure this is the right place to start?</b> Eight questions show what is going well and what to practise.</p><a class="btn ink" href="/maths-check/?grade=${/^c(\d+)$/.exec(c.id)[1]}">Take the free maths check</a></aside>` : ""}
 <section id="results"><h2>Try these free before you join</h2>${cards(c.apps.map(id => APPS.find(a => a.id === id)))}</section>
 <section class="faq"><div><h2>Parents ask</h2><div>${faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div></div></section>
 <nav class="chips" aria-label="Other classes">${more.map(x => `<a href="${x.path}">${esc(x.name)}</a>`).join("")}<a href="/classes/">All classes and fees</a></nav></div>
@@ -282,6 +287,62 @@ ${why}
 ${booking({})}`);
 }
 
+// ---------- the maths check ----------
+function checkPage() {
+  const grades = Object.keys(SKILLS.GRADES), h1 = "Free maths check for Grades 1 to 10";
+  const intro = "Eight questions for your child's grade, about five minutes, no timer. If one is missed, we ask another like it, so a slip does not count as a gap.";
+  const faqs = [
+    ["Do I need to sign up?", "No. There is no login and no email. The answers stay on your screen unless you choose to send the result on WhatsApp."],
+    ["Which grade should we choose?", "Choose the grade your child is in now. If most topics are missed, try the grade before. That often shows where the gap began."],
+    ["Should I help my child?", "Read the question aloud if it helps, but let them answer. Not sure yet is a useful answer, because it stops lucky guesses."],
+    ["Can my child take it again?", "Yes. The numbers change every time."],
+    ["How accurate is it?", "It is a quick look at eight topics, not an exam. A teacher learns much more from watching your child think, which is what the free demo class is for."]
+  ];
+  return html({
+    kind: "listing", path: "/maths-check/", crumb: "Maths check", title: "Free Maths Check for Grades 1 to 10: Find the Gaps | LearnFun",
+    description: "A free five-minute maths check for Grades 1 to 10. Eight questions show which topics are going well, which need practice, and the free games that help. No sign-up.",
+    scripts: "\n" + [["courses.js", "courses.js"], ["src/skills.js", "skills.js"], ["src/check.js", "check.js"]].map(([f, n]) => script(f, n)).join("\n"),
+    schema: [ORG, { "@type": "LearningResource", name: h1, description: intro, url: BASE + "/maths-check/", learningResourceType: "Quiz", educationalLevel: "Grades 1–10", isAccessibleForFree: true, provider: { "@id": ORG["@id"] } }, crumbs([["Home", "/"], ["Maths check", "/maths-check/"]])]
+  }, `${lead([["Home", "/"]], h1, intro, "green")}
+<div class="wrap"><div id="check" class="check"><h2>Which grade is your child in?</h2><div class="pick-grade">${grades.map(g => `<button type="button" data-grade-pick="${g}"><span class="sr">Grade </span>${g}</button>`).join("")}</div><noscript><p>Please turn on JavaScript to use the check.</p></noscript></div></div>
+<div class="wrap course"><section><h2>What each grade covers</h2><div class="scroll"><table class="covers"><thead><tr><th scope="col">Grade</th><th scope="col">Topics in the check</th></tr></thead><tbody>${grades.map(g => `<tr><th scope="row"><a href="/grade-${g}/">Grade ${g}</a></th><td>${SKILLS.GRADES[g].map(s => esc(SKILLS.info(s).name)).join(", ")}</td></tr>`).join("")}</tbody></table></div></section>
+<section class="faq"><div><h2>Parents ask</h2><div>${faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div></div></section>
+<nav class="chips" aria-label="Answers for parents">${GUIDES.slice(0, 5).map(g => `<a href="/parents/${g.slug}/">${esc(g.crumb)}</a>`).join("")}</nav></div>
+${booking({})}`);
+}
+
+// ---------- answers for parents ----------
+const FILL = { group: rupees(SITE.prices.Foundation.group[0]), one: rupees(SITE.prices.Foundation.one[0]), groupLong: rupees(SITE.prices.Foundation.group[1]), oneLong: rupees(SITE.prices.Foundation.one[1]), apps: APPS.length };
+const fill = t => t.replace(/\{(\w+)\}/g, (all, k) => FILL[k] ?? all);
+const rich = t => esc(fill(t)).replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, text, to) => {
+  const app = /^\/#app=(\w+)$/.exec(to);
+  if (app && !ids.has(app[1])) throw new Error("guides.js: no app called " + app[1]);
+  return app ? `<a href="${esc(APPS.find(a => a.id === app[1]).url)}" data-app="${app[1]}">${text}</a>` : `<a href="${to}">${text}</a>`;
+});
+const grid = ([head, ...rows]) => `<div class="scroll"><table class="facts-table"><thead><tr>${head.map(h => h ? `<th scope="col">${rich(h)}</th>` : "<td></td>").join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => i ? `<td>${rich(c)}</td>` : `<th scope="row">${rich(c)}</th>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+function guidePage(g) {
+  const to = `/parents/${g.slug}/`;
+  return html({
+    kind: "listing", path: to, crumb: g.crumb, title: `${g.q} | LearnFun`, description: fill(g.short).slice(0, 290).replace(/\s+\S*$/, ""),
+    schema: [ORG, { "@type": "Article", headline: g.q, description: fill(g.short), url: BASE + to, dateModified: GUIDES_UPDATED, author: { "@id": ORG["@id"] }, publisher: { "@id": ORG["@id"] }, image: BASE + "/assets/og.jpg" }, crumbs([["Home", "/"], ["Help for parents", "/parents/"], [g.crumb, to]])]
+  }, `${lead([["Home", "/"], ["Help for parents", "/parents/"]], g.q, fill(g.short), "pink")}
+<article class="wrap course guide">${grid(g.table)}
+${g.parts.map(([h, body]) => `<section><h2>${esc(h)}</h2>${body.map(b => Array.isArray(b) ? `<ul class="ticks">${b.map(x => `<li>${rich(x)}</li>`).join("")}</ul>` : `<p>${rich(b)}</p>`).join("")}</section>`).join("\n")}
+<p class="actions">${g.next.map(([t, u], i) => `<a class="btn big${i ? "" : " ink"}" href="${u}">${esc(t)}</a>`).join("")}</p>
+<nav class="more" aria-label="More answers"><h2>More answers for parents</h2><ul>${GUIDES.filter(x => x !== g).map(x => `<li><a href="/parents/${x.slug}/">${esc(x.q)}</a></li>`).join("")}</ul></nav></article>
+${booking({})}`);
+}
+function parentsPage() {
+  const h1 = "Answers for parents", intro = "Short, honest answers about maths, coding and choosing a class. Each one has a table and something free to try.";
+  return html({
+    kind: "listing", path: "/parents/", crumb: "Help for parents", title: "Maths and Coding for Kids: Answers for Parents | LearnFun",
+    description: "Clear answers for parents: class fees, Scratch or Python, one to one or group, finding maths gaps, times tables, Math Kangaroo and choosing a tutor.",
+    schema: [ORG, { "@type": "ItemList", name: h1, itemListElement: GUIDES.map((g, i) => ({ "@type": "ListItem", position: i + 1, name: g.q, url: `${BASE}/parents/${g.slug}/` })) }, crumbs([["Home", "/"], ["Help for parents", "/parents/"]])]
+  }, `${lead([["Home", "/"]], h1, intro, "pink")}
+<div class="wrap course"><ul class="answers-list">${GUIDES.map(g => `<li><h2><a href="/parents/${g.slug}/">${esc(g.q)}</a></h2><p>${esc(fill(g.short).split(/(?<=[.!?]) /).slice(0, 1).join(" "))}</p></li>`).join("")}</ul></div>
+${booking({})}`);
+}
+
 // ---------- listing pages ----------
 function listing(p) {
   const trail = [["Home", "/"], ...(p.parent ? [p.parent] : []), [p.crumb, p.path]];
@@ -294,7 +355,7 @@ function listing(p) {
     ...p, kind: "listing", description: `${p.intro} Free to play, with live online classes from LearnFun.`.slice(0, 300),
     schema: [ORG, {
       "@type": "CollectionPage", name: p.h1, url: BASE + p.path, description: p.intro, publisher: { "@id": ORG["@id"] },
-      mainEntity: { "@type": "ItemList", numberOfItems: p.apps.length, itemListElement: p.apps.map((a, i) => ({ "@type": "ListItem", position: i + 1, item: { "@type": "LearningResource", name: a.title, description: a.about, url: a.url, educationalLevel: gradeText(a.grades), learningResourceType: "Interactive app", isAccessibleForFree: true, provider: { "@id": ORG["@id"] } } })) }
+      mainEntity: { "@type": "ItemList", numberOfItems: p.apps.length, itemListElement: p.apps.map((a, i) => ({ "@type": "ListItem", position: i + 1, item: { "@type": "LearningResource", name: a.title, description: a.about, url: a.url.startsWith("/") ? BASE + a.url : a.url, educationalLevel: gradeText(a.grades), learningResourceType: "Interactive app", isAccessibleForFree: true, provider: { "@id": ORG["@id"] } } })) }
     }, { "@type": "BreadcrumbList", itemListElement: trail.map(([name, to], i) => ({ "@type": "ListItem", position: i + 1, name, item: BASE + to })) }]
   }, `<nav class="strip" aria-label="Grades"><div class="wrap">${strip}</div></nav>
 <div class="lead ${p.tone}"><div class="wrap">
@@ -330,6 +391,12 @@ function home() {
 <h2>Pick a grade</h2>
 <ul class="tiles">${Array.from({ length: 12 }, (_, i) => i + 1).map(g => `<li class="stage${g < 3 ? 1 : g < 6 ? 2 : g < 9 ? 3 : 4}"><a href="/grade-${g}/"><img src="/assets/thumbs/${peek[g - 1]}.webp" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="tile"><span class="sr">Grade </span><b>${g}</b><small>${plural(inGrade(g).length)}</small></span></a></li>`).join("")}</ul>
 <nav class="chips" aria-label="Subjects">${pages.filter(p => p.subject && !p.topic).map(p => `<a class="${p.subject}" href="${p.path}">${p.crumb} <small>${p.apps.length}</small></a>`).join("")}</nav>
+</div></section>
+
+<section class="gap" aria-labelledby="gap-title"><div class="wrap">
+<div><h2 id="gap-title">Find the gap in five minutes</h2><p>Eight maths questions for your child's grade. You see what is going well, what to practise, and which free apps help.</p>
+<a class="btn big ink" href="/maths-check/">Start the maths check</a></div>
+<ul class="gap-dots" aria-label="An example result"><li class="yes">Times tables</li><li class="yes">Rounding</li><li class="no">Equal fractions</li><li class="yes">Area</li><li class="soon">Decimals</li><li class="yes">Factors</li></ul>
 </div></section>
 
 <section class="reel" aria-label="Some of the apps"><div class="row">${SITE.posters.slice(0, half).map(poster).join("")}</div><div class="row back">${SITE.posters.slice(half).map(poster).join("")}</div></section>
@@ -374,17 +441,21 @@ ${booking({})}
 
 // ---------- write everything ----------
 fs.rmSync(OUT, { recursive: true, force: true });
-fs.cpSync(path.join(ROOT, "assets"), path.join(OUT, "assets"), { recursive: true });
-for (const [from, to] of [["site.js", "site.js"], ["apps.js", "apps.js"], ["src/cards.js", "cards.js"], ["src/app.js", "app.js"], ["src/style.css", "style.css"]]) fs.copyFileSync(path.join(ROOT, from), path.join(OUT, "assets", to));
+for (const dir of ["assets", "play"]) fs.cpSync(path.join(ROOT, dir), path.join(OUT, dir), { recursive: true });
+const PLAY = [...new Set(APPS.filter(a => a.url.startsWith("/play/")).map(a => a.url.split("#")[0]))];
+for (const [from, to] of [["site.js", "site.js"], ["apps.js", "apps.js"], ["src/cards.js", "cards.js"], ["src/app.js", "app.js"], ["src/style.css", "style.css"], ["courses.js", "courses.js"], ["src/skills.js", "skills.js"], ["src/check.js", "check.js"]]) fs.copyFileSync(path.join(ROOT, from), path.join(OUT, "assets", to));
 const write = (file, text) => { const f = path.join(OUT, file); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, text); };
 write("index.html", home());
 for (const p of pages) write(p.path + "index.html", listing(p));
 write("classes/index.html", classesPage());
+write("maths-check/index.html", checkPage());
+write("parents/index.html", parentsPage());
+for (const g of GUIDES) write(`parents/${g.slug}/index.html`, guidePage(g));
 for (const c of COURSES) write(c.path + "index.html", coursePage(c));
 for (const f of fs.readdirSync(ROOT).filter(f => /^google[0-9a-f]+\.html$/.test(f))) fs.copyFileSync(path.join(ROOT, f), path.join(OUT, f)); // Google Search Console
 write("404.html", html({ kind: "listing", noindex: true, path: "/404", title: "Page not found | LearnFun", description: "This page does not exist.", schema: [ORG] },
   `<div class="lead yellow"><div class="wrap"><h1>This page is missing</h1><p class="intro">The address may have changed. Search above, or start again from the grades.</p><div class="actions"><a class="btn big ink" href="/#grades">Pick a grade</a></div></div></div>`));
-write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${["/", "/classes/", ...COURSES.map(c => c.path), ...pages.map(p => p.path)].map(u => `<url><loc>${BASE + u}</loc></url>`).join("\n")}\n</urlset>\n`);
+write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${["/", "/maths-check/", "/classes/", "/parents/", ...GUIDES.map(g => `/parents/${g.slug}/`), ...COURSES.map(c => c.path), ...pages.map(p => p.path), ...PLAY].map(u => `<url><loc>${BASE + u}</loc></url>`).join("\n")}\n</urlset>\n`);
 // Hostinger and other Apache-style hosts read this; Vercel uses vercel.json instead
 write(".htaccess", `ErrorDocument 404 /404.html
 Options -Indexes
@@ -410,4 +481,4 @@ Header set Cache-Control "public, max-age=604800"
 fs.copyFileSync(path.join(ROOT, "assets/favicon.ico"), path.join(OUT, "favicon.ico"));
 write("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${BASE}/sitemap.xml\n`);
 write("site.webmanifest", JSON.stringify({ name: "LearnFun Apps", short_name: "LearnFun", start_url: "/", display: "standalone", background_color: "#FFD23F", theme_color: "#FFD23F", icons: [{ src: "/assets/icon-512.png", sizes: "512x512", type: "image/png" }] }));
-console.log(`Built ${pages.length + COURSES.length + 2} pages for ${APPS.length} apps at ${BASE}`);
+console.log(`Built ${pages.length + COURSES.length + GUIDES.length + 4} pages for ${APPS.length} apps at ${BASE}`);

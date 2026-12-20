@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Glim's Film Reel – Story Sequencing Game for Kids Aged 5–7 | LearnFun</title>
+<meta name="description" content="A picture sequencing game for ages 5–7 and Grade 1. Children put story pictures in order, then watch them play as a cartoon. No reading needed, with hints and a teacher view.">
+<link rel="canonical" href="https://learnfunlive.com/play/logic-quest/junior1-film-reel/">
+<meta property="og:title" content="Glim's Film Reel – Story Sequencing Game for Kids">
+<meta property="og:description" content="The films are all mixed up! What happened first? Put the pictures in order and watch them play. Ages 5–7.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://learnfunlive.com/play/logic-quest/junior1-film-reel/">
+<meta property="og:image" content="https://learnfunlive.com/play/logic-quest/junior1-film-reel/img/og.jpg">
+<meta property="og:site_name" content="LearnFun">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#3a0f2e">
+<link rel="icon" href="img/reel.webp" type="image/webp">
+<link rel="preload" as="image" href="img/bg-hall.webp" media="(min-aspect-ratio: 4/5)">
+<link rel="preload" as="image" href="img/bg-hall-tall.webp" media="(max-aspect-ratio: 4/5)">
+<link rel="preload" as="image" href="img/glim-happy.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/film.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Glim's Film Reel","description":"An interactive lesson and practice set on putting events in order.","url":"https://learnfunlive.com/play/logic-quest/junior1-film-reel/","learningResourceType":"Interactive lesson and practice","typicalAgeRange":"5-7","educationalLevel":"Kindergarten to Grade 2","inLanguage":"en",
+"teaches":["Sequencing events","First, next and last","Cause and effect","Finding what does not belong","Finding and fixing mistakes","Thinking backwards"],
+"provider":{"@type":"EducationalOrganization","name":"LearnFun","url":"https://learnfun.in","telephone":"+91-88396-94312"}}
+</script>
+</head>
+<body data-bg="hall">
+<a class="skip" href="#stage">Skip to the game</a>
+<div class="bgs" aria-hidden="true"><i></i><b></b></div>
+
+<header class="top">
+  <button class="round" id="btnMap" aria-label="Map" title="Map"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.400 7-11.500a7 7 0 0 0-14 0C5 14.600 12 21 12 21z" fill="currentColor"/><circle cx="12" cy="9.500" r="2.800" fill="#fff"/></svg></button>
+  <div class="prog" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="bar"></i><span id="place">The little cinema</span></div>
+  <span class="starbox" id="stars"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.500 2.900 6 6.600.900-4.800 4.600 1.200 6.500L12 17.300l-5.900 3.200 1.200-6.500L2.500 9.400l6.600-.900z" fill="currentColor"/></svg><b id="starN">0</b><span class="sr">stars</span></span>
+  <button class="round" id="btnSound" aria-label="Sound is off. Open sound settings" title="Sound" aria-expanded="false" aria-controls="sounds"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="mute" d="m16 9.500 5 5M21 9.500l-5 5" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"/><path class="wave2" d="M16 8.500a5 5 0 0 1 0 7M18.500 6a8.500 8.500 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg></button>
+  <button class="round" id="btnMenu" aria-label="Menu" title="Menu" aria-expanded="false" aria-controls="menu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
+</header>
+
+<div class="menu" id="sounds" hidden>
+  <button class="mrow sw" role="switch" data-sw="voice" aria-checked="false"><span>Glim reads aloud</span><i></i></button>
+  <button class="mrow sw" role="switch" data-sw="music" aria-checked="false"><span>Music</span><i></i></button>
+  <button class="mrow sw" role="switch" data-sw="sfx" aria-checked="false"><span>Sounds</span><i></i></button>
+  <label class="mrow"><span>Volume</span><input type="range" id="vol" min="0" max="1" step="0.05"></label>
+  <p>Tap any word to hear it.</p>
+</div>
+<div class="menu" id="menu" hidden>
+  <button class="mrow" data-menu="home">Start screen</button>
+  <button class="mrow" data-menu="map">Map</button>
+  <button class="mrow" data-menu="story">Watch the story</button>
+  <button class="mrow sw" role="switch" data-sw="focus" aria-checked="false"><span>Focus mode</span><i></i></button>
+  <hr>
+  <button class="mrow" data-menu="parents">For parents and contact</button>
+  <button class="mrow" data-menu="teacher">Teacher view</button>
+</div>
+
+<main class="stage" id="stage"></main>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<a class="wa-fab" href="https://wa.me/918002416363" target="_blank" rel="noopener" aria-label="Chat with LearnFun on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.200 19.600L3 29l6.600-1.700A13 13 0 1 0 16 3zm0 23.600c-2 0-4-.6-5.700-1.600l-.4-.2-3.900 1 1-3.800-.3-.4A10.600 10.600 0 1 1 16 26.600zm5.800-7.900c-.3-.2-1.900-.9-2.200-1s-.5-.2-.7.2-.8 1-1 1.200-.4.2-.7 0a8.700 8.700 0 0 1-4.300-3.700c-.3-.6.3-.5.9-1.700.1-.2 0-.4 0-.5l-1-2.400c-.3-.6-.5-.5-.7-.5h-.6a1.200 1.200 0 0 0-.9.4 3.700 3.700 0 0 0-1.100 2.700 6.500 6.500 0 0 0 1.300 3.400 14.600 14.600 0 0 0 5.600 5c2.100.9 2.900 1 4 .8a3.300 3.300 0 0 0 2.200-1.500 2.700 2.700 0 0 0 .2-1.500c-.1-.2-.3-.3-.6-.4z"/></svg></a>
+<noscript><p class="noscript">This game needs JavaScript. LearnFun: learnfun.in · WhatsApp +91 80024 16363 · Phone +91 88396 94312</p></noscript>
+
+<script src="js/logic.js" defer></script>
+<script src="js/content.js" defer></script>
+<script src="js/audio.js" defer></script>
+<script src="js/ui.js" defer></script>
+<script src="js/play.js" defer></script>
+<script src="js/maker.js" defer></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>

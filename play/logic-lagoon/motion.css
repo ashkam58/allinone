@@ -1,0 +1,160 @@
+/* A fixed play surface keeps the student's eyes on the same square. */
+.playing{background:linear-gradient(165deg,#f7fbff,#edf8f8 85%)}
+.playing .playmat,.playing .coach{box-shadow:0 4px #d5e4ef,0 13px 30px #1936580a}
+.playing .comic-game :is(.playmat,.coach){box-shadow:0 4px #203c5d,0 13px 30px #1936580b}
+.playing .cell{transition:background-color .22s,box-shadow .22s,color .18s,scale .15s,filter .18s}
+.playing .cell:not(:disabled):active{transform:none;scale:.975;transition-duration:.08s}
+.playing .land{transition:background-color .2s,box-shadow .2s,transform .21s}
+.playing .links :is(.rail,.track,.planks){transform-box:fill-box}
+.playing .digit{display:inline-block;pointer-events:none;font-variant-numeric:tabular-nums}
+.playing :is(.target,.clue,.mouth,.dock b,.combination){transition:color .22s,background-color .24s,fill .22s,box-shadow .22s}
+.playing .live-track i{transition:background-color .3s,box-shadow .3s;transform-origin:left}
+.playing .meter i{transition:background-color .3s}
+.playing .play-buttons button,.playing .toolbox button,.playing .bar button,.playing .how,.playing .level-btn{
+ transition:transform .18s ease-out,background-color .18s,box-shadow .22s,opacity .2s;
+}
+.playing :is(.play-buttons,.toolbox) button:active:not(:disabled){transform:translateY(2px) scale(.975);transition-duration:.07s}
+.playing :is(.peer,.picked) .digit{transition:color .2s}
+.playing :is(.sudoku,.gator) .cell:is(.picked,.cue,.drop-number)::after{
+ inset:5%;border-radius:12px;box-shadow:none;animation:focus-in .22s ease-out;
+}
+@keyframes focus-in{from{opacity:0;scale:.92}to{opacity:1;scale:1}}
+.playing .sudoku .cell.drop-number,.playing .gator .cell.drop-number{background:#fff0bc;box-shadow:inset 0 0 0 4px #ed980f}
+.playing .puzzle .cell.cue::after{animation:hint-in .55s ease-out}
+@keyframes hint-in{from{opacity:.35;scale:.9}to{opacity:1;scale:1}}
+.playing .puzzle .cue::after{pointer-events:none}
+.playing .toolbox:not(:empty){padding:16px 0 6px}
+.playing :is(.theme-gator,.theme-sudoku) .toolbox button{
+ position:relative;flex:1;max-width:72px;min-width:0;min-height:52px;
+ color:var(--ink);font:26px/1 var(--display);border:2px solid #b1c5d8;
+ background:linear-gradient(#fff,#f4faff);border-radius:16px;box-shadow:0 4px #c5d5e8,inset 0 2px white;
+ touch-action:none;user-select:none;padding-inline:4px;
+}
+.playing :is(.theme-gator,.theme-sudoku) .toolbox [data-action="num-0"]{color:#576d86;background:#f2f6f9}
+.playing :is(.theme-gator,.theme-sudoku) .toolbox button:is([aria-pressed=true],.lifting){
+ color:#fff;background:#127b75;box-shadow:inset 0 2px #ffffff48,0 2px #155a5a;transform:translateY(2px);border-color:#125e60;
+}
+.number-flight,.number-drag{
+ pointer-events:none;position:fixed;z-index:1000;display:grid;place-items:center;
+ width:42px;height:42px;margin:-21px 0 0 -21px;background:#fff8ce;color:#164c52;
+ border-radius:14px;border:2px solid #2c7b79;box-shadow:0 4px 12px #093e5530;
+ font:27px var(--display);
+}
+.number-drag{left:0;top:0;width:52px;height:52px;margin:-26px 0 0 -26px;box-shadow:0 6px 14px #0a335039}
+.playing .gator-coach{width:72px}
+.gator-coach svg{width:100%;display:block;overflow:visible}
+.gator-coach .eyes,.gator-coach .smile,.gator .mouth path{transform-box:fill-box;transform-origin:center}
+.gator .mouth path{transform-origin:left center}
+.gator-coach.speaking .smile{animation:gator-talk .45s ease-in-out alternate infinite}
+@keyframes gator-talk{to{transform:translateY(2px) scaleY(1.3)}}
+.theme-gator{--accent:#27ae84;--deep:#14735d;--tint:#e0f6e8}
+.playing .theme-gator .puzzle{
+ background-color:#e7f7e5;
+ background-image:radial-gradient(#568e771c 1.2px,transparent 1.5px),linear-gradient(135deg,#e7f6d8,#d3f5ee);
+ background-size:8px 8px,cover;
+}
+.playing .theme-gator .board.gator{gap:2px;background:#34665b;border-color:#29534d;box-shadow:0 4px #32645b18}
+.gator .cell{background:#fffef7;box-shadow:inset 0 4px #fff,inset 0 -5px #e4ebdf}
+.gator .cell.given{background:#c4eda9;color:#15483b;box-shadow:inset 0 4px #dcf8ce,inset 0 -5px #a7d894}
+.gator .cell.peer.given{background:#afe5ba}
+.gator .cell.peer:not(.given){background:#e0f6f3;box-shadow:inset 0 -4px #c7e7e4}
+.gator .cell.picked{background:#fff2bf;box-shadow:inset 0 4px #fff7dc,inset 0 -4px #f3da85}
+.gator .cell.picked::after,.sudoku .cell.picked::after{border:3px solid #0b8885}
+.gator .cell.clash{color:#8a3a12;background:#ffe1c3;box-shadow:inset 0 -4px #f3bc88}
+.gator .mouth{fill:#ffdc6b}
+.gator .mouth circle{stroke:#9e721f;stroke-width:1}
+.gator .mouth.ok circle{stroke:#116651}
+.gator .mouth.bad circle{stroke:#96372a}
+.gator .mouth.comparing circle{stroke:var(--ink);stroke-width:2.5}
+.theme-gator .toolbox button:not(:last-child){color:#11574d}
+.theme-gator .toolbox button:not(:last-child):not([aria-pressed=true]){border-color:#95c7b9;box-shadow:0 4px #9cc8ba,inset 0 3px #fff;background:linear-gradient(#fff,#edfbf6)}
+.playing .task h1{line-height:1.12}
+.playing .word{transition:background-color .14s,color .14s}
+.playing .feedback p.speaking{color:#1056a4}
+.playing .guide .word{background:transparent;border-radius:9px}
+.playing .guide .word.speaking,.playing .guide .word:hover{background:#fff0bc;color:#694402}
+.playing .feedback.active{border:0;box-shadow:none}
+.playing .feedback .text-btn{color:#123f7d;padding:0 12px;background:#fffffff0;border-radius:14px;box-shadow:0 2px #14355026;min-height:48px;margin-top:6px}
+.playing .live{box-shadow:inset 0 0 0 1px #1938530b}
+.playing .feedback p{line-height:1.38}
+.playing .cargo .cell.carrying{z-index:8}
+.playing .cargo .cell.carrying .crate{filter:drop-shadow(0 8px 4px #14355055)}
+.playing .cargo .cell.drop .crate{transform:none;scale:1.06;filter:brightness(1.13)}
+.playing .cargo .cell.drop::after{content:"";position:absolute;pointer-events:none}
+.playing .crate{transition:scale .18s,filter .18s}
+.playing .confetti-layer{opacity:.92}
+.settings-panel .setting{min-height:65px}
+.settings-panel .volume{min-height:52px}
+.settings-panel .volume input{flex:1;width:auto;min-width:60px;accent-color:#087e79}
+.settings-panel output{width:50px;text-align:right;color:var(--text);font-variant-numeric:tabular-nums}
+.settings-panel .volume:has(input:disabled){opacity:.56}
+.settings-panel .setting input[type=checkbox]{transition:background-color .22s}
+.settings-panel .setting input[type=checkbox]::after{transition:transform .22s;margin-left:0}
+.settings-panel .setting input:checked::after{transform:translateX(20px)}
+@media(hover:hover){
+ .playing :is(.theme-gator,.theme-sudoku) .toolbox button:not([aria-pressed=true]):hover{transform:translateY(-2px);border-color:#16867d}
+ .gator .cell:not(.given,.picked,.clash):hover{background:#f4ffed;box-shadow:inset 0 0 0 3px #8fce9b}
+ .playing .play-buttons button:not(:disabled):hover{transform:translateY(-1px)}
+}
+@media(min-width:761px){
+ .playing .guide{line-height:1.45}
+ .playing .puzzle{min-height:min(390px,52vh)}
+ .playing .puzzle:has(.bridge,.loop,.lights){min-height:0}
+ .playing .task h1{font-size:clamp(27px,2.3vw,34px)}
+}
+@media(min-width:761px) and (max-height:755px){
+ .playing .bar{min-height:61px}
+ .play-area{padding-top:13px}
+ .stage{margin-top:19px}
+ .playing .puzzle{min-height:0}
+ .playing .guide{margin-top:12px}
+ .playing .feedback{min-height:108px}
+}
+@media(max-width:900px){
+ .playing .gator-coach{width:50px}
+}
+@media(max-width:760px){
+ .playing .coach,.playing .comic-game .coach{box-shadow:none}
+ .playing .toolbox:not(:empty){padding-top:12px}
+ .playing :is(.theme-gator,.theme-sudoku) .toolbox button{font-size:23px;min-height:48px}
+ /* Use the instruction space for a clue, so the controls stay within reach. */
+ .playing:not(.focus) .stage{display:grid;grid-template-columns:minmax(0,1fr)}
+ .playing:not(.focus) .task{grid-area:1/1}
+ .playing:not(.focus) .coach .guide,.playing:not(.focus) .feedback{grid-area:2/1;margin:0;min-height:65px;align-content:center}
+ .playing:not(.focus) .coach:has(.feedback.active) .guide{visibility:hidden}
+ .playing:not(.focus) .playmat{grid-area:3/1}
+ .playing:not(.focus) .play-buttons{grid-area:4/1}
+ .playing .guide{line-height:1.3}
+ .playing .gator-coach{width:48px}
+ .playing .task .round{min-width:48px}
+ .playing .play-buttons{margin-top:4px}
+ .playing .feedback.active{padding:4px 9px}
+ .playing .feedback .text-btn{max-width:none;flex:0 0 90px;padding:0 3px;font-size:16px;margin-top:0}
+ .playing .feedback .text-btn .icon{display:none}
+ .playing .feedback p{line-height:1.25}
+ .playing .stage{gap:10px}
+ .playing .actions .round:last-child{display:inline-flex}
+ .playing .bar-title{font-size:clamp(17px,4.9vw,23px)}
+ .playing .bar{gap:0}
+}
+@media(max-width:370px){
+ .playing .bar-title{font-size:16px;line-height:1}
+ .playing .bar>.round,.playing .actions .round{min-width:41px}
+ .playing .task .round{min-width:44px}
+ .playing .task h1{font-size:21px}
+ .playing .feedback .text-btn{flex-basis:79px}
+ .playing .toolbox:not(:empty){gap:3px}
+}
+@media(max-height:735px) and (max-width:760px){
+ .playing .stage{gap:7px}
+ .playing .board:not(.bridge,.loop,.pixel){--dim:min(100%,max(248px,calc(100dvh - 426px)))}
+ .playing .playmat:has(.toolbox:empty) .board:not(.bridge,.loop,.pixel){--dim:min(100%,max(268px,calc(100dvh - 350px)))}
+ .playing:not(.focus) .coach .guide,.playing:not(.focus) .feedback{min-height:68px}
+ .playing:not(.focus) .stage{margin-top:7px}
+ .playing .bar{min-height:52px;padding-block:2px}
+ .playing .play-area{padding-bottom:12px}
+ .playing .guide{font-size:16px;line-height:1.22}
+}
+@media(prefers-reduced-motion:reduce){.cell:active,.play-buttons button,.toolbox button{transform:none!important;scale:1!important}}
+.reduced :is(.cell:active,.play-buttons button,.toolbox button){transform:none!important;scale:1!important}
+.reduced *::before,.reduced *::after{animation:none!important;transition:none!important}
