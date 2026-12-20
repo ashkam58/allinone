@@ -10,7 +10,7 @@ globalThis.window = {};
 for (const f of ["site.js", "apps.js", "courses.js", "src/cards.js"]) (0, eval)(fs.readFileSync(path.join(ROOT, f), "utf8"));
 const { SITE, APPS, COURSES, LF } = window, { SUBJECTS, esc, slug, plural, gradeText, cards, groups } = LF;
 
-const host = process.env.SITE_URL || process.env.VERCEL_PROJECT_PRODUCTION_URL || "allinone-ecru.vercel.app";
+const host = process.env.SITE_URL || SITE.address;
 const BASE = (host.startsWith("http") ? host : "https://" + host).replace(/\/$/, "");
 
 // ---------- check the catalogue before publishing it ----------

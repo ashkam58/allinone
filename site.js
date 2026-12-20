@@ -4,6 +4,7 @@
    them there, change them here too.
    ============================================================ */
 window.SITE = {
+  address: "https://learnfunlive.com",   // where this site lives. Google and shared links use it
   whatsapp: "918002416363",
   whatsappText: "+91 80024 16363",
   phone: "+918839694312",
