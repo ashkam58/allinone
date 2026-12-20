@@ -393,6 +393,8 @@ AddType image/webp .webp
 AddType application/manifest+json .webmanifest
 <IfModule mod_rewrite.c>
 RewriteEngine On
+RewriteCond %{HTTP_HOST} ^www\\.(.+)$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
 RewriteCond %{HTTPS} off
 RewriteCond %{HTTP:X-Forwarded-Proto} !https
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
@@ -405,6 +407,7 @@ Header set Cache-Control "public, max-age=604800"
 </FilesMatch>
 </IfModule>
 `);
+fs.copyFileSync(path.join(ROOT, "assets/favicon.ico"), path.join(OUT, "favicon.ico"));
 write("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${BASE}/sitemap.xml\n`);
 write("site.webmanifest", JSON.stringify({ name: "LearnFun Apps", short_name: "LearnFun", start_url: "/", display: "standalone", background_color: "#FFD23F", theme_color: "#FFD23F", icons: [{ src: "/assets/icon-512.png", sizes: "512x512", type: "image/png" }] }));
 console.log(`Built ${pages.length + COURSES.length + 2} pages for ${APPS.length} apps at ${BASE}`);

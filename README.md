@@ -19,7 +19,7 @@ The LearnFun site: 127 free learning apps by grade, subject and topic, and the l
 | Words on the pages, page titles | `build.mjs` |
 | Look and motion | `src/style.css` |
 
-Push to GitHub and Vercel rebuilds the live site. If a line in `apps.js` has a mistake, the build stops with a message and the old site stays up.
+If a line in `apps.js` or `courses.js` has a mistake, the build stops with a message and the live site stays as it was.
 
 Never change an app's `id` after sharing it, because shared links use it.
 
@@ -31,9 +31,20 @@ npm start
 
 Then open http://localhost:5188. Nothing needs installing except Node.js.
 
-## Put it on Hostinger
+## Put it online
 
-1. Build it for your address: `SITE_URL=https://apps.learnfun.in node build.mjs` (in PowerShell: `$env:SITE_URL="https://apps.learnfun.in"; node build.mjs`).
+The site lives at https://learnfunlive.com on Hostinger. After a change, run this in the project folder:
+
+```
+node build.mjs
+hostinger up ./dist --domain learnfunlive.com --type static
+```
+
+Pushing to GitHub saves your work, but it does not update the live site.
+
+## Upload by hand instead
+
+1. Run `node build.mjs`. The address comes from `site.js`.
 2. Zip everything inside `dist`, including `.htaccess`.
 3. In hPanel, open the website's File Manager, upload the zip into `public_html` and extract it there. `index.html` must sit directly in `public_html`.
 
@@ -41,4 +52,4 @@ Hostinger does not rebuild by itself, so repeat this after each change.
 
 ## Search engines
 
-Every grade, subject, topic and live course has its own page with its own title, description and structured data. `sitemap.xml` and `robots.txt` are made by the build. Addresses follow the main domain set in Vercel, so connecting your own domain updates them on the next build.
+Every grade, subject, topic and live course has its own page with its own title, description and structured data. `sitemap.xml` and `robots.txt` are made by the build. Addresses come from `address` in `site.js`.
