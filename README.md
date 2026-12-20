@@ -1,29 +1,35 @@
-# LearnFun App Library
+# LearnFun Apps
 
-One page that holds every LearnFun teaching app, sorted by grade, subject and topic.
+The LearnFun site: 123 free learning apps by grade, subject and topic, and the live classes that use them.
 
 ## Give apps to a student
 
 - **One app:** press **Copy link** on its card.
-- **A whole grade or subject:** open it, then press **Copy this page's link**.
-- **Homework or a lesson:** press **Make a list**, tap **+ Add to list** on each app, name the list, then press **Copy link** or **WhatsApp**. The student sees only those apps, in your order.
+- **A whole grade or topic:** open its page, then press **Copy this page's link**.
+- **Homework or a lesson:** open a grade, press **Make a list**, tap **+ Add to list** on each app, name the list, then press **Copy link** or **WhatsApp**. The student sees only those apps, in your order.
 
-## Add a new app
+## Change something
 
-1. Put the app online as usual (GitHub, then Vercel).
-2. Open `apps.js`, copy any line and change the details. The notes at the top explain each field.
-3. Optional: save a 480 x 300 picture as `thumbs/<id>.webp`. Without one, the hub draws a coloured tile.
+| To change | Edit |
+|---|---|
+| Apps | `apps.js`. Copy a line and change it. The notes at the top explain each field |
+| An app's picture | `assets/thumbs/<id>.webp`, 480 x 300. Without one, the site draws a titled tile |
+| Phone, WhatsApp, prices, what you teach | `site.js` |
+| Words on the pages, page titles | `build.mjs` |
+| Look and motion | `src/style.css` |
+
+Push to GitHub and Vercel rebuilds the live site. If a line in `apps.js` has a mistake, the build stops with a message and the old site stays up.
 
 Never change an app's `id` after sharing it, because shared links use it.
 
-## Put the hub online
+## See it on your computer
 
-It is plain HTML, CSS and JavaScript, with no build step. Push this folder to a GitHub repository and import it in Vercel with the "Other" preset.
+```
+npm start
+```
 
-## Files
+Then open http://localhost:5188. Nothing needs installing except Node.js.
 
-| File | What it is |
-|---|---|
-| `apps.js` | The app list. The only file you need to edit |
-| `index.html`, `style.css`, `app.js` | The page, its look and its behaviour |
-| `thumbs/` | App pictures |
+## Search engines
+
+Every grade, subject and topic has its own page with its own title, description and structured data. `sitemap.xml` and `robots.txt` are made by the build. Addresses follow the main domain set in Vercel, so connecting your own domain updates them on the next build.
