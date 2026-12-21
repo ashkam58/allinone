@@ -108,6 +108,25 @@ for (let g = 1; g <= 12; g++) {
 <section class="topic"><h2>More Year 1 maths games</h2>${cards(apps.slice(1))}</section>`
   });
 }
+{
+  const TYPES = [
+    ["String", "A string is text inside quotes. Use it for a name, a label or a message.", 'label = "Pip\'s lunch"\nprint(label)'],
+    ["List", "A list keeps items in order. Its positions start at 0. You can replace, add or remove items.", 'snacks = ["apple", "sandwich", "sock", "cookie"]\nsnacks[2] = "grapes"\nsnacks.append("banana")\nprint(snacks)'],
+    ["Tuple", "A tuple keeps values together in a fixed order. To change a value, make a new tuple.", "meet = (10, 30)\nprint(meet[1])\nmeet = (11, 30)"],
+    ["Dictionary", "A dictionary pairs a key with a value. Use the key to look up or change its value.", 'counts = {"apple": 3, "cookie": 2}\nprint(counts["apple"])\ncounts["cookie"] = 4']
+  ], apps = ["picnic", "jungle", "pybegin", "loopquest"].map(id => APPS.find(a => a.id === id)), py = COURSES.find(c => c.id === "python");
+  pages.push({
+    path: "/python-lists-tuples-dictionaries/", crumb: "Python lists, tuples and dictionaries", parent: ["Python", "/python/"], subject: "coding", apps, tone: "purple",
+    links: [["Python apps", "/python/"], ["Python classes", py.path], ["Scratch or Python?", "/parents/scratch-or-python/"], ["HTML, CSS and JavaScript", COURSE.path]],
+    h1: "Python strings, lists, tuples and dictionaries for kids", title: "Python Lists, Tuples and Dictionaries for Kids: Free Lessons | LearnFun",
+    intro: "Learn the four ways Python keeps data by packing a picnic with Pip the robot. Three lessons, eight puzzles and a project, with real Python running in the browser. Free, with no sign-up.",
+    get body() { return `<section class="topic"><h2>The four types, in one picnic</h2><div class="pair">${TYPES.map(([t, d, c]) => `<div><h3>${t}</h3><p>${esc(d)}</p>${code(c, "Python")}</div>`).join("")}</div></section>
+<section class="topic"><h2>What is in Pip's Picnic</h2><ul class="ticks"><li>Three lessons: labels and strings, lists and tuples, then dictionaries and a project. Each fits a 40-minute class.</li><li>Predict first, then run the code and see the lunchbox change.</li><li>Eight practice puzzles, and new questions when a hint is needed.</li><li>A picnic plan that uses all four types, which you can download as a .py file.</li><li>A teacher view with each learner's first runs, edits and hints. Work is saved in the learner's own browser.</li></ul>
+<p class="actions"><a class="btn big ink" href="/play/pips-picnic/" data-app="picnic">Open Pip's Picnic</a></p><p class="note">Best on a laptop or desktop. The first run takes a few seconds while Python starts.</p></section>
+<aside class="nudge"><p><b>Want a teacher beside you?</b> ${esc(py.name)} classes are live, ${esc(py.ages.toLowerCase())}, from ${money(py.group1)} a class.</p><a class="btn ink" href="${py.path}">See the weekly plan</a></aside>
+<section class="topic"><h2>More Python to try</h2>${cards(apps.slice(1))}</section>`; }
+  });
+}
 for (const [key, [h1, intro]] of Object.entries(SUBJECT_INFO)) {
   const apps = APPS.filter(a => a.subject === key);
   pages.push({

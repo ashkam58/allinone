@@ -12,6 +12,7 @@ globalThis.window = {};
 (0, eval)(fs.readFileSync(path.join(ROOT, "site.js"), "utf8"));
 const ADDRESS = window.SITE.address;
 const LOGIC = path.join(HOME, "Desktop/appsLogic"), LAGOON = path.join(HOME, "Documents/ChatGPT/logicalGamesForKids");
+const PICNIC = path.join(HOME, "Documents/Codex/2026-12-21/new-chat/outputs");   // made in a Codex chat: move it somewhere lasting and change this line
 const WARM = path.join(HOME, "Desktop/mathWarmUp"), RENDER = path.join(HOME, "Desktop/htmlGameRenderer"), SYSTEMS = path.join(HOME, "Desktop/sajeev/systems-quest/dist");
 
 // Math Warm-Up was written for the top of a website, so its links need the folder name in front
@@ -31,6 +32,7 @@ const APPS = [
   ["maths-safari", path.join(LAGOON, "maths-safari/dist"), null],
   ["maths-cove", path.join(LAGOON, "maths-cove/dist"), null],
   ["warm-up", WARM, ["index.html", "css", "js", "assets", "math-warm-up", "manifest.webmanifest"], intoFolder("/play/warm-up/")],
+  ["pips-picnic", PICNIC, ["Pips-Picnic.html"], onePage("Learn Python strings, lists, tuples and dictionaries by packing a picnic with Pip. Real Python runs in the browser, with puzzles and a project. Free, by LearnFun."), "Pips-Picnic.html"],
   ["systems-quest", SYSTEMS, ["systems-quest-web.html"], null, "systems-quest-web.html"],
   ["cosmic-crunch", RENDER, ["cosmic_crunch_grade_7_math_warm_up.html"], onePage("A Grade 7 maths warm-up with four hands-on labs: integers, equations, percentages and angles. Free to play, by LearnFun."), "cosmic_crunch_grade_7_math_warm_up.html"],
   ["function-factory", RENDER, ["function_factory_tables_graphs_slopes_lab.html"], onePage("Build functions from a rule: fill the table, plot the points and read the slope. A guided lesson and six quests, by LearnFun."), "function_factory_tables_graphs_slopes_lab.html"],
