@@ -81,6 +81,9 @@ const SUBJECT_INFO = {
 const IN_WORDS = { "Adding, subtracting and measuring": "addition", "Multiplying and dividing": "multiplication", "Factors and primes": "factors", "Data and statistics": "statistics", "Olympiad and contests": "Olympiad problems" };
 
 const pages = [];
+// Year 1 maths: what parents in the UK and Australia search for. Maths Cove's own list of games says what each one practises.
+const COVE = [...fs.readFileSync(path.join(ROOT, "play/maths-cove/games.js"), "utf8").matchAll(/\[(['"])(.+?)\1,(['"])(.+?)\3,['"][0-9a-f]{6}['"]\]/g)].map(m => [m[2], m[4]]);
+if (COVE.length !== 20) throw new Error(`play/maths-cove/games.js: expected 20 games, found ${COVE.length}. Update build.mjs.`);
 for (let g = 1; g <= 12; g++) {
   const apps = inGrade(g), topics = [...new Set(apps.filter(a => a.subject === "maths" && a.topic !== "Warm-ups and mixed practice").map(a => IN_WORDS[a.topic] || a.topic.toLowerCase()))].slice(0, 5);
   const others = [...new Set(apps.map(a => a.subject))].filter(s => s !== "maths").map(s => SUBJECTS[s].toLowerCase());
@@ -89,6 +92,20 @@ for (let g = 1; g <= 12; g++) {
     h1: `Grade ${g} learning apps`, title: `Grade ${g} Maths & Coding Games: ${apps.length} Free Apps | LearnFun`,
     intro: `${plural(apps.length)} for Grade ${g}, free to play in the browser. ${topics.length ? `Maths covers ${and(topics)}. ` : ""}You will also find ${and(others)}.`,
     body: groups(apps, { mixed: true, pages: Object.fromEntries(Object.entries(TOPICS).map(([t, [s]]) => [t, `/${s}/`])) })
+  });
+}
+{
+  const first = ["cove", "safari", "pip", "gumnut"], apps = [...first, ...inGrade(1).filter(a => a.subject === "maths" && !first.includes(a.id)).map(a => a.id)].map(id => APPS.find(a => a.id === id));
+  pages.push({
+    path: "/year-1-maths-games/", crumb: "Year 1 maths games", parent: ["Maths", "/maths/"], subject: "maths", apps, tone: "green",
+    links: [["Grade 1 apps", "/grade-1/"], ["Grade 1 maths check", "/maths-check/?grade=1"], ["Number sense", "/number-sense/"], ["Addition and subtraction", "/addition-subtraction/"], ["Class 1 and 2 classes", "/classes/class-1-2-maths/"]],
+    h1: "Year 1 maths games", title: "Year 1 Maths Games: Free Online Games for Ages 5 to 7 | LearnFun",
+    intro: "Free maths games for Year 1 and Grade 1, ages 5 to 7. Count, add to 20, build tens and ones, share, shop, tell the time and measure. They work in the browser, with no sign-up.",
+    body: `<section class="topic"><h2>20 games in Maths Cove</h2><p class="note">Each game has Easy, Medium and Hard, and eight puzzles a round. Captain Pip explains every answer.</p>
+<div class="scroll"><table class="facts-table"><thead><tr><th scope="col">Game</th><th scope="col">What it practises</th></tr></thead><tbody>${COVE.map(([g, t]) => `<tr><th scope="row">${esc(g)}</th><td>${esc(t)}</td></tr>`).join("")}</tbody></table></div>
+<p class="actions"><a class="btn big ink" href="/play/maths-cove/" data-app="cove">Play Maths Cove</a></p></section>
+<section class="topic"><h2>How to use them at home</h2><ul class="ticks"><li>Start on Medium. If your child gets 7 or 8 out of 8 without help, try Hard.</li><li>Ask "How did you work it out?" Saying it aloud matters as much as the answer.</li><li>Ten minutes most days works better than an hour once a week.</li><li>Not sure where your child is? The free <a href="/maths-check/?grade=1">Grade 1 maths check</a> takes about five minutes.</li></ul></section>
+<section class="topic"><h2>More Year 1 maths games</h2>${cards(apps.slice(1))}</section>`
   });
 }
 for (const [key, [h1, intro]] of Object.entries(SUBJECT_INFO)) {
@@ -442,7 +459,8 @@ function listing(p) {
   const trail = [["Home", "/"], ...(p.parent ? [p.parent] : []), [p.crumb, p.path]];
   const strip = Array.from({ length: 12 }, (_, i) => i + 1).map(g => `<a href="/grade-${g}/" aria-label="Grade ${g}"${g === p.grade ? ' aria-current="page"' : ""}>${g}</a>`).join("");
   const counts = Object.keys(SUBJECTS).map(s => [s, p.apps.filter(a => a.subject === s).length]).filter(([, n]) => n);
-  const chips = p.grade
+  const chips = p.links ? `<nav class="chips" aria-label="Related pages">${p.links.map(([t, to]) => `<a class="maths" href="${to}">${esc(t)}</a>`).join("")}</nav>`
+    : p.grade
     ? `<nav class="chips" aria-label="Subjects in Grade ${p.grade}"><button type="button" data-filter="" aria-pressed="true">All <small>${p.apps.length}</small></button>${counts.map(([s, n]) => `<button type="button" class="${s}" data-filter="${s}" aria-pressed="false">${SUBJECTS[s]} <small>${n}</small></button>`).join("")}</nav>`
     : `<nav class="chips" aria-label="More topics">${pages.filter(o => !o.grade && o !== p && (p.topic ? o.topic && o.subject === p.subject : !o.topic || o.subject === p.subject)).map(o => `<a class="${o.subject}" href="${o.path}">${esc(o.crumb)}</a>`).join("")}</nav>`;
   return html({

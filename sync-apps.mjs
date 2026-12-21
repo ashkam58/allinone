@@ -29,6 +29,7 @@ const APPS = [
   ["year1-outback-arcade", path.join(LOGIC, "year1-outback-arcade"), ["index.html", "js", "css", "img", "app1-gumnut-spill"]],
   ["logic-lagoon", LAGOON, ["index.html", "js", "assets", ...["style", "boards", "comic", "motion", "chess", "match", "big-chess"].map(n => n + ".css")]],
   ["maths-safari", path.join(LAGOON, "maths-safari/dist"), null],
+  ["maths-cove", path.join(LAGOON, "maths-cove/dist"), null],
   ["warm-up", WARM, ["index.html", "css", "js", "assets", "math-warm-up", "manifest.webmanifest"], intoFolder("/play/warm-up/")],
   ["systems-quest", SYSTEMS, ["systems-quest-web.html"], null, "systems-quest-web.html"],
   ["cosmic-crunch", RENDER, ["cosmic_crunch_grade_7_math_warm_up.html"], onePage("A Grade 7 maths warm-up with four hands-on labs: integers, equations, percentages and angles. Free to play, by LearnFun."), "cosmic_crunch_grade_7_math_warm_up.html"],
