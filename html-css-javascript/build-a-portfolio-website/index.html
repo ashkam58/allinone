@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How do I build a portfolio website? | LearnFun</title>
+<meta name="description" content="Plan the sections first and mark them up with semantic HTML. Then use flexbox for the top, CSS grid for the projects, and @media rules for phones.">
+<link rel="canonical" href="https://learnfunlive.com/html-css-javascript/build-a-portfolio-website/">
+<meta name="theme-color" content="#FFD23F">
+<meta property="og:type" content="website"><meta property="og:site_name" content="LearnFun"><meta property="og:url" content="https://learnfunlive.com/html-css-javascript/build-a-portfolio-website/">
+<meta property="og:title" content="How do I build a portfolio website? | LearnFun"><meta property="og:description" content="Plan the sections first and mark them up with semantic HTML. Then use flexbox for the top, CSS grid for the projects, and @media rules for phones.">
+<meta property="og:image" content="https://learnfunlive.com/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="LearnFun: maths you can play, code you can run">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/bangers.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/baloo-2.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css?v=48178aac">
+<script defer src="/assets/site.js?v=8435451e"></script>
+<script defer src="/assets/apps.js?v=450658e4"></script>
+<script defer src="/assets/cards.js?v=1f3cc662"></script>
+<script defer src="/assets/app.js?v=70d7513a"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"EducationalOrganization","@id":"https://learnfun.in/#org","name":"LearnFun","url":"https://learnfun.in/","logo":"https://learnfunlive.com/assets/icon-512.png","contactPoint":{"@type":"ContactPoint","contactType":"customer support","telephone":"+918002416363","availableLanguage":["English","Hindi"]},"sameAs":["https://www.instagram.com/ashkam_ash_/","https://www.facebook.com/profile.php?id=100081118906115","https://www.linkedin.com/in/ashkam-anwar-0a5400211/"]},{"@type":"LearningResource","name":"How do I build a portfolio website?","description":"Plan the sections first and mark them up with semantic HTML. Then use flexbox for the top, CSS grid for the projects, and @media rules for phones.","url":"https://learnfunlive.com/html-css-javascript/build-a-portfolio-website/","learningResourceType":"Lesson","educationalLevel":"Beginner","typicalAgeRange":"9-18","teaches":["Blueprint a multi-section portfolio with semantic HTML5 landmarks","Design a Flexbox navbar and two-column hero banner with skill badges","Build an auto-wrapping showcase with CSS Grid auto-fit and minmax()","Adapt layouts cleanly for phones and tablets with @media queries"],"inLanguage":"en","isAccessibleForFree":true,"provider":{"@id":"https://learnfun.in/#org"},"isPartOf":{"@type":"CreativeWork","name":"HTML, CSS and JavaScript for kids","url":"https://learnfunlive.com/html-css-javascript/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://learnfunlive.com/"},{"@type":"ListItem","position":2,"name":"Coding","item":"https://learnfunlive.com/coding/"},{"@type":"ListItem","position":3,"name":"HTML, CSS and JavaScript","item":"https://learnfunlive.com/html-css-javascript/"},{"@type":"ListItem","position":4,"name":"Portfolio Part 1","item":"https://learnfunlive.com/html-css-javascript/build-a-portfolio-website/"}]}]}</script>
+</head>
+<body class="listing" data-name="Portfolio Part 1">
+<a class="skip" href="#main">Skip to the main content</a>
+<div id="library">
+<header class="bar"><div class="wrap">
+<a class="brand" href="/" aria-label="LearnFun home"><span class="brand-mark" aria-hidden="true"></span>LearnFun</a>
+<label class="search"><span class="sr">Search all apps</span><input id="q" type="search" placeholder="Search 157 apps" autocomplete="off"></label>
+
+<button id="pick" class="btn" type="button" aria-pressed="false">Make a list</button>
+<a class="btn ink cta" href="https://wa.me/918002416363?text=Hi%20LearnFun!%20I%20would%20like%20to%20book%20a%20free%20demo%20class." target="_blank" rel="noopener">Book a free demo</a>
+</div></header>
+<main id="main" tabindex="-1">
+<section id="found" class="found wrap" hidden><div class="head"><h1 id="heading" aria-live="polite"></h1><button id="shareFound" class="btn" type="button">Copy this page's link</button></div><div id="foundApps"></div></section>
+<div id="page">
+<div class="lead purple"><div class="wrap"><p class="trail"><a href="/">Home</a> / <a href="/coding/">Coding</a> / <a href="/html-css-javascript/">HTML, CSS and JavaScript</a></p><h1>How do I build a portfolio website?</h1><p class="intro">Plan the sections first and mark them up with semantic HTML. Then use flexbox for the top, CSS grid for the projects, and @media rules for phones.</p><p class="facts"><span>Lesson 43 of 44: Portfolio Part 1</span><span>Ages 9 and up</span><span>Free</span></p><div class="actions"><a class="btn big ink" href="/play/codequest-kids/#/lesson/43">Try it in the editor</a></div></div></div>
+<article class="wrap course guide lesson">
+<section><h2>What you will learn</h2><ul class="ticks"><li>Blueprint a multi-section portfolio with semantic HTML5 landmarks</li><li>Design a Flexbox navbar and two-column hero banner with skill badges</li><li>Build an auto-wrapping showcase with CSS Grid auto-fit and minmax()</li><li>Adapt layouts cleanly for phones and tablets with @media queries</li></ul></section>
+<section><h2>Wireframing &amp; Semantic HTML5</h2><p>Blueprint your sections first: <b>Navbar → Hero → Projects → About → Footer</b>. Use meaningful landmark tags (<code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;footer&gt;</code>) so browsers, teammates, and screen readers understand your page!</p><div class="pair"><div><figure class="code"><figcaption>HTML</figcaption><pre tabindex="0"><code>&lt;header&gt;
+  &lt;nav&gt;
+    &lt;strong&gt;Pixel.dev&lt;/strong&gt;
+    &lt;div class=&quot;links&quot;&gt;&lt;a href=&quot;#projects&quot;&gt;Projects&lt;/a&gt;&lt;a href=&quot;#about&quot;&gt;About&lt;/a&gt;&lt;/div&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;
+&lt;main&gt;
+  &lt;section id=&quot;projects&quot;&gt;&lt;h2&gt;My Builds&lt;/h2&gt;&lt;p&gt;Rockets, games, and apps.&lt;/p&gt;&lt;/section&gt;
+  &lt;section id=&quot;about&quot;&gt;&lt;h2&gt;About Me&lt;/h2&gt;&lt;p&gt;I build interactive games and web apps in Builder City!&lt;/p&gt;&lt;/section&gt;
+&lt;/main&gt;
+&lt;footer&gt;Made in Builder City&lt;/footer&gt;</code></pre></figure><figure class="code"><figcaption>CSS</figcaption><pre tabindex="0"><code>body { font-family: system-ui; margin: 0; background: #14182f; color: #fff; }
+header, footer { background: #1f2752; padding: 12px 16px; }
+nav { display: flex; justify-content: space-between; align-items: center; }
+.links { display: flex; gap: 12px; }
+a { color: #00cec9; text-decoration: none; font-weight: 700; }
+main { padding: 16px; }</code></pre></figure></div><figure class="code result"><figcaption>What you see</figcaption><iframe title="What this example looks like" loading="lazy" sandbox srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;&gt;&lt;style&gt;body{font-family:system-ui,sans-serif}&lt;/style&gt;&lt;style&gt;body { font-family: system-ui; margin: 0; background: #14182f; color: #fff; }
+header, footer { background: #1f2752; padding: 12px 16px; }
+nav { display: flex; justify-content: space-between; align-items: center; }
+.links { display: flex; gap: 12px; }
+a { color: #00cec9; text-decoration: none; font-weight: 700; }
+main { padding: 16px; }&lt;/style&gt;&lt;header&gt;
+  &lt;nav&gt;
+    &lt;strong&gt;Pixel.dev&lt;/strong&gt;
+    &lt;div class=&quot;links&quot;&gt;&lt;a href=&quot;#projects&quot;&gt;Projects&lt;/a&gt;&lt;a href=&quot;#about&quot;&gt;About&lt;/a&gt;&lt;/div&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;
+&lt;main&gt;
+  &lt;section id=&quot;projects&quot;&gt;&lt;h2&gt;My Builds&lt;/h2&gt;&lt;p&gt;Rockets, games, and apps.&lt;/p&gt;&lt;/section&gt;
+  &lt;section id=&quot;about&quot;&gt;&lt;h2&gt;About Me&lt;/h2&gt;&lt;p&gt;I build interactive games and web apps in Builder City!&lt;/p&gt;&lt;/section&gt;
+&lt;/main&gt;
+&lt;footer&gt;Made in Builder City&lt;/footer&gt;"></iframe></figure></div><p><b>Watch out:</b> Keep all content <code>&lt;section&gt;</code> blocks inside <code>&lt;main&gt;</code>—never tuck main sections inside <code>&lt;header&gt;</code> or <code>&lt;footer&gt;</code>!</p><p><b>Go deeper:</b> Semantic HTML builds an <b>accessibility landmark tree</b> so blind visitors using screen readers can jump directly to <code>&lt;nav&gt;</code> or <code>&lt;main&gt;</code> with one shortcut.</p></section>
+<section><h2>Flexbox Hero &amp; Skill Badges</h2><p>A strong <code>.hero</code> pairs your avatar alongside your headline with <code>display: flex; align-items: center; gap: 16px;</code>. Inside it, a <code>.skills</code> row with <code>display: flex; flex-wrap: wrap;</code> displays crisp skill pills!</p><div class="pair"><div><figure class="code"><figcaption>HTML</figcaption><pre tabindex="0"><code>&lt;section class=&quot;hero&quot;&gt;
+  &lt;img src=&quot;/assets/robot.svg&quot; alt=&quot;Avatar&quot; width=&quot;60&quot; height=&quot;60&quot;&gt;
+  &lt;div&gt;
+    &lt;h1&gt;Hi, I&#39;m Pixel!&lt;/h1&gt;
+    &lt;div class=&quot;skills&quot;&gt;
+      &lt;span class=&quot;pill&quot;&gt;HTML&lt;/span&gt;
+      &lt;span class=&quot;pill&quot;&gt;CSS&lt;/span&gt;
+      &lt;span class=&quot;pill&quot;&gt;JavaScript&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</code></pre></figure><figure class="code"><figcaption>CSS</figcaption><pre tabindex="0"><code>body { font-family: system-ui; background: #14182f; color: #fff; padding: 14px; }
+.hero { display: flex; align-items: center; gap: 16px; background: #20274c; padding: 16px; border-radius: 16px; }
+.hero h1 { margin: 0 0 8px; font-size: 22px; }
+.skills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.pill { background: #6c5ce7; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }</code></pre></figure></div><figure class="code result"><figcaption>What you see</figcaption><iframe title="What this example looks like" loading="lazy" sandbox srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;&gt;&lt;style&gt;body{font-family:system-ui,sans-serif}&lt;/style&gt;&lt;style&gt;body { font-family: system-ui; background: #14182f; color: #fff; padding: 14px; }
+.hero { display: flex; align-items: center; gap: 16px; background: #20274c; padding: 16px; border-radius: 16px; }
+.hero h1 { margin: 0 0 8px; font-size: 22px; }
+.skills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.pill { background: #6c5ce7; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }&lt;/style&gt;&lt;section class=&quot;hero&quot;&gt;
+  &lt;img src=&quot;/assets/robot.svg&quot; alt=&quot;Avatar&quot; width=&quot;60&quot; height=&quot;60&quot;&gt;
+  &lt;div&gt;
+    &lt;h1&gt;Hi, I&#39;m Pixel!&lt;/h1&gt;
+    &lt;div class=&quot;skills&quot;&gt;
+      &lt;span class=&quot;pill&quot;&gt;HTML&lt;/span&gt;
+      &lt;span class=&quot;pill&quot;&gt;CSS&lt;/span&gt;
+      &lt;span class=&quot;pill&quot;&gt;JavaScript&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;"></iframe></figure></div><p><b>Watch out:</b> Always include <code>flex-wrap: wrap;</code> on badge rows so 5 or 6 skill pills wrap cleanly onto a new line instead of overflowing off mobile screens!</p></section>
+<section><h2>Responsive CSS Grid (auto-fit)</h2><p><code>grid-template-columns: repeat(auto-fit, minmax(150px, 1fr))</code> is pure layout magic: cards line up in multiple columns on wide monitors and automatically reflow into fewer columns on narrow phones!</p><div class="pair"><div><figure class="code"><figcaption>HTML</figcaption><pre tabindex="0"><code>&lt;div class=&quot;grid&quot;&gt;
+  &lt;article class=&quot;card&quot;&gt;🚀 Rocket App&lt;/article&gt;
+  &lt;article class=&quot;card&quot;&gt;⭐ Star Game&lt;/article&gt;
+  &lt;article class=&quot;card&quot;&gt;💾 To-Do List&lt;/article&gt;
+  &lt;article class=&quot;card&quot;&gt;🐉 Dragon Arena&lt;/article&gt;
+&lt;/div&gt;</code></pre></figure><figure class="code"><figcaption>CSS</figcaption><pre tabindex="0"><code>body { font-family: system-ui; background: #14182f; color: #fff; padding: 14px; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+}
+.card { background: #242d5a; padding: 16px; border-radius: 14px; text-align: center; font-weight: 700; }</code></pre></figure></div><figure class="code result"><figcaption>What you see</figcaption><iframe title="What this example looks like" loading="lazy" sandbox srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;&gt;&lt;style&gt;body{font-family:system-ui,sans-serif}&lt;/style&gt;&lt;style&gt;body { font-family: system-ui; background: #14182f; color: #fff; padding: 14px; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+}
+.card { background: #242d5a; padding: 16px; border-radius: 14px; text-align: center; font-weight: 700; }&lt;/style&gt;&lt;div class=&quot;grid&quot;&gt;
+  &lt;article class=&quot;card&quot;&gt;🚀 Rocket App&lt;/article&gt;
+  &lt;article class=&quot;card&quot;&gt;⭐ Star Game&lt;/article&gt;
+  &lt;article class=&quot;card&quot;&gt;💾 To-Do List&lt;/article&gt;
+  &lt;article class=&quot;card&quot;&gt;🐉 Dragon Arena&lt;/article&gt;
+&lt;/div&gt;"></iframe></figure></div><p><b>Watch out:</b> Keep the minimum width inside <code>minmax(150px, 1fr)</code> smaller than a phone screen (<code>320px</code>)—a huge <code>minmax(500px, 1fr)</code> forces horizontal scrolling on phones!</p><p><b>Go deeper:</b> <code>1fr</code> means <b>1 fraction of remaining space</b>. Once the browser fits as many <code>140px</code> tracks as possible, every column expands equally so there are never awkward right-side gaps.</p></section>
+<section><h2>Phone Layouts with @media Queries</h2><p><code>@media (max-width: 600px) { ... }</code> activates extra CSS rules only when the viewport is <code>600px</code> wide or narrower. Use it to stack side-by-side headers and hero banners neatly into centered columns!</p><div class="pair"><div><figure class="code"><figcaption>HTML</figcaption><pre tabindex="0"><code>&lt;nav class=&quot;topbar&quot;&gt;&lt;strong&gt;Pixel.dev&lt;/strong&gt;&lt;span&gt;Projects · About&lt;/span&gt;&lt;/nav&gt;
+&lt;section class=&quot;hero&quot;&gt;
+  &lt;img src=&quot;/assets/robot.svg&quot; alt=&quot;Avatar&quot; width=&quot;60&quot; height=&quot;60&quot;&gt;
+  &lt;div&gt;&lt;h1&gt;Hi, I&#39;m Pixel!&lt;/h1&gt;&lt;p&gt;Web Builder &amp; Game Maker&lt;/p&gt;&lt;/div&gt;
+&lt;/section&gt;</code></pre></figure><figure class="code"><figcaption>CSS</figcaption><pre tabindex="0"><code>body { font-family: system-ui; background: #14182f; color: #fff; padding: 14px; margin: 0; }
+.topbar { display: flex; justify-content: space-between; align-items: center; background: #1b2247; padding: 10px 14px; border-radius: 12px; margin-bottom: 10px; }
+.hero { display: flex; align-items: center; gap: 16px; background: #222a52; padding: 16px; border-radius: 16px; }
+@media (max-width: 600px) {
+  .topbar {
+    flex-direction: column;
+    gap: 6px;
+  }
+  .hero {
+    flex-direction: column;
+    text-align: center;
+  }
+}</code></pre></figure></div><figure class="code result"><figcaption>What you see</figcaption><iframe title="What this example looks like" loading="lazy" sandbox srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;&gt;&lt;style&gt;body{font-family:system-ui,sans-serif}&lt;/style&gt;&lt;style&gt;body { font-family: system-ui; background: #14182f; color: #fff; padding: 14px; margin: 0; }
+.topbar { display: flex; justify-content: space-between; align-items: center; background: #1b2247; padding: 10px 14px; border-radius: 12px; margin-bottom: 10px; }
+.hero { display: flex; align-items: center; gap: 16px; background: #222a52; padding: 16px; border-radius: 16px; }
+@media (max-width: 600px) {
+  .topbar {
+    flex-direction: column;
+    gap: 6px;
+  }
+  .hero {
+    flex-direction: column;
+    text-align: center;
+  }
+}&lt;/style&gt;&lt;nav class=&quot;topbar&quot;&gt;&lt;strong&gt;Pixel.dev&lt;/strong&gt;&lt;span&gt;Projects · About&lt;/span&gt;&lt;/nav&gt;
+&lt;section class=&quot;hero&quot;&gt;
+  &lt;img src=&quot;/assets/robot.svg&quot; alt=&quot;Avatar&quot; width=&quot;60&quot; height=&quot;60&quot;&gt;
+  &lt;div&gt;&lt;h1&gt;Hi, I&#39;m Pixel!&lt;/h1&gt;&lt;p&gt;Web Builder &amp; Game Maker&lt;/p&gt;&lt;/div&gt;
+&lt;/section&gt;"></iframe></figure></div><p><b>Watch out:</b> Don’t forget the outer closing curly brace <code>}</code> of your <code>@media</code> block—missing it breaks or traps any CSS rules written after it!</p></section>
+<section><h2>Quick reference</h2><div class="scroll"><table class="facts-table ref"><thead><tr><th scope="col">Code</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>&lt;header&gt; &lt;nav&gt; &lt;main&gt; &lt;section&gt; &lt;footer&gt;</code></td><td>Semantic HTML5 landmarks</td></tr><tr><td><code>display: flex; justify-content: space-between;</code></td><td>Navbar brand + links row</td></tr><tr><td><code>display: grid; gap: 14px;</code></td><td>Turn gallery into CSS Grid</td></tr><tr><td><code>repeat(auto-fit, minmax(160px, 1fr))</code></td><td>Auto-responsive card columns</td></tr><tr><td><code>@media (max-width: 600px) { ... }</code></td><td>Phone screen media query</td></tr><tr><td><code>flex-direction: column; text-align: center;</code></td><td>Stack hero vertically on mobile</td></tr></tbody></table></div></section>
+<section><h2>Check yourself</h2><div class="ask"><p>Which semantic HTML5 tag should wrap the primary unique content of a page (between <code>&lt;header&gt;</code> and <code>&lt;footer&gt;</code>)?</p><ul><li><code>&lt;div class=&quot;box&quot;&gt;</code></li><li><code>&lt;main&gt;</code></li><li><code>&lt;nav&gt;</code></li><li><code>&lt;aside&gt;</code></li></ul><details><summary>Show the answer</summary><p><code>&lt;main&gt;</code></p><p><code>&lt;main&gt;</code> marks the core content of the page so assistive tools and browsers can locate it right away.</p></details></div><div class="ask"><p>🐛 Spot the bug: Why does <code>grid-template-columns</code> fail to apply in this CSS rule?</p><figure class="code"><figcaption>Code</figcaption><pre tabindex="0"><code>.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160, 1fr));
+}</code></pre></figure><ul><li><code>160 is missing its CSS unit (160px)</code></li><li><code>auto-fit only works inside Flexbox</code></li><li><code>1fr must be written 100%</code></li><li><code>display: grid cannot use repeat()</code></li></ul><details><summary>Show the answer</summary><p><code>160 is missing its CSS unit (160px)</code></p><p>Non-zero lengths inside <code>minmax()</code> must carry a unit like <code>160px</code>—writing bare <code>160</code> invalidates the entire property!</p></details></div></section>
+<section><h2>Build something with it</h2><h3>Builder City Creator Portfolio (Part 1 Blueprint)</h3><p class="kind">Step by step</p><p>Architect a complete multi-section developer portfolio across 3 stages: build semantic landmarks with a Flexbox navbar &amp; hero skill badges, construct a 4-card responsive CSS Grid gallery + About section, and wire mobile @media layout + click-to-inspect project spotlight!</p><h3>Responsive Creator or Studio Homepage</h3><p class="kind">On your own</p><p>Design your own responsive portfolio or indie studio homepage from a blank canvas! Include semantic <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, at least <b>2</b> <code>&lt;section&gt;</code> landmarks, and <code>&lt;footer&gt;</code>. Style a Flexbox <code>.hero</code> banner, build a responsive CSS Grid <code>.grid</code> (<code>minmax(...)</code>) holding at least <b>3</b> <code>.card</code> items, and add a <code>@media (max-width: ...)</code> mobile rule.</p><p class="actions"><a class="btn big ink" href="/play/codequest-kids/#/lesson/43">Open this lesson in the editor</a></p><p class="note">The editor is free, with no email or password. It checks your code and saves your work in your browser.</p></section>
+<aside class="nudge"><p><b>Want a teacher beside you?</b> Web development classes are live, for ages 12 and up, from <span class="money" data-inr="367">₹367</span> a class.</p><a class="btn ink" href="/classes/web-development/">See the weekly plan</a></aside>
+<nav class="near" aria-label="Other lessons"><a href="/html-css-javascript/javascript-to-do-list/" rel="prev"><small>Previous lesson</small>How do I make a to-do list in JavaScript?</a><a href="/html-css-javascript/website-dark-mode/" rel="next"><small>Next lesson</small>How do I add dark mode to a website?</a><a href="/html-css-javascript/"><small>The whole course</small>All 44 lessons</a></nav></article>
+<section class="book" id="book" aria-labelledby="book-title">
+<div class="wrap">
+<h2 id="book-title">Try a class free</h2>
+<form id="bookForm" class="madlib" action="https://wa.me/918002416363" target="_blank">
+<p>My child is in <label><span class="sr">Grade</span><select id="bGrade"><option value="KG">KG</option><option value="Grade 1">Grade 1</option><option value="Grade 2">Grade 2</option><option value="Grade 3">Grade 3</option><option value="Grade 4">Grade 4</option><option value="Grade 5" selected>Grade 5</option><option value="Grade 6">Grade 6</option><option value="Grade 7">Grade 7</option><option value="Grade 8">Grade 8</option><option value="Grade 9">Grade 9</option><option value="Grade 10">Grade 10</option><option value="Grade 11">Grade 11</option><option value="Grade 12">Grade 12</option></select></label>
+and wants to learn <label><span class="sr">Subject</span><select id="bSubject"><option value="Web development" selected>Web development</option><option value="Maths">Maths</option><option value="Coding">Coding</option><option value="Olympiad maths">Olympiad maths</option><option value="AI">AI</option><option value="Rubik&#39;s Cube">Rubik&#39;s Cube</option><option value="Chess">Chess</option><option value="something else">something else</option></select></label>.
+We live in <label><span class="sr">Country</span><select id="bCountry"><option value="India" selected>India</option><option value="the UAE">the UAE</option><option value="the US">the US</option><option value="the UK">the UK</option><option value="Canada">Canada</option><option value="Australia">Australia</option><option value="Singapore">Singapore</option><option value="Saudi Arabia">Saudi Arabia</option><option value="another country">another country</option></select></label>.</p>
+<div class="actions"><button class="btn big ink" type="submit">Send on WhatsApp</button><a class="btn big" href="tel:+918839694312">Call +91 88396 94312</a></div>
+<p class="note">This opens WhatsApp with your message ready to send. We reply with a time, the format and the fee before anything is booked.</p>
+</form>
+</div></section>
+</div>
+</main>
+<footer class="foot"><div class="wrap">
+<div class="foot-top"><p class="foot-name">LearnFun</p>
+<address><a href="https://wa.me/918002416363" target="_blank" rel="noopener">WhatsApp +91 80024 16363</a><a href="tel:+918839694312">Call +91 88396 94312</a><a href="https://learnfun.in">learnfun.in</a><a href="https://www.instagram.com/ashkam_ash_/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=100081118906115" target="_blank" rel="noopener">Facebook</a><a href="https://www.linkedin.com/in/ashkam-anwar-0a5400211/" target="_blank" rel="noopener">LinkedIn</a></address></div>
+<nav aria-label="All pages"><h2>Free apps</h2><ul><li><a href="/grade-1/">Grade 1</a></li><li><a href="/grade-2/">Grade 2</a></li><li><a href="/grade-3/">Grade 3</a></li><li><a href="/grade-4/">Grade 4</a></li><li><a href="/grade-5/">Grade 5</a></li><li><a href="/grade-6/">Grade 6</a></li><li><a href="/grade-7/">Grade 7</a></li><li><a href="/grade-8/">Grade 8</a></li><li><a href="/grade-9/">Grade 9</a></li><li><a href="/grade-10/">Grade 10</a></li><li><a href="/grade-11/">Grade 11</a></li><li><a href="/grade-12/">Grade 12</a></li><li><a href="/year-1-maths-games/">Year 1 maths games</a></li><li><a href="/python-lists-tuples-dictionaries/">Python lists, tuples and dictionaries</a></li><li><a href="/maths/">Maths</a></li><li><a href="/coding/">Coding</a></li><li><a href="/logic/">Logic</a></li><li><a href="/science/">Science</a></li><li><a href="/chess/">Chess</a></li><li><a href="/typing/">Typing</a></li><li><a href="/maths-warm-ups/">Warm-ups and mixed practice</a></li><li><a href="/number-sense/">Number sense</a></li><li><a href="/abacus/">Abacus</a></li><li><a href="/addition-subtraction/">Adding, subtracting and measuring</a></li><li><a href="/multiplication-division/">Multiplying and dividing</a></li><li><a href="/factors-primes/">Factors and primes</a></li><li><a href="/fractions/">Fractions</a></li><li><a href="/patterns/">Patterns</a></li><li><a href="/algebra/">Algebra</a></li><li><a href="/geometry/">Geometry</a></li><li><a href="/coordinates/">Coordinates</a></li><li><a href="/statistics/">Data and statistics</a></li><li><a href="/learn-coding/">First steps in coding</a></li><li><a href="/python/">Python</a></li><li><a href="/html-css-javascript/">Web development</a></li><li><a href="/computer-science/">Computer science and algorithms</a></li></ul>
+<h2>Help for parents</h2><ul><li><a href="/maths-check/">Free maths check</a></li><li><a href="/parents/online-maths-class-fees/">Class fees</a></li><li><a href="/parents/scratch-or-python/">Scratch or Python</a></li><li><a href="/parents/one-to-one-or-small-group/">One to one or group</a></li><li><a href="/parents/maths-gaps/">Finding maths gaps</a></li><li><a href="/parents/learn-times-tables/">Times tables</a></li><li><a href="/parents/coding-age/">Best age for coding</a></li><li><a href="/parents/math-kangaroo-preparation/">Math Kangaroo</a></li><li><a href="/parents/choose-online-tutor/">Choosing a tutor</a></li></ul>
+<h2>Live classes</h2><ul><li><a href="/classes/">All classes and fees</a></li><li><a href="/classes/online-maths-classes/">Online maths classes</a></li><li><a href="/classes/coding-for-kids/">Coding classes for kids</a></li><li><a href="/classes/class-1-2-maths/">Class 1 and 2 maths</a></li><li><a href="/classes/class-3-maths/">Class 3 maths</a></li><li><a href="/classes/class-4-maths/">Class 4 maths</a></li><li><a href="/classes/class-5-maths/">Class 5 maths</a></li><li><a href="/classes/class-6-maths/">Class 6 maths</a></li><li><a href="/classes/class-7-maths/">Class 7 maths</a></li><li><a href="/classes/class-8-maths/">Class 8 maths</a></li><li><a href="/classes/class-9-maths/">Class 9 maths</a></li><li><a href="/classes/class-10-maths/">Class 10 maths</a></li><li><a href="/classes/class-12-maths/">CBSE Class 12 maths</a></li><li><a href="/classes/scratch-coding/">Scratch coding</a></li><li><a href="/classes/python/">Python</a></li><li><a href="/classes/web-development/">Web development</a></li><li><a href="/classes/game-development/">Game development</a></li><li><a href="/classes/ai-for-kids/">AI and machine learning</a></li><li><a href="/classes/math-kangaroo/">Math Kangaroo</a></li><li><a href="/classes/maths-olympiad/">Maths Olympiad (SOF IMO)</a></li><li><a href="/classes/rubiks-cube/">Rubik&#39;s Cube</a></li><li><a href="/classes/chess/">Chess</a></li><li><a href="/classes/abacus-vedic-maths/">Abacus and Vedic maths</a></li></ul></nav>
+</div></footer>
+<section id="tray" class="tray" aria-label="Your list" hidden>
+<strong id="count" aria-live="polite"></strong>
+<label class="tray-name"><span class="sr">List name</span><input id="listName" type="text" maxlength="60" placeholder="List name, like Friday homework"></label>
+<div class="tray-actions"><button id="listCopy" class="btn ink" type="button">Copy link</button><button id="listWa" class="btn" type="button">WhatsApp</button><button id="listOpen" class="btn" type="button">Preview</button><button id="listClear" class="btn plain" type="button">Clear</button></div>
+</section>
+<a id="float" class="btn ink float" href="https://wa.me/918002416363?text=Hi%20LearnFun!%20I%20would%20like%20to%20book%20a%20free%20demo%20class." target="_blank" rel="noopener">Book a free demo</a>
+</div>
+<section id="player" class="player" aria-label="App" hidden>
+<div class="player-bar"><button id="back" class="btn" type="button" aria-label="Close this app">← <span id="backText">Back</span></button><p id="playerTitle"></p>
+<div class="player-actions"><button id="prev" class="btn" type="button" aria-label="Previous app">‹</button><button id="next" class="btn" type="button" aria-label="Next app">›</button><button id="playerShare" class="btn wide" type="button">Copy link</button><a id="full" class="btn" target="_blank" rel="noopener">Full page</a></div></div>
+<div id="stage" class="stage"></div></section>
+<div id="toast" class="toast" role="status"></div>
+</body>
+</html>

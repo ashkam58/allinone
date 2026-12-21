@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How does CSS grid work? | LearnFun</title>
+<meta name="description" content="Set display: grid on the parent and list the columns with grid-template-columns. The items fill the grid in order, and grid-column: span 2 makes one twice as wide.">
+<link rel="canonical" href="https://learnfunlive.com/html-css-javascript/css-grid/">
+<meta name="theme-color" content="#FFD23F">
+<meta property="og:type" content="website"><meta property="og:site_name" content="LearnFun"><meta property="og:url" content="https://learnfunlive.com/html-css-javascript/css-grid/">
+<meta property="og:title" content="How does CSS grid work? | LearnFun"><meta property="og:description" content="Set display: grid on the parent and list the columns with grid-template-columns. The items fill the grid in order, and grid-column: span 2 makes one twice as wide.">
+<meta property="og:image" content="https://learnfunlive.com/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="LearnFun: maths you can play, code you can run">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/bangers.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/baloo-2.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css?v=48178aac">
+<script defer src="/assets/site.js?v=8435451e"></script>
+<script defer src="/assets/apps.js?v=450658e4"></script>
+<script defer src="/assets/cards.js?v=1f3cc662"></script>
+<script defer src="/assets/app.js?v=70d7513a"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"EducationalOrganization","@id":"https://learnfun.in/#org","name":"LearnFun","url":"https://learnfun.in/","logo":"https://learnfunlive.com/assets/icon-512.png","contactPoint":{"@type":"ContactPoint","contactType":"customer support","telephone":"+918002416363","availableLanguage":["English","Hindi"]},"sameAs":["https://www.instagram.com/ashkam_ash_/","https://www.facebook.com/profile.php?id=100081118906115","https://www.linkedin.com/in/ashkam-anwar-0a5400211/"]},{"@type":"LearningResource","name":"How does CSS grid work?","description":"Set display: grid on the parent and list the columns with grid-template-columns. The items fill the grid in order, and grid-column: span 2 makes one twice as wide.","url":"https://learnfunlive.com/html-css-javascript/css-grid/","learningResourceType":"Lesson","educationalLevel":"Beginner","typicalAgeRange":"9-18","teaches":["Build true 2D row-and-column boards with display: grid and grid-template-columns","Divide available space cleanly with fr fraction units, repeat(), and gap","Stretch wide banners and tall towers using grid-column: span and grid-row: span","Combine CSS Grid page structure with Flexbox inside individual tiles"],"inLanguage":"en","isAccessibleForFree":true,"provider":{"@id":"https://learnfun.in/#org"},"isPartOf":{"@type":"CreativeWork","name":"HTML, CSS and JavaScript for kids","url":"https://learnfunlive.com/html-css-javascript/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://learnfunlive.com/"},{"@type":"ListItem","position":2,"name":"Coding","item":"https://learnfunlive.com/coding/"},{"@type":"ListItem","position":3,"name":"HTML, CSS and JavaScript","item":"https://learnfunlive.com/html-css-javascript/"},{"@type":"ListItem","position":4,"name":"Grid Power","item":"https://learnfunlive.com/html-css-javascript/css-grid/"}]}]}</script>
+</head>
+<body class="listing" data-name="Grid Power">
+<a class="skip" href="#main">Skip to the main content</a>
+<div id="library">
+<header class="bar"><div class="wrap">
+<a class="brand" href="/" aria-label="LearnFun home"><span class="brand-mark" aria-hidden="true"></span>LearnFun</a>
+<label class="search"><span class="sr">Search all apps</span><input id="q" type="search" placeholder="Search 157 apps" autocomplete="off"></label>
+
+<button id="pick" class="btn" type="button" aria-pressed="false">Make a list</button>
+<a class="btn ink cta" href="https://wa.me/918002416363?text=Hi%20LearnFun!%20I%20would%20like%20to%20book%20a%20free%20demo%20class." target="_blank" rel="noopener">Book a free demo</a>
+</div></header>
+<main id="main" tabindex="-1">
+<section id="found" class="found wrap" hidden><div class="head"><h1 id="heading" aria-live="polite"></h1><button id="shareFound" class="btn" type="button">Copy this page's link</button></div><div id="foundApps"></div></section>
+<div id="page">
+<div class="lead purple"><div class="wrap"><p class="trail"><a href="/">Home</a> / <a href="/coding/">Coding</a> / <a href="/html-css-javascript/">HTML, CSS and JavaScript</a></p><h1>How does CSS grid work?</h1><p class="intro">Set display: grid on the parent and list the columns with grid-template-columns. The items fill the grid in order, and grid-column: span 2 makes one twice as wide.</p><p class="facts"><span>Lesson 20 of 44: Grid Power</span><span>Ages 9 and up</span><span>Free</span></p><div class="actions"><a class="btn big ink" href="/play/codequest-kids/#/lesson/20">Try it in the editor</a></div></div></div>
+<article class="wrap course guide lesson">
+<section><h2>What you will learn</h2><ul class="ticks"><li>Build true 2D row-and-column boards with display: grid and grid-template-columns</li><li>Divide available space cleanly with fr fraction units, repeat(), and gap</li><li>Stretch wide banners and tall towers using grid-column: span and grid-row: span</li><li>Combine CSS Grid page structure with Flexbox inside individual tiles</li></ul></section>
+<section><h2>2D columns with display: grid &amp; fr</h2><p>Put <code>display: grid;</code> on the parent and list column widths with <code>grid-template-columns</code>. One <code>fr</code> means <b>one fraction</b> of free space—so <code>1fr 1fr 1fr</code> slices the container into <b>3 equal columns</b> automatically!</p><div class="pair"><div><figure class="code"><figcaption>CSS</figcaption><pre tabindex="0"><code>.solar-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+}
+.solar-grid div {
+  background-color: #ece9ff;
+  padding: 16px;
+  text-align: center;
+  border-radius: 10px;
+  font-weight: bold;
+}</code></pre></figure><figure class="code"><figcaption>HTML</figcaption><pre tabindex="0"><code>&lt;div class=&quot;solar-grid&quot;&gt;
+  &lt;div&gt;🪐 Mercury&lt;/div&gt;&lt;div&gt;🌕 Venus&lt;/div&gt;&lt;div&gt;🌍 Earth&lt;/div&gt;
+  &lt;div&gt;🔴 Mars&lt;/div&gt;&lt;div&gt;🟠 Jupiter&lt;/div&gt;&lt;div&gt;💫 Saturn&lt;/div&gt;
+&lt;/div&gt;</code></pre></figure></div><figure class="code result"><figcaption>What you see</figcaption><iframe title="What this example looks like" loading="lazy" sandbox srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;&gt;&lt;style&gt;body{font-family:system-ui,sans-serif}&lt;/style&gt;&lt;style&gt;.solar-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+}
+.solar-grid div {
+  background-color: #ece9ff;
+  padding: 16px;
+  text-align: center;
+  border-radius: 10px;
+  font-weight: bold;
+}&lt;/style&gt;&lt;div class=&quot;solar-grid&quot;&gt;
+  &lt;div&gt;🪐 Mercury&lt;/div&gt;&lt;div&gt;🌕 Venus&lt;/div&gt;&lt;div&gt;🌍 Earth&lt;/div&gt;
+  &lt;div&gt;🔴 Mars&lt;/div&gt;&lt;div&gt;🟠 Jupiter&lt;/div&gt;&lt;div&gt;💫 Saturn&lt;/div&gt;
+&lt;/div&gt;"></iframe></figure></div><p><b>Watch out:</b> Unlike <code>%</code> widths (<code>33.3% + gap</code> overflows <code>100%</code>!), <code>fr</code> units calculate <b>after</b> subtracting <code>gap</code>, so columns never overflow!</p><p><b>Go deeper:</b> You can mix fixed pixels and flexible fractions on the exact same line—like <code>grid-template-columns: 140px 1fr;</code> for a fixed sidebar beside a fluid workspace.</p></section>
+<section><h2>The repeat() shortcut &amp; custom ratios</h2><p>Typing <code>1fr</code> six times gets tiring! Use <code>repeat(4, 1fr)</code> to stamp out 4 identical columns cleanly, or write <code>1fr 2fr 1fr</code> when you want a double-wide spotlight column in the middle.</p><div class="pair"><div><figure class="code"><figcaption>CSS</figcaption><pre tabindex="0"><code>.cockpit {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.gauge {
+  background-color: #1e1b4b;
+  color: #ffd166;
+  padding: 16px 8px;
+  text-align: center;
+  border-radius: 10px;
+  font-weight: bold;
+}</code></pre></figure><figure class="code"><figcaption>HTML</figcaption><pre tabindex="0"><code>&lt;div class=&quot;cockpit&quot;&gt;
+  &lt;div class=&quot;gauge&quot;&gt;⚡ 98%&lt;/div&gt;
+  &lt;div class=&quot;gauge&quot;&gt;🛡️ ON&lt;/div&gt;
+  &lt;div class=&quot;gauge&quot;&gt;🌡️ Cool&lt;/div&gt;
+  &lt;div class=&quot;gauge&quot;&gt;📡 Live&lt;/div&gt;
+&lt;/div&gt;</code></pre></figure></div><figure class="code result"><figcaption>What you see</figcaption><iframe title="What this example looks like" loading="lazy" sandbox srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;&gt;&lt;style&gt;body{font-family:system-ui,sans-serif}&lt;/style&gt;&lt;style&gt;.cockpit {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.gauge {
+  background-color: #1e1b4b;
+  color: #ffd166;
+  padding: 16px 8px;
+  text-align: center;
+  border-radius: 10px;
+  font-weight: bold;
+}&lt;/style&gt;&lt;div class=&quot;cockpit&quot;&gt;
+  &lt;div class=&quot;gauge&quot;&gt;⚡ 98%&lt;/div&gt;
+  &lt;div class=&quot;gauge&quot;&gt;🛡️ ON&lt;/div&gt;
+  &lt;div class=&quot;gauge&quot;&gt;🌡️ Cool&lt;/div&gt;
+  &lt;div class=&quot;gauge&quot;&gt;📡 Live&lt;/div&gt;
+&lt;/div&gt;"></iframe></figure></div><p><b>Watch out:</b> Don&#39;t forget the comma inside <code>repeat(4, 1fr)</code>—leaving out the comma makes CSS ignore the entire declaration!</p></section>
+<section><h2>Spanning wide cards with grid-column: span</h2><p>Bento dashboards shine when hero cards stretch wider than small stat tiles! Put <code>grid-column: span 2;</code> on a <b>child item</b> so it claims <b>2 adjacent columns</b> seamlessly.</p><div class="pair"><div><figure class="code"><figcaption>CSS</figcaption><pre tabindex="0"><code>.bento {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.bento div {
+  padding: 16px;
+  border-radius: 12px;
+  font-weight: bold;
+}
+.featured {
+  grid-column: span 2;
+  background-color: #ffd166;
+}
+.mini {
+  background-color: #e0faf3;
+}</code></pre></figure><figure class="code"><figcaption>HTML</figcaption><pre tabindex="0"><code>&lt;div class=&quot;bento&quot;&gt;
+  &lt;div class=&quot;featured&quot;&gt;🏆 High Score: 48,200&lt;/div&gt;
+  &lt;div class=&quot;mini&quot;&gt;❤️ 3&lt;/div&gt;
+  &lt;div class=&quot;mini&quot;&gt;🪙 99&lt;/div&gt;
+  &lt;div class=&quot;mini&quot;&gt;⭐ S+&lt;/div&gt;
+  &lt;div class=&quot;mini&quot;&gt;🔥 x4&lt;/div&gt;
+&lt;/div&gt;</code></pre></figure></div><figure class="code result"><figcaption>What you see</figcaption><iframe title="What this example looks like" loading="lazy" sandbox srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;&gt;&lt;style&gt;body{font-family:system-ui,sans-serif}&lt;/style&gt;&lt;style&gt;.bento {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.bento div {
+  padding: 16px;
+  border-radius: 12px;
+  font-weight: bold;
+}
+.featured {
+  grid-column: span 2;
+  background-color: #ffd166;
+}
+.mini {
+  background-color: #e0faf3;
+}&lt;/style&gt;&lt;div class=&quot;bento&quot;&gt;
+  &lt;div class=&quot;featured&quot;&gt;🏆 High Score: 48,200&lt;/div&gt;
+  &lt;div class=&quot;mini&quot;&gt;❤️ 3&lt;/div&gt;
+  &lt;div class=&quot;mini&quot;&gt;🪙 99&lt;/div&gt;
+  &lt;div class=&quot;mini&quot;&gt;⭐ S+&lt;/div&gt;
+  &lt;div class=&quot;mini&quot;&gt;🔥 x4&lt;/div&gt;
+&lt;/div&gt;"></iframe></figure></div><p><b>Watch out:</b> Make sure a child never spans more columns than the grid actually has, or it will force an unexpected extra column track!</p></section>
+<section><h2>Tall towers with grid-row: span &amp; Grid + Flex</h2><p>Just like columns, <code>grid-row: span 2;</code> stretches a child <b>downward across 2 rows</b>! Pro tip: use <b>Grid</b> for the 2D outer board and <b>Flexbox</b> inside individual tiles to center icons and labels.</p><div class="pair"><div><figure class="code"><figcaption>CSS</figcaption><pre tabindex="0"><code>.arcade-board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.tall {
+  grid-row: span 2;
+  background-color: #6c5ce7;
+  color: white;
+  padding: 16px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cell {
+  background-color: #ece9ff;
+  padding: 18px;
+  border-radius: 12px;
+  text-align: center;
+}</code></pre></figure><figure class="code"><figcaption>HTML</figcaption><pre tabindex="0"><code>&lt;div class=&quot;arcade-board&quot;&gt;
+  &lt;div class=&quot;tall&quot;&gt;🤖 Crew Tower&lt;/div&gt;
+  &lt;div class=&quot;cell&quot;&gt;A1&lt;/div&gt;
+  &lt;div class=&quot;cell&quot;&gt;A2&lt;/div&gt;
+  &lt;div class=&quot;cell&quot;&gt;B1&lt;/div&gt;
+  &lt;div class=&quot;cell&quot;&gt;B2&lt;/div&gt;
+&lt;/div&gt;</code></pre></figure></div><figure class="code result"><figcaption>What you see</figcaption><iframe title="What this example looks like" loading="lazy" sandbox srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;&gt;&lt;style&gt;body{font-family:system-ui,sans-serif}&lt;/style&gt;&lt;style&gt;.arcade-board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.tall {
+  grid-row: span 2;
+  background-color: #6c5ce7;
+  color: white;
+  padding: 16px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cell {
+  background-color: #ece9ff;
+  padding: 18px;
+  border-radius: 12px;
+  text-align: center;
+}&lt;/style&gt;&lt;div class=&quot;arcade-board&quot;&gt;
+  &lt;div class=&quot;tall&quot;&gt;🤖 Crew Tower&lt;/div&gt;
+  &lt;div class=&quot;cell&quot;&gt;A1&lt;/div&gt;
+  &lt;div class=&quot;cell&quot;&gt;A2&lt;/div&gt;
+  &lt;div class=&quot;cell&quot;&gt;B1&lt;/div&gt;
+  &lt;div class=&quot;cell&quot;&gt;B2&lt;/div&gt;
+&lt;/div&gt;"></iframe></figure></div><p><b>Watch out:</b> <code>grid-template-columns</code> goes on the <b>grid parent</b>, while <code>grid-column: span 2</code> and <code>grid-row: span 2</code> go on the <b>child tile</b>!</p><p><b>Go deeper:</b> Modern apps rarely pick &quot;Flexbox OR Grid&quot;—they combine CSS Grid for 2D page skeletons with Flexbox inside buttons, navbars, and cards.</p></section>
+<section><h2>Quick reference</h2><div class="scroll"><table class="facts-table ref"><thead><tr><th scope="col">Code</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>display: grid;</code></td><td>Turn parent into a 2D CSS Grid</td></tr><tr><td><code>grid-template-columns: 1fr 1fr 1fr;</code></td><td>Define 3 equal fraction columns</td></tr><tr><td><code>grid-template-columns: repeat(3, 1fr);</code></td><td>Shortcut for repeating tracks</td></tr><tr><td><code>gap: 12px;</code></td><td>Even gutters between rows &amp; columns</td></tr><tr><td><code>grid-column: span 2;</code></td><td>Stretch child across 2 columns</td></tr><tr><td><code>grid-row: span 2;</code></td><td>Stretch child down across 2 rows</td></tr></tbody></table></div></section>
+<section><h2>Check yourself</h2><div class="ask"><p>What layout does <code>grid-template-columns: 1fr 3fr;</code> create?</p><ul><li><code>Two equal columns</code></li><li><code>Two columns where the second column is 3× as wide as the first</code></li><li><code>Four stacked rows</code></li><li><code>One column that is 4px wide</code></li></ul><details><summary>Show the answer</summary><p><code>Two columns where the second column is 3× as wide as the first</code></p><p>The available space splits into 4 parts (<code>1 + 3</code>): column 1 gets 1/4 and column 2 gets 3/4!</p></details></div><div class="ask"><p>🐛 Spot the bug: Why does <code>.board</code> still render as a single vertical column?</p><figure class="code"><figcaption>Code</figcaption><pre tabindex="0"><code>.board {
+  display: grid;
+  grid-template-columns: repeat(3 1fr);
+  gap: 12px;
+}</code></pre></figure><ul><li><code>gap cannot be 12px in CSS Grid</code></li><li><code>repeat(3 1fr) is missing the comma between 3 and 1fr</code></li><li><code>display: grid only works on &lt;table&gt; tags</code></li><li><code>1fr must be capitalized as 1FR</code></li></ul><details><summary>Show the answer</summary><p><code>repeat(3 1fr) is missing the comma between 3 and 1fr</code></p><p><code>repeat()</code> requires a comma separating the count and track size: <code>repeat(3, 1fr)</code>.</p></details></div></section>
+<section><h2>Build something with it</h2><h3>Mission Control Bento Dashboard</h3><p class="kind">Step by step</p><p>Construct Pixel&#39;s full 2D starship telemetry wall! You&#39;ll build a 3-column CSS Grid with a full-width command banner, a 2-column planetary radar card, a 2-row crew tower, and flex-centered stat gauges.</p><h3>Custom Bento Dashboard or 2D Game Board</h3><p class="kind">On your own</p><p>Design your own 2D layout from scratch using <b>CSS Grid</b>! Build either a multi-card <b>Bento Dashboard</b> (with at least 5 tiles and a wide or tall spanning feature card) OR a <b>9-square 2D Game Board</b> (like Emoji Tic-Tac-Toe, Treasure Map, or Memory Match).</p><p class="actions"><a class="btn big ink" href="/play/codequest-kids/#/lesson/20">Open this lesson in the editor</a></p><p class="note">The editor is free, with no email or password. It checks your code and saves your work in your browser.</p></section>
+<aside class="nudge"><p><b>Want a teacher beside you?</b> Web development classes are live, for ages 12 and up, from <span class="money" data-inr="367">₹367</span> a class.</p><a class="btn ink" href="/classes/web-development/">See the weekly plan</a></aside>
+<nav class="near" aria-label="Other lessons"><a href="/html-css-javascript/css-flexbox-cards/" rel="prev"><small>Previous lesson</small>How do I make a card layout with flexbox?</a><a href="/html-css-javascript/css-position/" rel="next"><small>Next lesson</small>What is the difference between relative and absolute in CSS?</a><a href="/html-css-javascript/"><small>The whole course</small>All 44 lessons</a></nav></article>
+<section class="book" id="book" aria-labelledby="book-title">
+<div class="wrap">
+<h2 id="book-title">Try a class free</h2>
+<form id="bookForm" class="madlib" action="https://wa.me/918002416363" target="_blank">
+<p>My child is in <label><span class="sr">Grade</span><select id="bGrade"><option value="KG">KG</option><option value="Grade 1">Grade 1</option><option value="Grade 2">Grade 2</option><option value="Grade 3">Grade 3</option><option value="Grade 4">Grade 4</option><option value="Grade 5" selected>Grade 5</option><option value="Grade 6">Grade 6</option><option value="Grade 7">Grade 7</option><option value="Grade 8">Grade 8</option><option value="Grade 9">Grade 9</option><option value="Grade 10">Grade 10</option><option value="Grade 11">Grade 11</option><option value="Grade 12">Grade 12</option></select></label>
+and wants to learn <label><span class="sr">Subject</span><select id="bSubject"><option value="Web development" selected>Web development</option><option value="Maths">Maths</option><option value="Coding">Coding</option><option value="Olympiad maths">Olympiad maths</option><option value="AI">AI</option><option value="Rubik&#39;s Cube">Rubik&#39;s Cube</option><option value="Chess">Chess</option><option value="something else">something else</option></select></label>.
+We live in <label><span class="sr">Country</span><select id="bCountry"><option value="India" selected>India</option><option value="the UAE">the UAE</option><option value="the US">the US</option><option value="the UK">the UK</option><option value="Canada">Canada</option><option value="Australia">Australia</option><option value="Singapore">Singapore</option><option value="Saudi Arabia">Saudi Arabia</option><option value="another country">another country</option></select></label>.</p>
+<div class="actions"><button class="btn big ink" type="submit">Send on WhatsApp</button><a class="btn big" href="tel:+918839694312">Call +91 88396 94312</a></div>
+<p class="note">This opens WhatsApp with your message ready to send. We reply with a time, the format and the fee before anything is booked.</p>
+</form>
+</div></section>
+</div>
+</main>
+<footer class="foot"><div class="wrap">
+<div class="foot-top"><p class="foot-name">LearnFun</p>
+<address><a href="https://wa.me/918002416363" target="_blank" rel="noopener">WhatsApp +91 80024 16363</a><a href="tel:+918839694312">Call +91 88396 94312</a><a href="https://learnfun.in">learnfun.in</a><a href="https://www.instagram.com/ashkam_ash_/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=100081118906115" target="_blank" rel="noopener">Facebook</a><a href="https://www.linkedin.com/in/ashkam-anwar-0a5400211/" target="_blank" rel="noopener">LinkedIn</a></address></div>
+<nav aria-label="All pages"><h2>Free apps</h2><ul><li><a href="/grade-1/">Grade 1</a></li><li><a href="/grade-2/">Grade 2</a></li><li><a href="/grade-3/">Grade 3</a></li><li><a href="/grade-4/">Grade 4</a></li><li><a href="/grade-5/">Grade 5</a></li><li><a href="/grade-6/">Grade 6</a></li><li><a href="/grade-7/">Grade 7</a></li><li><a href="/grade-8/">Grade 8</a></li><li><a href="/grade-9/">Grade 9</a></li><li><a href="/grade-10/">Grade 10</a></li><li><a href="/grade-11/">Grade 11</a></li><li><a href="/grade-12/">Grade 12</a></li><li><a href="/year-1-maths-games/">Year 1 maths games</a></li><li><a href="/python-lists-tuples-dictionaries/">Python lists, tuples and dictionaries</a></li><li><a href="/maths/">Maths</a></li><li><a href="/coding/">Coding</a></li><li><a href="/logic/">Logic</a></li><li><a href="/science/">Science</a></li><li><a href="/chess/">Chess</a></li><li><a href="/typing/">Typing</a></li><li><a href="/maths-warm-ups/">Warm-ups and mixed practice</a></li><li><a href="/number-sense/">Number sense</a></li><li><a href="/abacus/">Abacus</a></li><li><a href="/addition-subtraction/">Adding, subtracting and measuring</a></li><li><a href="/multiplication-division/">Multiplying and dividing</a></li><li><a href="/factors-primes/">Factors and primes</a></li><li><a href="/fractions/">Fractions</a></li><li><a href="/patterns/">Patterns</a></li><li><a href="/algebra/">Algebra</a></li><li><a href="/geometry/">Geometry</a></li><li><a href="/coordinates/">Coordinates</a></li><li><a href="/statistics/">Data and statistics</a></li><li><a href="/learn-coding/">First steps in coding</a></li><li><a href="/python/">Python</a></li><li><a href="/html-css-javascript/">Web development</a></li><li><a href="/computer-science/">Computer science and algorithms</a></li></ul>
+<h2>Help for parents</h2><ul><li><a href="/maths-check/">Free maths check</a></li><li><a href="/parents/online-maths-class-fees/">Class fees</a></li><li><a href="/parents/scratch-or-python/">Scratch or Python</a></li><li><a href="/parents/one-to-one-or-small-group/">One to one or group</a></li><li><a href="/parents/maths-gaps/">Finding maths gaps</a></li><li><a href="/parents/learn-times-tables/">Times tables</a></li><li><a href="/parents/coding-age/">Best age for coding</a></li><li><a href="/parents/math-kangaroo-preparation/">Math Kangaroo</a></li><li><a href="/parents/choose-online-tutor/">Choosing a tutor</a></li></ul>
+<h2>Live classes</h2><ul><li><a href="/classes/">All classes and fees</a></li><li><a href="/classes/online-maths-classes/">Online maths classes</a></li><li><a href="/classes/coding-for-kids/">Coding classes for kids</a></li><li><a href="/classes/class-1-2-maths/">Class 1 and 2 maths</a></li><li><a href="/classes/class-3-maths/">Class 3 maths</a></li><li><a href="/classes/class-4-maths/">Class 4 maths</a></li><li><a href="/classes/class-5-maths/">Class 5 maths</a></li><li><a href="/classes/class-6-maths/">Class 6 maths</a></li><li><a href="/classes/class-7-maths/">Class 7 maths</a></li><li><a href="/classes/class-8-maths/">Class 8 maths</a></li><li><a href="/classes/class-9-maths/">Class 9 maths</a></li><li><a href="/classes/class-10-maths/">Class 10 maths</a></li><li><a href="/classes/class-12-maths/">CBSE Class 12 maths</a></li><li><a href="/classes/scratch-coding/">Scratch coding</a></li><li><a href="/classes/python/">Python</a></li><li><a href="/classes/web-development/">Web development</a></li><li><a href="/classes/game-development/">Game development</a></li><li><a href="/classes/ai-for-kids/">AI and machine learning</a></li><li><a href="/classes/math-kangaroo/">Math Kangaroo</a></li><li><a href="/classes/maths-olympiad/">Maths Olympiad (SOF IMO)</a></li><li><a href="/classes/rubiks-cube/">Rubik&#39;s Cube</a></li><li><a href="/classes/chess/">Chess</a></li><li><a href="/classes/abacus-vedic-maths/">Abacus and Vedic maths</a></li></ul></nav>
+</div></footer>
+<section id="tray" class="tray" aria-label="Your list" hidden>
+<strong id="count" aria-live="polite"></strong>
+<label class="tray-name"><span class="sr">List name</span><input id="listName" type="text" maxlength="60" placeholder="List name, like Friday homework"></label>
+<div class="tray-actions"><button id="listCopy" class="btn ink" type="button">Copy link</button><button id="listWa" class="btn" type="button">WhatsApp</button><button id="listOpen" class="btn" type="button">Preview</button><button id="listClear" class="btn plain" type="button">Clear</button></div>
+</section>
+<a id="float" class="btn ink float" href="https://wa.me/918002416363?text=Hi%20LearnFun!%20I%20would%20like%20to%20book%20a%20free%20demo%20class." target="_blank" rel="noopener">Book a free demo</a>
+</div>
+<section id="player" class="player" aria-label="App" hidden>
+<div class="player-bar"><button id="back" class="btn" type="button" aria-label="Close this app">← <span id="backText">Back</span></button><p id="playerTitle"></p>
+<div class="player-actions"><button id="prev" class="btn" type="button" aria-label="Previous app">‹</button><button id="next" class="btn" type="button" aria-label="Next app">›</button><button id="playerShare" class="btn wide" type="button">Copy link</button><a id="full" class="btn" target="_blank" rel="noopener">Full page</a></div></div>
+<div id="stage" class="stage"></div></section>
+<div id="toast" class="toast" role="status"></div>
+</body>
+</html>

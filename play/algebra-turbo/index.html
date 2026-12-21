@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Algebra 1 Turbo Warm-Up! — Grade 8 Visual Math Lab</title>
+<link rel="canonical" href="https://learnfunlive.com/play/algebra-turbo/">
+<meta name="description" content="Four Algebra 1 stations: equations with x on both sides, systems, exponents and area models. A Grade 8 warm-up by LearnFun.">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tone.js for procedural comical sound effects & musical chimes (no external audio URLs) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+  <!-- Big Comic Display Font (Fredoka) + Bold Legible Body (Nunito) + Math Mono (JetBrains Mono) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=JetBrains+Mono:wght@600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ink: #0f172a;
+      --sun: #fde047;
+      --sky: #38bdf8;
+      --pink: #fb7185;
+      --lime: #a3e635;
+      --violet: #a78bfa;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: #fef08a;
+      background-image:
+        radial-gradient(rgba(15, 23, 42, 0.08) 2px, transparent 2px),
+        linear-gradient(145deg, #bae6fd 0%, #fef08a 52%, #fbcfe8 100%);
+      background-size: 22px 22px, 100% 100%;
+      color: var(--ink);
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-comic {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    .font-math {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Bold Comic-Book Panels, Cards & Tactile Buttons */
+    .comic-panel {
+      background: #ffffff;
+      border: 4px solid var(--ink);
+      border-radius: 28px;
+      box-shadow: 7px 7px 0 var(--ink);
+    }
+
+    .comic-card {
+      background: #ffffff;
+      border: 3.5px solid var(--ink);
+      border-radius: 22px;
+      box-shadow: 5px 5px 0 var(--ink);
+    }
+
+    .comic-btn {
+      font-family: 'Fredoka', sans-serif;
+      border: 3.5px solid var(--ink);
+      border-radius: 18px;
+      box-shadow: 0 6px 0 var(--ink);
+      transition: transform 0.1s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.1s ease, background-color 0.15s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .comic-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 0 var(--ink);
+    }
+
+    .comic-btn:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 var(--ink);
+    }
+
+    .comic-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .halftone {
+      background-image: radial-gradient(rgba(15, 23, 42, 0.055) 1.5px, transparent 1.5px);
+      background-size: 14px 14px;
+    }
+
+    /* Stacked Math Fractions */
+    .math-frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 0.16em;
+      line-height: 1.05;
+      font-size: 0.78em;
+    }
+    .math-frac .num {
+      border-bottom: 3px solid currentColor;
+      padding: 0 0.22em 0.08em;
+    }
+    .math-frac .den {
+      padding: 0.08em 0.22em 0;
+    }
+
+    /* Interactive SVG Grid Nodes */
+    .grid-hit { cursor: pointer; }
+    .grid-hit:hover .node-hover { opacity: 0.55; }
+
+    /* Comical Animations */
+    @keyframes popIn {
+      0% { transform: scale(0.45) rotate(-5deg); opacity: 0; }
+      70% { transform: scale(1.08) rotate(2deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    @keyframes bounceJoy {
+      0%, 100% { transform: translateY(0) scale(1); }
+      40% { transform: translateY(-12px) scale(1.08); }
+      70% { transform: translateY(-3px) scale(0.97); }
+    }
+
+    @keyframes wobble {
+      0%, 100% { transform: translateX(0) rotate(0); }
+      20% { transform: translateX(-8px) rotate(-2.5deg); }
+      40% { transform: translateX(8px) rotate(2.5deg); }
+      60% { transform: translateX(-5px) rotate(-1.5deg); }
+      80% { transform: translateX(5px) rotate(1.5deg); }
+    }
+
+    @keyframes burstFloat {
+      0% { transform: translate(-50%, -40%) scale(0.25) rotate(-14deg); opacity: 0; }
+      30% { transform: translate(-50%, -65%) scale(1.22) rotate(7deg); opacity: 1; }
+      100% { transform: translate(-50%, -150%) scale(1) rotate(-4deg); opacity: 0; }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(163, 230, 53, 0.75), 0 6px 0 var(--ink); }
+      50% { box-shadow: 0 0 24px 7px rgba(163, 230, 53, 0.95), 0 6px 0 var(--ink); }
+    }
+
+    .pop-in { animation: popIn 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+    .bounce-joy { animation: bounceJoy 0.5s ease-in-out; }
+    .wobble { animation: wobble 0.42s ease-in-out; }
+    .glow-next { animation: pulseGlow 1.5s infinite; }
+
+    .comic-burst {
+      position: fixed;
+      z-index: 90;
+      pointer-events: none;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 2.7rem;
+      color: #fde047;
+      -webkit-text-stroke: 2.5px #0f172a;
+      text-shadow: 4px 4px 0 #0f172a;
+      animation: burstFloat 1.05s ease-out forwards;
+    }
+
+    /* Cancellation Slash for Exponent Quotient Rule */
+    .cancel-tile {
+      position: relative;
+      opacity: 0.45;
+    }
+    .cancel-tile::after {
+      content: '';
+      position: absolute;
+      inset: 4px;
+      border-top: 4px solid #e11d48;
+      transform: rotate(-38deg) translateY(10px);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="p-3 sm:p-5 flex flex-col items-center">
+
+  <!-- ==================== TOP COMIC HUD ==================== -->
+  <header class="w-full max-w-6xl mb-4">
+    <div class="comic-card bg-white px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Personalized Brand Identity -->
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-2xl bg-yellow-300 border-[3px] border-slate-900 flex items-center justify-center text-3xl shadow-[3px_3px_0_#0f172a] -rotate-6">
+          ⚡
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="font-comic text-2xl sm:text-3xl font-bold leading-none text-slate-900">
+              Algebra 1 Warm-Up!
+            </h1>
+            <span class="px-2.5 py-0.5 rounded-full bg-violet-500 text-white border-2 border-slate-900 font-comic text-xs sm:text-sm uppercase tracking-wider">
+              Grade 8 • Algebra 1
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm font-extrabold text-slate-600">
+            4 Visual Power Stations • Equations, Systems, Exponents &amp; Area Models
+          </p>
+        </div>
+      </div>
+
+      <!-- Score, Warm-Up Circuit Tracker, Streak & Audio -->
+      <div class="flex items-center gap-2">
+        <div class="px-3 py-1.5 rounded-xl bg-sky-200 border-2 border-slate-900 font-comic text-sm sm:text-base font-bold flex items-center gap-1.5 shadow-[2px_2px_0_#0f172a]" title="Warm-Up Circuit Completed">
+          <span>🏁</span>
+          <span id="circuitVal">0/4</span>
+        </div>
+        <div class="px-3 py-1.5 rounded-xl bg-lime-300 border-2 border-slate-900 font-comic text-base sm:text-lg font-bold flex items-center gap-1 shadow-[2px_2px_0_#0f172a]" title="Total Stars">
+          <span>⭐</span>
+          <span id="scoreVal">0</span>
+        </div>
+        <div class="px-3 py-1.5 rounded-xl bg-orange-300 border-2 border-slate-900 font-comic text-base sm:text-lg font-bold flex items-center gap-1 shadow-[2px_2px_0_#0f172a]" title="Hot Streak">
+          <span>🔥</span>
+          <span id="streakVal">0</span>
+        </div>
+        <button id="soundBtn" onclick="toggleSound()" class="w-11 h-11 rounded-xl bg-cyan-200 hover:bg-cyan-300 border-2 border-slate-900 text-xl flex items-center justify-center shadow-[2px_2px_0_#0f172a]" title="Toggle Sound Effects">
+          🔊
+        </button>
+      </div>
+    </div>
+
+    <!-- 4 Interactive Algebra 1 Station Tabs -->
+    <nav class="mt-2.5 flex flex-wrap items-center justify-center gap-2" aria-label="Algebra 1 Stations">
+      <button onclick="selectStation('balance')" data-station="balance" class="station-tab px-4 py-2 rounded-2xl border-[2.5px] border-slate-900 font-comic text-sm sm:text-base font-bold transition">
+        ⚖️ 1. Both-Sides Balance
+      </button>
+      <button onclick="selectStation('systems')" data-station="systems" class="station-tab px-4 py-2 rounded-2xl border-[2.5px] border-slate-900 font-comic text-sm sm:text-base font-bold transition">
+        🎯 2. Systems Sniper
+      </button>
+      <button onclick="selectStation('exponents')" data-station="exponents" class="station-tab px-4 py-2 rounded-2xl border-[2.5px] border-slate-900 font-comic text-sm sm:text-base font-bold transition">
+        🔋 3. Exponent Forge
+      </button>
+      <button onclick="selectStation('areabox')" data-station="areabox" class="station-tab px-4 py-2 rounded-2xl border-[2.5px] border-slate-900 font-comic text-sm sm:text-base font-bold transition">
+        📦 4. Area Box Blaster
+      </button>
+    </nav>
+  </header>
+
+  <!-- ==================== MAIN WARM-UP STAGE ==================== -->
+  <main class="w-full max-w-6xl flex-1 flex flex-col gap-4">
+
+    <!-- Captain Alge-Bro Coach Strip (Personalized for Champion, Zero Pop-Ups!) -->
+    <section id="coachBar" class="comic-card bg-white p-4 sm:p-5 flex flex-col sm:flex-row items-center gap-4 transition-colors duration-300">
+      <div id="mascotBox" class="shrink-0 w-20 h-20 rounded-2xl bg-sky-200 border-[3px] border-slate-900 shadow-[4px_4px_0_#0f172a] flex items-center justify-center overflow-hidden">
+        <!-- Captain Alge-Bro SVG injected via JS -->
+      </div>
+
+      <div class="flex-1 text-center sm:text-left">
+        <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-1">
+          <span class="px-3 py-0.5 rounded-full bg-amber-300 border-2 border-slate-900 font-comic text-sm font-bold text-slate-900">
+            Captain Alge-Bro 🤖
+          </span>
+          <span id="stationBadge" class="px-3 py-0.5 rounded-full bg-pink-200 border-2 border-slate-900 font-extrabold text-xs sm:text-sm uppercase text-slate-900">
+            Station 1 • Multi-Step Equations
+          </span>
+        </div>
+        <p id="coachText" class="text-xl sm:text-2xl font-black text-slate-900 leading-snug">
+          Yo champion! Ready to crush your Algebra 1 warm-up? Let's power up!
+        </p>
+      </div>
+
+      <div class="shrink-0 flex items-center gap-2">
+        <button id="nextBtn" onclick="nextStation()" class="hidden comic-btn bg-lime-400 hover:bg-lime-300 text-slate-900 text-xl sm:text-2xl font-bold px-6 py-4 flex items-center gap-2 glow-next pop-in">
+          <span>NEXT STATION!</span> <span>➔</span>
+        </button>
+        <button onclick="generateProblem()" class="comic-btn bg-slate-100 hover:bg-yellow-200 text-slate-900 text-base font-bold px-4 py-3" title="Roll a fresh problem in this station">
+          🎲 New
+        </button>
+      </div>
+    </section>
+
+    <!-- Active Interactive Visual Algebra 1 Workspace -->
+    <section id="workspace" class="comic-panel halftone bg-white p-5 sm:p-7 min-h-[470px] flex flex-col justify-between">
+      <!-- Dynamically populated per station -->
+    </section>
+
+  </main>
+
+  <!-- ==================== JAVASCRIPT ENGINE ==================== -->
+  <script>
+    /* =========================================================================
+       1. PROCEDURAL COMICAL AUDIO ENGINE (Tone.js)
+       ========================================================================= */
+    let soundOn = true;
+    let audioReady = false;
+    let synth = null;
+    let boing = null;
+
+    async function ensureAudio() {
+      if (!soundOn) return;
+      if (!audioReady) {
+        try {
+          await Tone.start();
+          synth = new Tone.PolySynth(Tone.Synth, {
+            oscillator: { type: 'triangle' },
+            envelope: { attack: 0.01, decay: 0.24, sustain: 0.08, release: 0.4 }
+          }).toDestination();
+          synth.volume.value = -8;
+
+          boing = new Tone.Synth({
+            oscillator: { type: 'sine' },
+            envelope: { attack: 0.01, decay: 0.2, sustain: 0, release: 0.14 }
+          }).toDestination();
+          boing.volume.value = -8;
+          audioReady = true;
+        } catch (e) {}
+      }
+    }
+
+    function playPop(step = 0) {
+      if (!soundOn) return;
+      ensureAudio().then(() => {
+        if (!synth) return;
+        const notes = ['C4', 'D4', 'E4', 'G4', 'A4', 'C5', 'D5', 'E5'];
+        synth.triggerAttackRelease(notes[Math.abs(step) % notes.length], '16n');
+      });
+    }
+
+    function playWin() {
+      if (!soundOn) return;
+      ensureAudio().then(() => {
+        if (!synth) return;
+        const now = Tone.now();
+        ['C4', 'E4', 'G4', 'C5', 'E5'].forEach((n, i) => synth.triggerAttackRelease(n, '8n', now + i * 0.065));
+      });
+    }
+
+    function playBoing() {
+      if (!soundOn) return;
+      ensureAudio().then(() => {
+        if (!boing) return;
+        const now = Tone.now();
+        boing.triggerAttack('E3', now);
+        boing.frequency.exponentialRampToValueAtTime('A2', now + 0.18);
+        boing.triggerRelease(now + 0.22);
+      });
+    }
+
+    function toggleSound() {
+      soundOn = !soundOn;
+      document.getElementById('soundBtn').textContent = soundOn ? '🔊' : '🔇';
+      if (soundOn) playPop(4);
+    }
+
+    /* =========================================================================
+       2. COMICAL BURSTS & CAPTAIN ALGE-BRO MASCOT
+       ========================================================================= */
+    const WIN_BURSTS = ['CHAMPION WINS!', 'KABOOM!', 'ALGEBRA BOSS!', 'ZAP!', 'BIG BRAIN!', 'NAILED IT!'];
+
+    function spawnBurst(word) {
+      const el = document.createElement('div');
+      el.className = 'comic-burst';
+      el.textContent = word || WIN_BURSTS[Math.floor(Math.random() * WIN_BURSTS.length)];
+      el.style.left = (34 + Math.random() * 32) + 'vw';
+      el.style.top = (36 + Math.random() * 14) + 'vh';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 1100);
+    }
+
+    function renderMascot(mood = 'happy') {
+      const box = document.getElementById('mascotBox');
+      const visor = mood === 'win'
+        ? '<path d="M24 44 Q33 35 42 44" fill="none" stroke="#fde047" stroke-width="4" stroke-linecap="round"/><path d="M48 44 Q57 35 66 44" fill="none" stroke="#fde047" stroke-width="4" stroke-linecap="round"/>'
+        : mood === 'oops'
+        ? '<circle cx="33" cy="43" r="6" fill="#fb7185"/><circle cx="57" cy="43" r="4" fill="#fb7185"/>'
+        : '<circle cx="33" cy="43" r="5" fill="#38bdf8"/><circle cx="57" cy="43" r="5" fill="#38bdf8"/>';
+
+      const mouth = mood === 'win'
+        ? '<path d="M32 61 Q45 74 58 61 Z" fill="#a3e635" stroke="#0f172a" stroke-width="3"/>'
+        : mood === 'oops'
+        ? '<path d="M35 65 Q45 58 55 65" fill="none" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/>'
+        : '<path d="M34 61 Q45 69 56 61" fill="none" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/>';
+
+      box.innerHTML = `
+        <svg viewBox="0 0 90 90" class="w-full h-full ${mood === 'win' ? 'bounce-joy' : ''}">
+          <!-- Lightning Bolt Antenna -->
+          <polygon points="46,4 38,18 45,18 41,28 53,13 46,13" fill="#fde047" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+          <!-- Helmet Head -->
+          <rect x="14" y="25" width="62" height="54" rx="18" fill="#6366f1" stroke="#0f172a" stroke-width="4"/>
+          <!-- Cool Sci-Fi Visor -->
+          <rect x="20" y="33" width="50" height="21" rx="10" fill="#0f172a" stroke="#ffffff" stroke-width="2"/>
+          ${visor}
+          ${mouth}
+        </svg>`;
+    }
+
+    function setCoach(mood, html, showNext = false) {
+      renderMascot(mood);
+      const bar = document.getElementById('coachBar');
+      document.getElementById('coachText').innerHTML = html;
+
+      bar.classList.remove('bg-white', 'bg-lime-100', 'bg-rose-100', 'wobble');
+      if (mood === 'win') bar.classList.add('bg-lime-100');
+      else if (mood === 'oops') {
+        bar.classList.add('bg-rose-100');
+        void bar.offsetWidth;
+        bar.classList.add('wobble');
+      } else {
+        bar.classList.add('bg-white');
+      }
+
+      document.getElementById('nextBtn').classList.toggle('hidden', !showNext);
+    }
+
+    /* =========================================================================
+       3. GLOBAL STATE & STATION ROUTING
+       ========================================================================= */
+    const STATIONS = ['balance', 'systems', 'exponents', 'areabox'];
+
+    const state = {
+      station: 'balance',
+      score: 0,
+      streak: 0,
+      solvedCurrent: false,
+      completedStations: new Set(),
+      prob: null
+    };
+
+    function selectStation(stationId) {
+      playPop(2);
+      state.station = stationId;
+      updateTabs();
+      generateProblem();
+    }
+
+    function nextStation() {
+      playPop(5);
+      const nextIdx = (STATIONS.indexOf(state.station) + 1) % STATIONS.length;
+      state.station = STATIONS[nextIdx];
+      updateTabs();
+      generateProblem();
+    }
+
+    function updateTabs() {
+      const colors = {
+        balance: 'bg-purple-300',
+        systems: 'bg-cyan-300',
+        exponents: 'bg-amber-300',
+        areabox: 'bg-pink-300'
+      };
+      document.querySelectorAll('.station-tab').forEach(btn => {
+        const st = btn.getAttribute('data-station');
+        const done = state.completedStations.has(st);
+        const active = st === state.station;
+        btn.className = `station-tab px-4 py-2 rounded-2xl border-[2.5px] border-slate-900 font-comic text-sm sm:text-base font-bold transition flex items-center gap-1.5 ${
+          active
+            ? `${colors[st]} text-slate-900 shadow-[3px_3px_0_#0f172a] -translate-y-0.5`
+            : done
+            ? 'bg-lime-200 text-slate-900 shadow-[2px_2px_0_#0f172a]'
+            : 'bg-white hover:bg-yellow-100 text-slate-700 shadow-[2px_2px_0_#0f172a]'
+        }`;
+      });
+      document.getElementById('circuitVal').textContent = `${state.completedStations.size}/4`;
+    }
+
+    function handleWin(msg) {
+      if (!state.solvedCurrent) {
+        state.solvedCurrent = true;
+        state.score++;
+        state.streak++;
+        state.completedStations.add(state.station);
+        document.getElementById('scoreVal').textContent = state.score;
+        document.getElementById('streakVal').textContent = state.streak;
+        updateTabs();
+      }
+      playWin();
+      spawnBurst(state.completedStations.size === 4 && state.score === 4 ? 'CIRCUIT COMPLETE!' : null);
+      setCoach('win', msg, true);
+    }
+
+    function handleOops(msg) {
+      state.streak = 0;
+      document.getElementById('streakVal').textContent = 0;
+      playBoing();
+      spawnBurst('BONK!');
+      setCoach('oops', msg, false);
+    }
+
+    function generateProblem() {
+      state.solvedCurrent = false;
+      if (state.station === 'balance') initBalanceStation();
+      else if (state.station === 'systems') initSystemsStation();
+      else if (state.station === 'exponents') initExponentsStation();
+      else initAreaBoxStation();
+    }
+
+    /* =========================================================================
+       4. STATION 1: BOTH-SIDES BALANCE BLASTER (ax + b = cx + d)
+       ========================================================================= */
+    function formatSideExpr(xCount, constVal) {
+      let parts = [];
+      if (xCount !== 0) {
+        parts.push(xCount === 1 ? 'x' : `${xCount}x`);
+      }
+      if (constVal > 0) {
+        parts.push(parts.length ? `+ ${constVal}` : `${constVal}`);
+      } else if (constVal < 0) {
+        parts.push(parts.length ? `− ${Math.abs(constVal)}` : `−${Math.abs(constVal)}`);
+      }
+      return parts.length ? parts.join(' ') : '0';
+    }
+
+    function initBalanceStation() {
+      document.getElementById('stationBadge').textContent = 'Station 1 • Variables on Both Sides';
+      const presets = [
+        { a: 4, b: 3, c: 2, x: 4 },   // 4x + 3 = 2x + 11
+        { a: 5, b: -2, c: 2, x: 3 },  // 5x - 2 = 2x + 7
+        { a: 3, b: -4, c: 1, x: 5 },  // 3x - 4 = x + 6
+        { a: 4, b: 2, c: 1, x: 3 },   // 4x + 2 = x + 11
+        { a: 5, b: -3, c: 3, x: 4 },  // 5x - 3 = 3x + 5
+        { a: 3, b: 4, c: 1, x: 4 },   // 3x + 4 = x + 12
+        { a: 5, b: 1, c: 2, x: 3 },   // 5x + 1 = 2x + 10
+        { a: 4, b: -3, c: 2, x: 5 }   // 4x - 3 = 2x + 7
+      ];
+      const pick = presets[Math.floor(Math.random() * presets.length)];
+      const d = (pick.a - pick.c) * pick.x + pick.b;
+
+      state.prob = {
+        origEq: `${formatSideExpr(pick.a, pick.b)} = ${formatSideExpr(pick.c, d)}`,
+        a: pick.a,
+        b: pick.b,
+        c: pick.c,
+        d: d,
+        solution: pick.x,
+        lastAction: 'Ready to balance!'
+      };
+
+      setCoach(
+        'happy',
+        `Champion, variables are on <b>BOTH sides</b>! Apply the exact same move to both pans to get <b>1 [x]</b> alone!`,
+        false
+      );
+      renderBalanceStation();
+    }
+
+    function renderTiles(xCount, constVal) {
+      let html = '';
+      for (let i = 0; i < xCount; i++) {
+        html += `<div class="pop-in w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-violet-400 border-[3px] border-slate-900 shadow-[3px_3px_0_#0f172a] flex items-center justify-center font-comic text-2xl sm:text-3xl font-bold text-white">x</div>`;
+      }
+      const absC = Math.abs(constVal);
+      const isNeg = constVal < 0;
+      for (let i = 0; i < absC; i++) {
+        html += `<div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl ${isNeg ? 'bg-rose-400 text-white' : 'bg-yellow-300 text-slate-900'} border-2 border-slate-900 shadow-[2px_2px_0_#0f172a] flex items-center justify-center font-comic text-base sm:text-lg font-bold">${isNeg ? '−1' : '+1'}</div>`;
+      }
+      return html || '<span class="font-comic text-xl text-slate-400">0</span>';
+    }
+
+    function renderBalanceStation() {
+      const p = state.prob;
+      const ws = document.getElementById('workspace');
+      const isSolved = (p.a === 1 && p.b === 0 && p.c === 0);
+      const readyToDivide = (p.c === 0 && p.b === 0 && p.a > 1);
+
+      ws.innerHTML = `
+        <div class="flex flex-col gap-5">
+          <!-- Live Equation Display -->
+          <div class="flex flex-wrap items-center justify-center gap-4">
+            <div class="comic-card px-7 py-3.5 ${isSolved ? 'bg-lime-300' : 'bg-slate-900 text-yellow-300'} text-center">
+              <div class="text-xs font-black uppercase tracking-widest ${isSolved ? 'text-slate-700' : 'text-sky-300'}">
+                ${isSolved ? '🎉 Isolated x!' : `Original: ${p.origEq}`}
+              </div>
+              <div class="font-comic text-4xl sm:text-5xl font-bold mt-1">
+                ${formatSideExpr(p.a, p.b)} = ${formatSideExpr(p.c, p.d)}
+              </div>
+            </div>
+            <div class="px-4 py-2 rounded-2xl bg-sky-100 border-2 border-slate-900 font-comic text-sm sm:text-base font-bold text-slate-800">
+              Last Move: <span class="text-violet-700">${p.lastAction}</span>
+            </div>
+          </div>
+
+          <!-- Interactive Visual Balance Scale -->
+          <div class="relative pt-2">
+            <div class="grid grid-cols-2 gap-4 sm:gap-8 items-end">
+              <!-- Left Pan -->
+              <div class="flex flex-col items-center">
+                <span class="font-comic text-sm font-bold uppercase text-slate-500 mb-1">Left Pan</span>
+                <div class="w-full min-h-[135px] p-3 rounded-2xl bg-violet-50 border-[3px] border-slate-900 flex flex-wrap items-end justify-center gap-2">
+                  ${renderTiles(p.a, p.b)}
+                </div>
+                <div class="w-4/5 h-3.5 bg-slate-900 rounded-b-xl"></div>
+              </div>
+
+              <!-- Right Pan -->
+              <div class="flex flex-col items-center">
+                <span class="font-comic text-sm font-bold uppercase text-slate-500 mb-1">Right Pan</span>
+                <div class="w-full min-h-[135px] p-3 rounded-2xl bg-amber-50 border-[3px] border-slate-900 flex flex-wrap items-end justify-center gap-1.5">
+                  ${renderTiles(p.c, p.d)}
+                </div>
+                <div class="w-4/5 h-3.5 bg-slate-900 rounded-b-xl"></div>
+              </div>
+            </div>
+
+            <!-- Balance Beam & Fulcrum -->
+            <div class="w-full h-4 bg-slate-900 rounded-full mt-1"></div>
+            <div class="flex justify-center">
+              <div class="w-0 h-0 border-l-[28px] border-l-transparent border-r-[28px] border-r-transparent border-b-[36px] border-b-pink-500 relative">
+                <span class="absolute -left-2.5 top-3 font-comic text-xl text-white font-bold">=</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Operation Control Bar (Applied to BOTH Sides!) -->
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <button onclick="balanceOp('subX')" ${isSolved || p.c === 0 ? 'disabled' : ''} class="comic-btn bg-violet-400 hover:bg-violet-300 text-white text-lg sm:text-xl font-bold px-5 py-3.5">
+              ➖ Remove 1x (Both Sides)
+            </button>
+            <button onclick="balanceOp('add1')" ${isSolved || p.b >= 0 ? 'disabled' : ''} class="comic-btn bg-yellow-300 hover:bg-yellow-200 text-slate-900 text-lg sm:text-xl font-bold px-5 py-3.5">
+              ➕ Add +1 (Zero-Pair!)
+            </button>
+            <button onclick="balanceOp('sub1')" ${isSolved || p.b <= 0 ? 'disabled' : ''} class="comic-btn bg-rose-300 hover:bg-rose-200 text-slate-900 text-lg sm:text-xl font-bold px-5 py-3.5">
+              ➖ Subtract 1 (Both Sides)
+            </button>
+            <button onclick="balanceOp('divA')" ${!readyToDivide ? 'disabled' : ''} class="comic-btn ${readyToDivide ? 'bg-lime-400 hover:bg-lime-300 glow-next' : 'bg-slate-200'} text-slate-900 text-lg sm:text-xl font-bold px-6 py-3.5">
+              ➗ Divide Both Sides by ${p.a}
+            </button>
+          </div>
+          <p class="text-center text-xs sm:text-sm font-extrabold text-slate-500">
+            💡 Strategy: (1) Clear right-side <b>x</b> tiles ➔ (2) Zero out left-side constants ➔ (3) Divide equally!
+          </p>
+        </div>
+      `;
+    }
+
+    function balanceOp(op) {
+      const p = state.prob;
+      if (op === 'subX' && p.c > 0) {
+        p.a -= 1;
+        p.c -= 1;
+        p.lastAction = 'Subtracted 1x from both sides';
+        playPop(4);
+      } else if (op === 'add1' && p.b < 0) {
+        p.b += 1;
+        p.d += 1;
+        p.lastAction = 'Added +1 (cancelled a −1 zero-pair!)';
+        playPop(5);
+      } else if (op === 'sub1' && p.b > 0) {
+        p.b -= 1;
+        p.d -= 1;
+        p.lastAction = 'Subtracted 1 from both sides';
+        playPop(2);
+      } else if (op === 'divA' && p.c === 0 && p.b === 0 && p.a > 1) {
+        const div = p.a;
+        p.d = p.d / div;
+        p.a = 1;
+        p.lastAction = `Divided both sides by ${div}`;
+        renderBalanceStation();
+        handleWin(`BOOM, CHAMPION! Dividing both sides by <b>${div}</b> isolates <b>x = ${p.solution}</b>!`);
+        return;
+      }
+
+      renderBalanceStation();
+      if (p.c === 0 && p.b === 0 && p.a > 1) {
+        setCoach('happy', `Clean pans! Now <b>${p.a}x = ${p.d}</b> — smash <b>Divide Both Sides by ${p.a}</b> to finish!`, false);
+      } else if (p.c === 0 && p.b !== 0) {
+        setCoach('happy', `All x-tiles are on the left! Now ${p.b < 0 ? '<b>Add +1</b> to zero-pair those −1 tiles' : '<b>Subtract 1</b> from both sides'}!`, false);
+      }
+    }
+
+    /* =========================================================================
+       5. STATION 2: SYSTEMS SNIPER (Graphing Systems of Linear Equations)
+       ========================================================================= */
+    function formatLineEq(m, b) {
+      let mStr = '';
+      if (m === 1) mStr = 'x';
+      else if (m === -1) mStr = '−x';
+      else if (m === 0.5) mStr = '<span class="math-frac"><span class="num">1</span><span class="den">2</span></span>x';
+      else if (m === -0.5) mStr = '−<span class="math-frac"><span class="num">1</span><span class="den">2</span></span>x';
+      else mStr = `${m < 0 ? '−' + Math.abs(m) : m}x`;
+
+      let bStr = '';
+      if (b > 0) bStr = ` + ${b}`;
+      else if (b < 0) bStr = ` − ${Math.abs(b)}`;
+      return `y = ${mStr}${bStr}`;
+    }
+
+    function initSystemsStation() {
+      document.getElementById('stationBadge').textContent = 'Station 2 • Systems of Linear Equations';
+      const systemsPool = [
+        { ix: 2, iy: 3, m1: 1, m2: -1 },       // y = x + 1, y = -x + 5
+        { ix: 1, iy: 3, m1: 2, m2: -1 },       // y = 2x + 1, y = -x + 4
+        { ix: -2, iy: 1, m1: 1, m2: -2 },      // y = x + 3, y = -2x - 3
+        { ix: 2, iy: -1, m1: 1, m2: -2 },      // y = x - 3, y = -2x + 3
+        { ix: -1, iy: -2, m1: 2, m2: -1 },     // y = 2x, y = -x - 3
+        { ix: 2, iy: 2, m1: 0.5, m2: -1 },     // y = (1/2)x + 1, y = -x + 4
+        { ix: -2, iy: 2, m1: -0.5, m2: 2 },    // y = -(1/2)x + 1, y = 2x + 6 -> wait b2=6 (border), let's keep b in [-5,5]
+        { ix: -2, iy: -1, m1: 0.5, m2: -2 }    // y = (1/2)x, y = -2x - 5
+      ].filter(s => {
+        const b1 = s.iy - s.m1 * s.ix;
+        const b2 = s.iy - s.m2 * s.ix;
+        return Math.abs(b1) <= 5 && Math.abs(b2) <= 5;
+      });
+
+      const pick = systemsPool[Math.floor(Math.random() * systemsPool.length)];
+      const b1 = pick.iy - pick.m1 * pick.ix;
+      const b2 = pick.iy - pick.m2 * pick.ix;
+
+      state.prob = {
+        ix: pick.ix,
+        iy: pick.iy,
+        m1: pick.m1, b1,
+        m2: pick.m2, b2,
+        selected: null,
+        showProofHint: false
+      };
+
+      setCoach(
+        'happy',
+        `Champion, find the secret point <b>(x, y)</b> that satisfies <b>BOTH</b> equations at once! Click the exact crossing point on the grid!`,
+        false
+      );
+      renderSystemsStation();
+    }
+
+    const SYS_SIZE = 440, SYS_PAD = 42, SYS_SPAN = SYS_SIZE - SYS_PAD * 2;
+    function sMapX(x) { return SYS_PAD + ((x + 6) / 12) * SYS_SPAN; }
+    function sMapY(y) { return (SYS_SIZE - SYS_PAD) - ((y + 6) / 12) * SYS_SPAN; }
+
+    function clipLine(m, b) {
+      const pts = [];
+      const eps = 1e-6;
+      const yL = m * (-6) + b;
+      if (yL >= -6 - eps && yL <= 6 + eps) pts.push({ x: -6, y: yL });
+      const yR = m * 6 + b;
+      if (yR >= -6 - eps && yR <= 6 + eps) pts.push({ x: 6, y: yR });
+      if (Math.abs(m) > eps) {
+        const xB = (-6 - b) / m;
+        if (xB > -6 + eps && xB < 6 - eps) pts.push({ x: xB, y: -6 });
+        const xT = (6 - b) / m;
+        if (xT > -6 + eps && xT < 6 - eps) pts.push({ x: xT, y: 6 });
+      }
+      return pts.length >= 2 ? [pts[0], pts[pts.length - 1]] : null;
+    }
+
+    function renderSystemsStation() {
+      const p = state.prob;
+      const ws = document.getElementById('workspace');
+
+      // Build SVG Coordinate Grid (-6..6)
+      let svg = `<rect x="${SYS_PAD}" y="${SYS_PAD}" width="${SYS_SPAN}" height="${SYS_SPAN}" fill="#ffffff" rx="8"/>`;
+
+      for (let v = -6; v <= 6; v++) {
+        const px = sMapX(v), py = sMapY(v);
+        const isAx = v === 0;
+        svg += `<line x1="${px}" y1="${SYS_PAD}" x2="${px}" y2="${SYS_SIZE - SYS_PAD}" stroke="${isAx ? '#0f172a' : '#e2e8f0'}" stroke-width="${isAx ? 3 : 1.2}"/>`;
+        svg += `<line x1="${SYS_PAD}" y1="${py}" x2="${SYS_SIZE - SYS_PAD}" y2="${py}" stroke="${isAx ? '#0f172a' : '#e2e8f0'}" stroke-width="${isAx ? 3 : 1.2}"/>`;
+        if (v !== 0 && v % 2 === 0) {
+          svg += `<text x="${px}" y="${sMapY(0) + 17}" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#475569">${v}</text>`;
+          svg += `<text x="${sMapX(0) - 9}" y="${py + 4}" text-anchor="end" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#475569">${v}</text>`;
+        }
+      }
+
+      svg += `<text x="${SYS_SIZE - SYS_PAD + 14}" y="${sMapY(0) + 5}" font-family="Fredoka" font-size="15" font-weight="700" fill="#0f172a">x</text>`;
+      svg += `<text x="${sMapX(0)}" y="${SYS_PAD - 12}" text-anchor="middle" font-family="Fredoka" font-size="15" font-weight="700" fill="#0f172a">y</text>`;
+
+      // Line 1 (Blue) & Line 2 (Hot Pink)
+      const e1 = clipLine(p.m1, p.b1);
+      if (e1) svg += `<line x1="${sMapX(e1[0].x)}" y1="${sMapY(e1[0].y)}" x2="${sMapX(e1[1].x)}" y2="${sMapY(e1[1].y)}" stroke="#0284c7" stroke-width="5" stroke-linecap="round"/>`;
+      const e2 = clipLine(p.m2, p.b2);
+      if (e2) svg += `<line x1="${sMapX(e2[0].x)}" y1="${sMapY(e2[0].y)}" x2="${sMapX(e2[1].x)}" y2="${sMapY(e2[1].y)}" stroke="#e11d48" stroke-width="5" stroke-linecap="round"/>`;
+
+      // Interactive Clickable Lattice Intersections
+      for (let gx = -5; gx <= 5; gx++) {
+        for (let gy = -5; gy <= 5; gy++) {
+          const cx = sMapX(gx), cy = sMapY(gy);
+          svg += `
+            <g class="grid-hit" onclick="pickSystemPoint(${gx}, ${gy})" onmouseenter="sysHover(${gx},${gy})" onmouseleave="sysHoverOut()">
+              <circle cx="${cx}" cy="${cy}" r="12" fill="transparent"/>
+              <circle class="node-hover" cx="${cx}" cy="${cy}" r="6.5" fill="#f59e0b" opacity="0"/>
+            </g>`;
+        }
+      }
+
+      // Crosshair on selected coordinate
+      if (p.selected) {
+        const sx = sMapX(p.selected.x), sy = sMapY(p.selected.y);
+        const col = state.solvedCurrent ? '#84cc16' : '#facc15';
+        svg += `<circle cx="${sx}" cy="${sy}" r="14" fill="none" stroke="#0f172a" stroke-width="3.5" stroke-dasharray="4 3"/>`;
+        svg += `<circle cx="${sx}" cy="${sy}" r="8" fill="${col}" stroke="#0f172a" stroke-width="3"/>`;
+        svg += `<rect x="${sx - 34}" y="${sy - 36}" width="68" height="22" rx="8" fill="#0f172a"/>`;
+        svg += `<text x="${sx}" y="${sy - 21}" text-anchor="middle" font-family="JetBrains Mono" font-size="12" font-weight="700" fill="#fde047">(${p.selected.x}, ${p.selected.y})</text>`;
+      }
+
+      // Live Plug-In Verification Card (shown on solve or when Hint is toggled)
+      let proofHtml = '';
+      if (p.selected && (state.solvedCurrent || p.showProofHint)) {
+        const { x, y } = p.selected;
+        const rhs1 = p.m1 * x + p.b1;
+        const rhs2 = p.m2 * x + p.b2;
+        const ok1 = Math.abs(y - rhs1) < 1e-6;
+        const ok2 = Math.abs(y - rhs2) < 1e-6;
+        proofHtml = `
+          <div class="pop-in comic-card p-3.5 bg-slate-900 text-white text-sm sm:text-base font-math space-y-1.5">
+            <div class="text-xs font-comic uppercase tracking-wider text-amber-300">Plug-In Proof at (${x}, ${y})</div>
+            <div class="flex justify-between">
+              <span class="text-sky-300">Line 1: ${y} ≟ ${p.m1}(${x}) ${p.b1 >= 0 ? '+ ' + p.b1 : '− ' + Math.abs(p.b1)} = ${rhs1}</span>
+              <span>${ok1 ? '✅' : '❌'}</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-rose-300">Line 2: ${y} ≟ ${p.m2}(${x}) ${p.b2 >= 0 ? '+ ' + p.b2 : '− ' + Math.abs(p.b2)} = ${rhs2}</span>
+              <span>${ok2 ? '✅' : '❌'}</span>
+            </div>
+          </div>`;
+      }
+
+      ws.innerHTML = `
+        <div class="grid lg:grid-cols-12 gap-6 items-center">
+          <!-- LEFT: Interactive 4-Quadrant Graph -->
+          <div class="lg:col-span-7 flex flex-col items-center">
+            <div class="w-full max-w-[460px] comic-card bg-sky-50 p-2 sm:p-3 relative">
+              <span id="sysHoverBadge" class="absolute top-3 right-3 px-3 py-1 rounded-xl bg-slate-900 text-yellow-300 font-math text-xs font-bold border-2 border-white">
+                Hover: (x, y)
+              </span>
+              <svg viewBox="0 0 ${SYS_SIZE} ${SYS_SIZE}" class="w-full h-auto block select-none">${svg}</svg>
+            </div>
+          </div>
+
+          <!-- RIGHT: System Equations & Lock Controls -->
+          <div class="lg:col-span-5 flex flex-col gap-4">
+            <div class="comic-card p-4 bg-white space-y-3">
+              <div class="font-comic text-xs uppercase tracking-widest text-slate-500">Solve the System Simultaneously</div>
+              <div class="p-3 rounded-2xl bg-sky-100 border-2 border-slate-900 flex items-center justify-between">
+                <span class="font-comic text-sm font-bold text-sky-900">BLUE LINE</span>
+                <span class="font-comic text-2xl sm:text-3xl font-bold text-slate-900">${formatLineEq(p.m1, p.b1)}</span>
+              </div>
+              <div class="p-3 rounded-2xl bg-rose-100 border-2 border-slate-900 flex items-center justify-between">
+                <span class="font-comic text-sm font-bold text-rose-900">PINK LINE</span>
+                <span class="font-comic text-2xl sm:text-3xl font-bold text-slate-900">${formatLineEq(p.m2, p.b2)}</span>
+              </div>
+            </div>
+
+            <div class="comic-card p-4 bg-yellow-100 text-center">
+              <div class="text-xs font-black uppercase text-slate-600">Target Crosshair Locked On</div>
+              <div class="font-math text-4xl font-bold text-slate-900 mt-1">
+                ${p.selected ? `(${p.selected.x}, ${p.selected.y})` : '( ?, ? )'}
+              </div>
+            </div>
+
+            ${proofHtml}
+
+            <div class="flex flex-wrap gap-3">
+              <button onclick="toggleSysProofHint()" ${!p.selected ? 'disabled' : ''} class="comic-btn flex-1 bg-violet-200 hover:bg-violet-300 text-slate-900 text-base font-bold py-3 px-4">
+                💡 Test Plug-In
+              </button>
+              <button onclick="checkSystemAnswer()" class="comic-btn flex-[2] bg-lime-400 hover:bg-lime-300 text-slate-900 text-2xl font-bold py-3.5 px-6">
+                🎯 LOCK SOLUTION!
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function sysHover(x, y) {
+      const b = document.getElementById('sysHoverBadge');
+      if (b) b.textContent = `Aim: (${x}, ${y})`;
+    }
+    function sysHoverOut() {
+      const b = document.getElementById('sysHoverBadge');
+      if (b) b.textContent = 'Hover: (x, y)';
+    }
+
+    function pickSystemPoint(x, y) {
+      if (state.solvedCurrent) return;
+      state.prob.selected = { x, y };
+      playPop(x + y + 10);
+      renderSystemsStation();
+    }
+
+    function toggleSysProofHint() {
+      state.prob.showProofHint = !state.prob.showProofHint;
+      playPop(4);
+      renderSystemsStation();
+    }
+
+    function checkSystemAnswer() {
+      const p = state.prob;
+      if (!p.selected) {
+        handleOops(`Click directly on the coordinate grid where the <b>Blue</b> and <b>Pink</b> lines cross!`);
+        return;
+      }
+      if (p.selected.x === p.ix && p.selected.y === p.iy) {
+        p.showProofHint = true;
+        renderSystemsStation();
+        handleWin(`BULLSEYE, CHAMPION! <b>(${p.ix}, ${p.iy})</b> makes BOTH linear equations true at the exact same time!`);
+      } else {
+        p.showProofHint = true;
+        renderSystemsStation();
+        handleOops(`Close! Check the Plug-In Proof — <b>(${p.selected.x}, ${p.selected.y})</b> doesn't lie on BOTH lines. Aim right at the X-crossing!`);
+      }
+    }
+
+    /* =========================================================================
+       6. STATION 3: EXPONENT FORGE (Product, Quotient & Power-of-a-Power Laws)
+       ========================================================================= */
+    function initExponentsStation() {
+      document.getElementById('stationBadge').textContent = 'Station 3 • Laws of Exponents';
+      const types = ['product', 'quotient', 'power'];
+      const law = types[Math.floor(Math.random() * types.length)];
+      let a, b, target, exprHtml, lawTitle, ruleHint;
+
+      if (law === 'product') {
+        a = Math.floor(Math.random() * 4) + 2; // 2..5
+        b = Math.floor(Math.random() * 4) + 2; // 2..5
+        target = a + b;
+        exprHtml = `x<sup>${a}</sup> · x<sup>${b}</sup>`;
+        lawTitle = 'Product Rule (Same Base)';
+        ruleHint = `Multiplying same bases ➔ <b>ADD</b> exponents: ${a} + ${b}!`;
+      } else if (law === 'quotient') {
+        b = Math.floor(Math.random() * 3) + 2; // 2..4
+        const diff = Math.floor(Math.random() * 5); // 0..4 (includes zero exponent!)
+        a = b + diff;
+        target = diff;
+        exprHtml = `<span class="math-frac"><span class="num">x<sup>${a}</sup></span><span class="den">x<sup>${b}</sup></span></span>`;
+        lawTitle = 'Quotient Rule (Cancel Pairs)';
+        ruleHint = `Dividing same bases ➔ <b>SUBTRACT</b> exponents: ${a} − ${b}!`;
+      } else {
+        a = Math.floor(Math.random() * 3) + 2; // 2..4
+        b = Math.floor(Math.random() * 2) + 2; // 2..3
+        target = a * b;
+        exprHtml = `(x<sup>${a}</sup>)<sup>${b}</sup>`;
+        lawTitle = 'Power of a Power Rule';
+        ruleHint = `A power raised to a power ➔ <b>MULTIPLY</b> exponents: ${a} × ${b}!`;
+      }
+
+      state.prob = {
+        law, a, b, target, exprHtml, lawTitle, ruleHint,
+        dialVal: 1,
+        expanded: false
+      };
+
+      setCoach(
+        'happy',
+        `Power up the Exponent Forge, champion! Simplify the expression into a single power of <b>x</b> (tap <b>Expand Visual Factors</b> to see WHY it works!).`,
+        false
+      );
+      renderExponentsStation();
+    }
+
+    function renderExponentsStation() {
+      const p = state.prob;
+      const ws = document.getElementById('workspace');
+
+      // Build Visual Factor Expansion (interactive visual math!)
+      let visualFactorsHtml = '';
+      if (!p.expanded) {
+        visualFactorsHtml = `
+          <div class="p-6 rounded-2xl bg-sky-50 border-3 border-dashed border-slate-400 text-center">
+            <p class="font-comic text-xl text-slate-600 mb-3">Want to SEE the hidden <b>x</b> factors inside ${p.exprHtml}?</p>
+            <button onclick="toggleExpExpand()" class="comic-btn bg-violet-400 hover:bg-violet-300 text-white text-xl font-bold px-7 py-3">
+              🔬 Expand Visual Factors!
+            </button>
+          </div>`;
+      } else if (p.law === 'product') {
+        const grpA = Array.from({ length: p.a }, () => `<span class="pop-in w-11 h-11 rounded-xl bg-amber-300 border-2 border-slate-900 font-comic text-2xl font-bold flex items-center justify-center">x</span>`).join('');
+        const grpB = Array.from({ length: p.b }, () => `<span class="pop-in w-11 h-11 rounded-xl bg-cyan-300 border-2 border-slate-900 font-comic text-2xl font-bold flex items-center justify-center">x</span>`).join('');
+        visualFactorsHtml = `
+          <div class="p-4 rounded-2xl bg-sky-50 border-[3px] border-slate-900 flex flex-col items-center gap-3">
+            <div class="text-xs font-black uppercase tracking-wider text-slate-600">Expanded Factors: Count All the x's Multiplied Together!</div>
+            <div class="flex flex-wrap items-center justify-center gap-2">
+              <div class="flex items-center gap-1.5 p-2 rounded-2xl bg-white border-2 border-slate-900">${grpA}</div>
+              <span class="font-comic text-3xl font-bold">·</span>
+              <div class="flex items-center gap-1.5 p-2 rounded-2xl bg-white border-2 border-slate-900">${grpB}</div>
+            </div>
+          </div>`;
+      } else if (p.law === 'quotient') {
+        const topRow = Array.from({ length: p.a }, (_, i) => {
+          const canceled = i < p.b;
+          return `<span class="pop-in w-11 h-11 rounded-xl ${canceled ? 'bg-slate-200 cancel-tile' : 'bg-lime-300'} border-2 border-slate-900 font-comic text-2xl font-bold flex items-center justify-center">x</span>`;
+        }).join('');
+        const botRow = Array.from({ length: p.b }, () =>
+          `<span class="pop-in w-11 h-11 rounded-xl bg-slate-200 cancel-tile border-2 border-slate-900 font-comic text-2xl font-bold flex items-center justify-center">x</span>`
+        ).join('');
+        visualFactorsHtml = `
+          <div class="p-4 rounded-2xl bg-sky-50 border-[3px] border-slate-900 flex flex-col items-center gap-2">
+            <div class="text-xs font-black uppercase tracking-wider text-slate-600">Matching Top &amp; Bottom x's Cancel Out to 1!</div>
+            <div class="flex flex-wrap justify-center gap-1.5">${topRow}</div>
+            <div class="w-full max-w-md h-1.5 bg-slate-900 rounded-full"></div>
+            <div class="flex flex-wrap justify-center gap-1.5">${botRow}</div>
+            ${p.target === 0 ? `<span class="text-sm font-extrabold text-rose-600 mt-1">All factors cancelled! Anything (nonzero) to the 0 power = 1 (x⁰)!</span>` : ''}
+          </div>`;
+      } else {
+        const pods = Array.from({ length: p.b }, (_, g) => `
+          <div class="pop-in p-2 rounded-2xl bg-white border-2 border-slate-900 flex items-center gap-1.5 shadow-sm">
+            ${Array.from({ length: p.a }, () => `<span class="w-10 h-10 rounded-xl bg-pink-300 border-2 border-slate-900 font-comic text-xl font-bold flex items-center justify-center">x</span>`).join('')}
+          </div>
+        `).join('<span class="font-comic text-2xl font-bold">·</span>');
+        visualFactorsHtml = `
+          <div class="p-4 rounded-2xl bg-sky-50 border-[3px] border-slate-900 flex flex-col items-center gap-3">
+            <div class="text-xs font-black uppercase tracking-wider text-slate-600">${p.b} Identical Groups of x<sup>${p.a}</sup>!</div>
+            <div class="flex flex-wrap items-center justify-center gap-2">${pods}</div>
+          </div>`;
+      }
+
+      ws.innerHTML = `
+        <div class="flex flex-col gap-6">
+          <!-- Big Expression vs Forged Output -->
+          <div class="grid sm:grid-cols-2 gap-4 items-center">
+            <div class="comic-card p-5 bg-amber-100 text-center">
+              <div class="text-xs font-black uppercase tracking-wider text-amber-800">${p.lawTitle}</div>
+              <div class="font-comic text-5xl sm:text-6xl font-bold text-slate-900 mt-2">
+                ${p.exprHtml}
+              </div>
+            </div>
+
+            <div class="comic-card p-5 bg-slate-900 text-white text-center">
+              <div class="text-xs font-black uppercase tracking-wider text-lime-300">Your Forged Answer</div>
+              <div class="font-comic text-5xl sm:text-6xl font-bold mt-2">
+                x<sup class="text-yellow-300 text-4xl sm:text-5xl">${p.dialVal}</sup>
+                ${p.dialVal === 0 ? '<span class="text-2xl text-sky-300 ml-2">(= 1)</span>' : ''}
+              </div>
+            </div>
+          </div>
+
+          <!-- Visual Factor Explorer -->
+          ${visualFactorsHtml}
+
+          <!-- Exponent Dial Controls -->
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <button onclick="nudgeExp(-2)" class="comic-btn bg-rose-200 hover:bg-rose-300 text-slate-900 text-2xl font-bold px-5 py-3.5">−2</button>
+            <button onclick="nudgeExp(-1)" class="comic-btn bg-rose-300 hover:bg-rose-400 text-slate-900 text-2xl font-bold px-6 py-3.5">−1</button>
+            <button onclick="checkExponent()" class="comic-btn bg-lime-400 hover:bg-lime-300 text-slate-900 text-2xl sm:text-3xl font-bold px-9 py-4">
+              ⚡ FORGE x<sup>${p.dialVal}</sup>!
+            </button>
+            <button onclick="nudgeExp(1)" class="comic-btn bg-emerald-300 hover:bg-emerald-400 text-slate-900 text-2xl font-bold px-6 py-3.5">+1</button>
+            <button onclick="nudgeExp(2)" class="comic-btn bg-emerald-200 hover:bg-emerald-300 text-slate-900 text-2xl font-bold px-5 py-3.5">+2</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleExpExpand() {
+      state.prob.expanded = true;
+      playPop(5);
+      renderExponentsStation();
+    }
+
+    function nudgeExp(delta) {
+      if (state.solvedCurrent) return;
+      state.prob.dialVal = Math.max(0, Math.min(14, state.prob.dialVal + delta));
+      playPop(state.prob.dialVal);
+      renderExponentsStation();
+    }
+
+    function checkExponent() {
+      const p = state.prob;
+      if (p.dialVal === p.target) {
+        p.expanded = true;
+        renderExponentsStation();
+        handleWin(`POWER SURGE, CHAMPION! ${p.exprHtml} = <b>x<sup>${p.target}</sup></b>${p.target === 0 ? ' (= 1)' : ''}! ${p.ruleHint}`);
+      } else {
+        p.expanded = true;
+        renderExponentsStation();
+        handleOops(`Not x<sup>${p.dialVal}</sup>! Check the expanded x-tiles above — ${p.ruleHint}`);
+      }
+    }
+
+    /* =========================================================================
+       7. STATION 4: AREA BOX BLASTER (Distributive Property & Binomial FOIL!)
+       ========================================================================= */
+    function initAreaBoxStation() {
+      document.getElementById('stationBadge').textContent = 'Station 4 • Area Models & Multiplying Polynomials';
+      const problems = [
+        // 2x2 Binomial Area Models (Classic Algebra 1!)
+        {
+          kind: 'binomial',
+          expr: '(x + 3)(x + 4)',
+          rows: ['x', '+3'],
+          cols: ['x', '+4'],
+          cells: ['x²', '4x', '3x', '12'],
+          tray: ['x²', '3x', '4x', '7x', '12', 'x'],
+          finalChoices: ['x² + 7x + 12', 'x² + 12x + 7', '2x + 7', 'x² + 7x + 7'],
+          finalAnswer: 'x² + 7x + 12'
+        },
+        {
+          kind: 'binomial',
+          expr: '(x + 2)(x + 5)',
+          rows: ['x', '+2'],
+          cols: ['x', '+5'],
+          cells: ['x²', '5x', '2x', '10'],
+          tray: ['x²', '2x', '5x', '7x', '10', '2x²'],
+          finalChoices: ['x² + 7x + 10', 'x² + 10x + 7', 'x² + 3x + 10', '2x + 10'],
+          finalAnswer: 'x² + 7x + 10'
+        },
+        {
+          kind: 'binomial',
+          expr: '(x + 5)(x − 2)',
+          rows: ['x', '+5'],
+          cols: ['x', '−2'],
+          cells: ['x²', '−2x', '5x', '−10'],
+          tray: ['x²', '−2x', '5x', '−10', '10', '−5x'],
+          finalChoices: ['x² + 3x − 10', 'x² − 3x − 10', 'x² + 7x − 10', 'x² + 3x + 10'],
+          finalAnswer: 'x² + 3x − 10'
+        },
+        {
+          kind: 'binomial',
+          expr: '(2x + 1)(x + 3)',
+          rows: ['2x', '+1'],
+          cols: ['x', '+3'],
+          cells: ['2x²', '6x', 'x', '3'],
+          tray: ['2x²', '6x', 'x', '3', '3x', '2x'],
+          finalChoices: ['2x² + 7x + 3', '2x² + 6x + 3', '3x² + 7x + 3', '2x² + 4x + 3'],
+          finalAnswer: '2x² + 7x + 3'
+        },
+        // 1x2 Distributive Property with Negatives
+        {
+          kind: 'dist',
+          expr: '−3(2x − 5)',
+          rows: ['−3'],
+          cols: ['2x', '−5'],
+          cells: ['−6x', '+15'],
+          tray: ['−6x', '6x', '+15', '−15', '−8x'],
+          finalChoices: ['−6x + 15', '−6x − 15', '6x − 15', '−6x − 8'],
+          finalAnswer: '−6x + 15'
+        },
+        {
+          kind: 'dist',
+          expr: '4(3x − 2)',
+          rows: ['4'],
+          cols: ['3x', '−2'],
+          cells: ['12x', '−8'],
+          tray: ['12x', '7x', '−8', '+8', '−6'],
+          finalChoices: ['12x − 8', '12x + 8', '7x − 8', '12x − 2'],
+          finalAnswer: '12x − 8'
+        }
+      ];
+
+      const pick = problems[Math.floor(Math.random() * problems.length)];
+      state.prob = {
+        ...pick,
+        filled: Array(pick.cells.length).fill(false),
+        activeCell: 0,
+        allFilled: false
+      };
+
+      setCoach(
+        'happy',
+        `Multiply the row × column headers to fill every glowing box of <span class="px-2.5 py-0.5 bg-pink-200 rounded-xl border-2 border-slate-900">${pick.expr}</span>, then combine like terms!`,
+        false
+      );
+      renderAreaBoxStation();
+    }
+
+    function renderAreaBoxStation() {
+      const p = state.prob;
+      const ws = document.getElementById('workspace');
+      const is2x2 = p.kind === 'binomial';
+
+      const cellColors = ['bg-sky-200', 'bg-amber-200', 'bg-amber-200', 'bg-lime-200'];
+
+      // Build Area Box Grid
+      let gridHtml = '';
+      if (is2x2) {
+        gridHtml = `
+          <div class="grid grid-cols-3 gap-2.5 max-w-md mx-auto items-center">
+            <div class="text-center font-comic text-2xl font-bold text-slate-400">×</div>
+            <div class="py-2 rounded-xl bg-slate-900 text-yellow-300 text-center font-comic text-2xl sm:text-3xl font-bold">${p.cols[0]}</div>
+            <div class="py-2 rounded-xl bg-slate-900 text-yellow-300 text-center font-comic text-2xl sm:text-3xl font-bold">${p.cols[1]}</div>
+
+            <!-- Row 0 -->
+            <div class="py-6 rounded-xl bg-slate-900 text-cyan-300 text-center font-comic text-2xl sm:text-3xl font-bold">${p.rows[0]}</div>
+            ${[0, 1].map(idx => renderAreaCell(idx, cellColors[idx])).join('')}
+
+            <!-- Row 1 -->
+            <div class="py-6 rounded-xl bg-slate-900 text-cyan-300 text-center font-comic text-2xl sm:text-3xl font-bold">${p.rows[1]}</div>
+            ${[2, 3].map(idx => renderAreaCell(idx, cellColors[idx])).join('')}
+          </div>`;
+      } else {
+        gridHtml = `
+          <div class="grid grid-cols-3 gap-2.5 max-w-md mx-auto items-center">
+            <div class="text-center font-comic text-2xl font-bold text-slate-400">×</div>
+            <div class="py-2 rounded-xl bg-slate-900 text-yellow-300 text-center font-comic text-2xl sm:text-3xl font-bold">${p.cols[0]}</div>
+            <div class="py-2 rounded-xl bg-slate-900 text-yellow-300 text-center font-comic text-2xl sm:text-3xl font-bold">${p.cols[1]}</div>
+
+            <div class="py-7 rounded-xl bg-slate-900 text-cyan-300 text-center font-comic text-2xl sm:text-3xl font-bold">${p.rows[0]}</div>
+            ${[0, 1].map(idx => renderAreaCell(idx, idx === 0 ? 'bg-sky-200' : 'bg-lime-200')).join('')}
+          </div>`;
+      }
+
+      const bottomPanel = !p.allFilled ? `
+        <div class="comic-card p-4 bg-violet-50 text-center">
+          <div class="text-xs font-black uppercase tracking-wider text-violet-700 mb-2">
+            Tap the Tile That Goes Inside the Highlighted Yellow Box!
+          </div>
+          <div class="flex flex-wrap justify-center gap-3">
+            ${p.tray.map(tile => `
+              <button onclick="pickAreaTile('${tile}')" class="comic-btn bg-white hover:bg-yellow-200 px-6 py-3 text-2xl sm:text-3xl font-bold">
+                ${tile}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      ` : `
+        <div class="pop-in comic-card p-4 bg-amber-50 text-center">
+          <div class="text-xs font-black uppercase tracking-wider text-amber-800 mb-2">
+            Final Step: Combine All Box Terms${is2x2 ? ' (Watch the Two Yellow x-Terms!)' : ''}!
+          </div>
+          <div class="grid sm:grid-cols-2 gap-3 max-w-xl mx-auto">
+            ${p.finalChoices.map(ch => `
+              <button onclick="checkAreaFinal('${ch}')" ${state.solvedCurrent ? 'disabled' : ''} class="comic-btn ${state.solvedCurrent && ch === p.finalAnswer ? 'bg-lime-400' : 'bg-white hover:bg-lime-200'} py-3.5 px-4 text-xl sm:text-2xl font-bold">
+                ${ch}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      ws.innerHTML = `
+        <div class="flex flex-col gap-5">
+          <div class="text-center">
+            <span class="inline-block px-6 py-2 rounded-2xl bg-pink-200 border-[3px] border-slate-900 shadow-[4px_4px_0_#0f172a] font-comic text-3xl sm:text-4xl font-bold text-slate-900">
+              Expand: ${p.expr}
+            </span>
+          </div>
+
+          ${gridHtml}
+
+          ${bottomPanel}
+        </div>
+      `;
+    }
+
+    function renderAreaCell(idx, filledBg) {
+      const p = state.prob;
+      const isFilled = p.filled[idx];
+      const isActive = !p.allFilled && p.activeCell === idx;
+      return `
+        <button onclick="selectAreaCell(${idx})" class="h-24 rounded-2xl border-[3.5px] border-slate-900 font-comic text-3xl font-bold flex items-center justify-center transition
+          ${isFilled
+            ? `${filledBg} text-slate-900 shadow-[3px_3px_0_#0f172a]`
+            : isActive
+            ? 'bg-yellow-300 text-slate-900 shadow-[4px_4px_0_#0f172a] scale-105 ring-4 ring-pink-400'
+            : 'bg-slate-100 hover:bg-yellow-100 text-slate-400'}">
+          ${isFilled ? p.cells[idx] : '?'}
+        </button>`;
+    }
+
+    function selectAreaCell(idx) {
+      if (state.prob.filled[idx] || state.prob.allFilled) return;
+      state.prob.activeCell = idx;
+      playPop(idx);
+      renderAreaBoxStation();
+    }
+
+    function pickAreaTile(tile) {
+      const p = state.prob;
+      const expected = p.cells[p.activeCell];
+      if (tile === expected) {
+        p.filled[p.activeCell] = true;
+        playPop(p.activeCell + 3);
+        const nextEmpty = p.filled.findIndex(v => !v);
+        if (nextEmpty === -1) {
+          p.allFilled = true;
+          playWin();
+          setCoach('happy', `Every box is filled! Now combine the terms inside the boxes to pick the final simplified answer!`, false);
+        } else {
+          p.activeCell = nextEmpty;
+        }
+        renderAreaBoxStation();
+      } else {
+        const rIdx = p.kind === 'binomial' ? Math.floor(p.activeCell / 2) : 0;
+        const cIdx = p.activeCell % 2;
+        handleOops(`Not <b>${tile}</b>! Multiply row <b>(${p.rows[rIdx]})</b> × column <b>(${p.cols[cIdx]})</b>! Watch the negative signs!`);
+      }
+    }
+
+    function checkAreaFinal(choice) {
+      const p = state.prob;
+      if (choice === p.finalAnswer) {
+        renderAreaBoxStation();
+        handleWin(`CRUSHED IT, CHAMPION! <b>${p.expr} = ${p.finalAnswer}</b>! Every region of the Area Model accounted for!`);
+      } else {
+        handleOops(`Careful combining like terms! Add up all the filled boxes inside the rectangle: <b>${p.cells.join(' , ')}</b>!`);
+      }
+    }
+
+    /* =========================================================================
+       8. BOOT ON LOAD
+       ========================================================================= */
+    window.addEventListener('DOMContentLoaded', () => {
+      updateTabs();
+      generateProblem();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+.playing .chess-zoom{font:22px var(--display);background:#ffdd58;border:2px solid #18365a;box-shadow:0 3px #153762}
+.playing .chess-zoom[aria-pressed=true]{background:#1459bb;color:white}
+.playing .theme-chess .close-up{animation:none;padding:0;aspect-ratio:1;cursor:zoom-in;border-radius:50%}
+.playing .theme-chess .close-up svg{animation:buddy-bob 3.8s ease-in-out infinite;height:100%;aspect-ratio:1}
+.playing .theme-chess .close-up::after{content:'+';display:grid;place-items:center;position:absolute;right:0;bottom:0;font:21px/1 var(--display);color:#18365a;width:24%;min-width:19px;aspect-ratio:1;background:white;border:2px solid;border-radius:50%}
+.playing .theme-chess .chess-friend{width:clamp(110px,12vw,168px)}
+.chess .cell .chessman{width:119%;height:105%;left:-9.5%;bottom:0}
+.chess .cell .piece-N{width:113%;left:-6.5%}
+.chess .cell .piece-P{width:123%;left:-11.5%}
+.chess .cell .piece-K{height:101%}
+.chess .cell .piece-Q{width:110%;left:-5%}
+.chess .cell .piece-B{height:101%}
+.chess .cell .piece-R{width:116%;left:-8%}
+.chess .active-man{background:#fff383}
+.chess:is(.size-3,.size-4,.size-5,.size-6) .hero-piece .chessman{height:113%;width:124%;left:-12%}
+.chess .cell .chess-star{width:83%;height:83%;left:8.5%;bottom:9%}
+.chess .cell .chess-dot{max-width:40px}
+.playing .theme-chess .puzzle{container-type:inline-size}
+.playing .theme-chess .puzzle .board.chess{--dim:min(100%,max(340px,calc(100dvh - 205px)),800px)}
+.playing .theme-chess{max-width:1380px;width:min(97%,1380px)}
+.playing .theme-chess .stage{grid-template-columns:minmax(0,1.42fr) minmax(365px,1fr);gap:22px}
+.playing .theme-chess .play-head{padding-inline:9px}
+.playing .theme-chess .task h1{font-size:clamp(26px,2.6vw,40px)}
+.playing .theme-chess.magnified .puzzle{
+ height:min(100cqw,calc(100dvh - 187px));min-height:280px;
+ overflow:auto;display:block;scrollbar-color:#277ab4 #c6edf2;overscroll-behavior:contain;
+}
+.playing .theme-chess.magnified .puzzle .board.chess{width:200%;max-width:none}
+.playing .theme-chess.magnified .cell{touch-action:pan-x pan-y pinch-zoom}
+.course-menu{width:min(94vw,530px);padding:20px}
+.course-menu h2{font-size:clamp(20px,5vw,29px)}
+.course-menu .choices{gap:9px;margin:14px 0 4px}
+.chapter-list{display:grid;gap:5px;margin:13px 0}
+.chapter-list button{display:flex;min-height:43px;padding:4px 9px;justify-content:flex-start;font:850 17px Nunito;border:2px solid transparent;background:#eff7fb;border-radius:14px;text-align:left}
+.chapter-list button b{display:grid;place-items:center;width:29px;height:29px;flex:none;border-radius:50%;background:white}
+.chapter-list button small{margin-left:auto;font-size:14px;white-space:nowrap}
+.chapter-list button[aria-pressed=true]{background:#d3f8ed;border-color:#088579}
+.course-menu .chess-choice{height:71px}
+.course-menu .chessman{width:51px;height:47px}
+.chess-pages.inspect{width:min(93vw,600px);text-align:center}
+.big-piece{display:grid;place-items:center;border:3px solid #163055;border-radius:24px;background:repeating-conic-gradient(from -5deg,#ffe685 0deg 10deg,#ffd241 11deg 20deg);padding:8px}
+.big-piece svg{width:min(100%,51dvh);aspect-ratio:1;height:auto;filter:drop-shadow(0 6px 0 #a262014d);animation:buddy-bob 3s ease-in-out infinite}
+@media(min-width:761px) and (max-width:990px){
+ .playing .theme-chess .stage{grid-template-columns:minmax(0,1.32fr) minmax(320px,1fr);gap:10px}
+ .playing .theme-chess .chess-friend{width:90px}
+ .playing .theme-chess .task h1{font-size:25px}
+ .playing .theme-chess .chess-match,.playing .theme-chess .chess-watch{font-size:15px;padding:0 8px}
+}
+@media(max-width:760px),(min-width:761px) and (max-aspect-ratio:9/10){
+ .playing .theme-chess{max-width:min(98vw,830px)}
+ .playing .theme-chess .stage{grid-template-columns:minmax(0,1fr) auto;gap:7px}
+ .playing .theme-chess .task .chess-friend{width:clamp(68px,21vw,112px)}
+ .playing .theme-chess .task h1{font-size:clamp(20px,6.1vw,29px)}
+ .playing .theme-chess .play-head{padding-inline:1px;gap:4px}
+ .playing .theme-chess .playmat .puzzle{padding-inline:3px}
+ .playing .theme-chess .playmat .puzzle .board.chess{--dim:min(100%,max(248px,calc(100dvh - var(--chess-controls,372px))))}
+ .playing .theme-chess .playmat{--chess-controls:445px}
+ .playing .theme-chess.magnified .playmat .puzzle{height:min(100cqw,max(260px,calc(100dvh - var(--chess-controls,372px))))}
+ .playing .theme-chess .chess-match{margin:1px auto 4px}
+ .playing .theme-chess .chess-book{margin-right:3px}
+ .playing .theme-chess .task{padding-block:3px}
+ .playing .theme-chess .coach .guide{min-height:54px}
+}
+@media(max-width:760px){
+ .playing .theme-chess .playmat{--chess-controls:378px}
+ .playing .theme-chess .task .chess-friend{width:clamp(64px,20vw,96px)}
+ .playing .theme-chess .task h1{font-size:clamp(20px,5.7vw,28px)}
+ .course-menu{padding:14px}
+ .course-menu .chapter-list button{font-size:16px;gap:6px}
+ .course-menu .choices{gap:7px}
+}
+@media(max-width:360px){
+ .course-menu .chapter-list button{font-size:15px}
+ .playing .theme-chess .level-btn{gap:5px;padding-inline:6px;font-size:16px}
+ .playing .theme-chess .meter{gap:2px}
+ .playing .theme-chess .task .chess-friend{width:62px}
+}
+

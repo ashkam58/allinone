@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17bbdc">
+<title>Maths Safari • Year 1</title>
+<link rel="canonical" href="https://learnfunlive.com/play/maths-safari/">
+<link rel="stylesheet" href="safari.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="red" cx=".32" cy=".22" r=".8"><stop stop-color="#ff916a"/><stop offset=".38" stop-color="#ff4838"/><stop offset=".79" stop-color="#e31a22"/><stop offset="1" stop-color="#a80925"/></radialGradient>
+<radialGradient id="lime" cx=".3" cy=".2" r=".83"><stop stop-color="#eaff79"/><stop offset=".58" stop-color="#8bd823"/><stop offset="1" stop-color="#3a9a0c"/></radialGradient>
+<linearGradient id="yellow" x2=".25" y2="1"><stop stop-color="#fffc97"/><stop offset=".45" stop-color="#ffdf28"/><stop offset="1" stop-color="#ff9c00"/></linearGradient>
+<symbol id="apple" viewBox="0 0 100 100">
+<ellipse cx="50" cy="91" rx="33" ry="5" fill="#444011" opacity=".15"/>
+<path d="M49 27C4 6 -4 58 23 86 Q33 96 47 91 Q51 89 56 91 C86 105 110 30 75 23 Q65 20 49 27" fill="var(--skin,url(#red))"/>
+<path d="M36 30 Q50 38 63 30" fill="none" stroke="#650518" opacity=".35" stroke-width="4" stroke-linecap="round"/>
+<path d="M50 31Q50 17 39 9" stroke="#733722" fill="none" stroke-width="6" stroke-linecap="round"/>
+<path d="M50 23Q53 1 81 4Q77 26 50 23" fill="#338613"/>
+<path d="M50 23Q53 1 81 4Q64 10 50 23" fill="#85cb19"/>
+<path d="M22 49Q22 38 33 35" stroke="#fff" opacity=".76" fill="none" stroke-width="7" stroke-linecap="round"/>
+<ellipse cx="22" cy="59" rx="3" ry="4" fill="white" opacity=".43"/>
+</symbol>
+<symbol id="star" viewBox="0 0 48 48"><path d="M21 5Q24 -1 27 5L33 16 45 18Q49 19 45 24L37 32 38 43Q38 48 33 45L24 40 13 45Q8 47 9 42L11 31 3 23Q-1 18 5 17L16 16Z" fill="url(#yellow)" stroke="#e6860a" stroke-width="2.5" stroke-linejoin="round"/><path d="M19 19 24 9" stroke="#fff" stroke-width="3" stroke-linecap="round"/></symbol>
+</defs></svg>
+<div class="scenery"></div>
+<header>
+<div class="brand" aria-label="Maths Safari"><span>Maths</span> <b>Safari</b></div>
+<nav>
+<button data-a="topics" id="topics"></button>
+<button data-a="progress" id="score" title="My stars"></button>
+<button data-a="audio" class="round" id="audio"></button>
+<button data-a="settings" class="round" id="prefs" aria-label="Settings and grown-ups"></button>
+</nav>
+</header>
+<main>
+<section id="card">
+<div class="bar"><button data-a="topics" id="label"></button><div id="track"></div><button class="round" id="listen" data-a="listen" aria-label="Read aloud" title="Read aloud"></button></div>
+<h1 tabindex="-1" id="question"></h1>
+<div id="field"></div>
+<div id="answers"></div>
+<div id="helper"></div>
+<div id="say" role="status" aria-live="polite"></div>
+</section>
+</main>
+<div id="spark" aria-hidden="true"></div>
+<dialog aria-labelledby="title"><div id="modal"></div></dialog>
+<script src="lessons.js"></script><script src="safari.js"></script>
+</body></html>

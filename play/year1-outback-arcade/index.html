@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pip's Outback Maths Arcade · Year 1 Maths Warm-up Games | LearnFun</title>
+<meta name="description" content="Five musical Year 1 maths warm-up games for Australian children: quick-look dots and ten-frames, make 10, repeating patterns, skip counting by 2s, 5s and 10s, and Australian coins. Interactive, voice-guided and built by LearnFun.">
+<meta name="theme-color" content="#ffd23f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LearnFun">
+<meta property="og:title" content="Pip's Outback Maths Arcade · Year 1 Maths Warm-up | LearnFun">
+<meta property="og:description" content="Look, build, hop and count: five musical maths games for Year 1 (Australian Curriculum v9 Number and Algebra).">
+<meta property="og:url" content="https://learnfunlive.com/play/year1-outback-arcade/">
+<meta property="og:image" content="https://learnfunlive.com/play/year1-outback-arcade/app1-gumnut-spill/img/og.jpg">
+<link rel="canonical" href="https://learnfunlive.com/play/year1-outback-arcade/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦘</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/arcade.css?v=3">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Pip's Outback Maths Arcade",
+  "description": "Interactive Year 1 maths warm-up games: subitising, number bonds to 10, repeating patterns, skip counting and Australian coins.",
+  "educationalLevel": "Year 1",
+  "learningResourceType": "Interactive game",
+  "inLanguage": "en-AU",
+  "teaches": ["Subitising", "Number bonds to 10", "Repeating patterns", "Skip counting by 2s, 5s and 10s", "Australian coins"],
+  "provider": {
+    "@type": "EducationalOrganization",
+    "name": "LearnFun",
+    "url": "https://learnfun.in",
+    "telephone": "+91 88396 94312"
+  }
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#stage">Skip to activity</a>
+
+<header class="topbar">
+  <button class="tb-btn" id="btnHome" type="button" aria-label="Game map" title="Game map">🗺️</button>
+  <div class="tb-title" id="tbTitle">Pip's Outback Arcade</div>
+  <div class="star-chip" id="starChip" aria-label="Stars collected">⭐ <span id="starCount">0</span></div>
+  <button class="tb-btn" id="btnMusic" type="button" aria-pressed="true" aria-label="Background music on or off" title="Music on/off">
+    <span class="eq" id="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  </button>
+  <button class="tb-btn" id="btnVoice" type="button" aria-pressed="true" aria-label="Coach voice on or off" title="Voice on/off">🗣️</button>
+  <button class="tb-btn" id="btnFocus" type="button" aria-pressed="false" aria-label="Focus mode" title="Focus mode: hide extras">🎯</button>
+  <button class="tb-btn" id="btnTeacher" type="button" aria-label="Teacher view (press and hold)" title="Teacher view: press and hold">🧑‍🏫<span class="hold-ring" aria-hidden="true"></span></button>
+  <div class="tb-progress" aria-hidden="true"><span id="tbProg"></span></div>
+</header>
+<button class="tb-btn focus-exit" id="btnFocusExit" type="button" aria-label="Exit focus mode" title="Exit focus mode">✖</button>
+
+<main id="stage" tabindex="-1">
+  <noscript><p style="font-size:22px;padding:24px">Please turn on JavaScript to play Pip's Outback Maths Arcade.</p></noscript>
+</main>
+
+<canvas id="confetti" aria-hidden="true"></canvas>
+<div id="live" class="sr-only" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/tone@14.7.77/build/Tone.js" defer></script>
+<script src="js/engine.js?v=3" defer></script>
+<script src="js/games.js?v=3" defer></script>
+<script src="js/app.js?v=4" defer></script>
+</body>
+</html>

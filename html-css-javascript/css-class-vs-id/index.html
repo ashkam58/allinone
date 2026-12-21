@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What is the difference between a class and an ID in CSS? | LearnFun</title>
+<meta name="description" content="A class can style many elements and starts with a dot in CSS. An ID names one element on the page and starts with a hash.">
+<link rel="canonical" href="https://learnfunlive.com/html-css-javascript/css-class-vs-id/">
+<meta name="theme-color" content="#FFD23F">
+<meta property="og:type" content="website"><meta property="og:site_name" content="LearnFun"><meta property="og:url" content="https://learnfunlive.com/html-css-javascript/css-class-vs-id/">
+<meta property="og:title" content="What is the difference between a class and an ID in CSS? | LearnFun"><meta property="og:description" content="A class can style many elements and starts with a dot in CSS. An ID names one element on the page and starts with a hash.">
+<meta property="og:image" content="https://learnfunlive.com/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="LearnFun: maths you can play, code you can run">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/bangers.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/baloo-2.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css?v=48178aac">
+<script defer src="/assets/site.js?v=8435451e"></script>
+<script defer src="/assets/apps.js?v=450658e4"></script>
+<script defer src="/assets/cards.js?v=1f3cc662"></script>
+<script defer src="/assets/app.js?v=70d7513a"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"EducationalOrganization","@id":"https://learnfun.in/#org","name":"LearnFun","url":"https://learnfun.in/","logo":"https://learnfunlive.com/assets/icon-512.png","contactPoint":{"@type":"ContactPoint","contactType":"customer support","telephone":"+918002416363","availableLanguage":["English","Hindi"]},"sameAs":["https://www.instagram.com/ashkam_ash_/","https://www.facebook.com/profile.php?id=100081118906115","https://www.linkedin.com/in/ashkam-anwar-0a5400211/"]},{"@type":"LearningResource","name":"What is the difference between a class and an ID in CSS?","description":"A class can style many elements and starts with a dot in CSS. An ID names one element on the page and starts with a hash.","url":"https://learnfunlive.com/html-css-javascript/css-class-vs-id/","learningResourceType":"Lesson","educationalLevel":"Beginner","typicalAgeRange":"9-18","teaches":["Style reusable groups of elements with .class selectors","Target one unique spotlight element with an #id selector","Stack multiple classes on one element (class=\"badge fire\")","Group selectors with commas and predict CSS specificity winners"],"inLanguage":"en","isAccessibleForFree":true,"provider":{"@id":"https://learnfun.in/#org"},"isPartOf":{"@type":"CreativeWork","name":"HTML, CSS and JavaScript for kids","url":"https://learnfunlive.com/html-css-javascript/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://learnfunlive.com/"},{"@type":"ListItem","position":2,"name":"Coding","item":"https://learnfunlive.com/coding/"},{"@type":"ListItem","position":3,"name":"HTML, CSS and JavaScript","item":"https://learnfunlive.com/html-css-javascript/"},{"@type":"ListItem","position":4,"name":"Classes & IDs","item":"https://learnfunlive.com/html-css-javascript/css-class-vs-id/"}]}]}</script>
+</head>
+<body class="listing" data-name="Classes &amp; IDs">
+<a class="skip" href="#main">Skip to the main content</a>
+<div id="library">
+<header class="bar"><div class="wrap">
+<a class="brand" href="/" aria-label="LearnFun home"><span class="brand-mark" aria-hidden="true"></span>LearnFun</a>
+<label class="search"><span class="sr">Search all apps</span><input id="q" type="search" placeholder="Search 157 apps" autocomplete="off"></label>
+
+<button id="pick" class="btn" type="button" aria-pressed="false">Make a list</button>
+<a class="btn ink cta" href="https://wa.me/918002416363?text=Hi%20LearnFun!%20I%20would%20like%20to%20book%20a%20free%20demo%20class." target="_blank" rel="noopener">Book a free demo</a>
+</div></header>
+<main id="main" tabindex="-1">
+<section id="found" class="found wrap" hidden><div class="head"><h1 id="heading" aria-live="polite"></h1><button id="shareFound" class="btn" type="button">Copy this page's link</button></div><div id="foundApps"></div></section>
+<div id="page">
+<div class="lead purple"><div class="wrap"><p class="trail"><a href="/">Home</a> / <a href="/coding/">Coding</a> / <a href="/html-css-javascript/">HTML, CSS and JavaScript</a></p><h1>What is the difference between a class and an ID in CSS?</h1><p class="intro">A class can style many elements and starts with a dot in CSS. An ID names one element on the page and starts with a hash.</p><p class="facts"><span>Lesson 12 of 44: Classes &amp; IDs</span><span>Ages 9 and up</span><span>Free</span></p><div class="actions"><a class="btn big ink" href="/play/codequest-kids/#/lesson/12">Try it in the editor</a></div></div></div>
+<article class="wrap course guide lesson">
+<section><h2>What you will learn</h2><ul class="ticks"><li>Style reusable groups of elements with .class selectors</li><li>Target one unique spotlight element with an #id selector</li><li>Stack multiple classes on one element (class=&quot;badge fire&quot;)</li><li>Group selectors with commas and predict CSS specificity winners</li></ul></section>
+<section><h2>Reusable classes start with a dot (.)</h2><p>Add <code>class=&quot;vip&quot;</code> to as many HTML tags as you want—no dot inside HTML! In CSS, put a <b>dot</b> in front: <code>.vip { ... }</code>. Every element wearing that class gets the style.</p><div class="pair"><div><figure class="code"><figcaption>CSS</figcaption><pre tabindex="0"><code>.vip {
+  background-color: gold;
+  color: midnightblue;
+}</code></pre></figure><figure class="code"><figcaption>HTML</figcaption><pre tabindex="0"><code>&lt;p class=&quot;vip&quot;&gt;Captain Pixel&lt;/p&gt;
+&lt;p&gt;Regular Visitor&lt;/p&gt;
+&lt;p class=&quot;vip&quot;&gt;Commander Star&lt;/p&gt;</code></pre></figure></div><figure class="code result"><figcaption>What you see</figcaption><iframe title="What this example looks like" loading="lazy" sandbox srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;&gt;&lt;style&gt;body{font-family:system-ui,sans-serif}&lt;/style&gt;&lt;style&gt;.vip {
+  background-color: gold;
+  color: midnightblue;
+}&lt;/style&gt;&lt;p class=&quot;vip&quot;&gt;Captain Pixel&lt;/p&gt;
+&lt;p&gt;Regular Visitor&lt;/p&gt;
+&lt;p class=&quot;vip&quot;&gt;Commander Star&lt;/p&gt;"></iframe></figure></div><p><b>Watch out:</b> If you forget the dot and write <code>vip { ... }</code>, CSS searches for a fake <code>&lt;vip&gt;</code> HTML tag!</p></section>
+<section><h2>Unique IDs start with a hash (#)</h2><p>An <code>id</code> belongs to <b>only ONE</b> special element on the entire page, like a one-of-a-kind jersey number. Write <code>id=&quot;champion&quot;</code> in HTML and <code>#champion { ... }</code> in CSS.</p><div class="pair"><div><figure class="code"><figcaption>CSS</figcaption><pre tabindex="0"><code>.fighter {
+  background-color: lightsteelblue;
+  color: midnightblue;
+}
+#champion {
+  background-color: rebeccapurple;
+  color: white;
+}</code></pre></figure><figure class="code"><figcaption>HTML</figcaption><pre tabindex="0"><code>&lt;h2 id=&quot;champion&quot; class=&quot;fighter&quot;&gt;Mecha-Cat&lt;/h2&gt;
+&lt;p class=&quot;fighter&quot;&gt;Rookie Bot&lt;/p&gt;</code></pre></figure></div><figure class="code result"><figcaption>What you see</figcaption><iframe title="What this example looks like" loading="lazy" sandbox srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;&gt;&lt;style&gt;body{font-family:system-ui,sans-serif}&lt;/style&gt;&lt;style&gt;.fighter {
+  background-color: lightsteelblue;
+  color: midnightblue;
+}
+#champion {
+  background-color: rebeccapurple;
+  color: white;
+}&lt;/style&gt;&lt;h2 id=&quot;champion&quot; class=&quot;fighter&quot;&gt;Mecha-Cat&lt;/h2&gt;
+&lt;p class=&quot;fighter&quot;&gt;Rookie Bot&lt;/p&gt;"></iframe></figure></div><p><b>Watch out:</b> Never reuse the exact same <code>id</code> on two different elements—use a <code>.class</code> whenever more than one element needs it!</p><p><b>Go deeper:</b> Notice how <code>#champion</code> beat <code>.fighter</code> even though the <code>&lt;h2&gt;</code> had both! CSS calls this <b>specificity</b>: <code>#id</code> beats <code>.class</code>, and <code>.class</code> beats plain tag names.</p></section>
+<section><h2>Stacking multiple classes</h2><p>One HTML element can wear <b>two or more classes</b> separated by a space: <code>class=&quot;badge fire&quot;</code>. Put shared styles on <code>.badge</code> and team colors on <code>.fire</code>, <code>.ice</code>, and <code>.leaf</code>!</p><div class="pair"><div><figure class="code"><figcaption>CSS</figcaption><pre tabindex="0"><code>.badge {
+  color: white;
+}
+.fire {
+  background-color: orangered;
+}
+.ice {
+  background-color: dodgerblue;
+}
+.leaf {
+  background-color: seagreen;
+}</code></pre></figure><figure class="code"><figcaption>HTML</figcaption><pre tabindex="0"><code>&lt;p class=&quot;badge fire&quot;&gt;Team Blaze&lt;/p&gt;
+&lt;p class=&quot;badge ice&quot;&gt;Team Frost&lt;/p&gt;
+&lt;p class=&quot;badge leaf&quot;&gt;Team Nature&lt;/p&gt;</code></pre></figure></div><figure class="code result"><figcaption>What you see</figcaption><iframe title="What this example looks like" loading="lazy" sandbox srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;&gt;&lt;style&gt;body{font-family:system-ui,sans-serif}&lt;/style&gt;&lt;style&gt;.badge {
+  color: white;
+}
+.fire {
+  background-color: orangered;
+}
+.ice {
+  background-color: dodgerblue;
+}
+.leaf {
+  background-color: seagreen;
+}&lt;/style&gt;&lt;p class=&quot;badge fire&quot;&gt;Team Blaze&lt;/p&gt;
+&lt;p class=&quot;badge ice&quot;&gt;Team Frost&lt;/p&gt;
+&lt;p class=&quot;badge leaf&quot;&gt;Team Nature&lt;/p&gt;"></iframe></figure></div><p><b>Watch out:</b> Never put commas inside <code>class=&quot;...&quot;</code> in HTML! Use spaces in HTML (<code>class=&quot;badge leaf&quot;</code>), commas only in CSS.</p></section>
+<section><h2>Grouping selectors with commas</h2><p>When two or three selectors want the exact same declarations, separate them with a <b>comma</b> in CSS: <code>h1, h2, .subtitle { color: indigo; }</code>. Less duplicate code, fewer bugs!</p><div class="pair"><div><figure class="code"><figcaption>CSS</figcaption><pre tabindex="0"><code>h1, h2 {
+  color: indigo;
+  background-color: lavender;
+}</code></pre></figure><figure class="code"><figcaption>HTML</figcaption><pre tabindex="0"><code>&lt;h1&gt;Galaxy Arena&lt;/h1&gt;
+&lt;h2&gt;Round One&lt;/h2&gt;
+&lt;p class=&quot;announcer&quot;&gt;Choose your robot!&lt;/p&gt;</code></pre></figure></div><figure class="code result"><figcaption>What you see</figcaption><iframe title="What this example looks like" loading="lazy" sandbox srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;&gt;&lt;style&gt;body{font-family:system-ui,sans-serif}&lt;/style&gt;&lt;style&gt;h1, h2 {
+  color: indigo;
+  background-color: lavender;
+}&lt;/style&gt;&lt;h1&gt;Galaxy Arena&lt;/h1&gt;
+&lt;h2&gt;Round One&lt;/h2&gt;
+&lt;p class=&quot;announcer&quot;&gt;Choose your robot!&lt;/p&gt;"></iframe></figure></div><p><b>Watch out:</b> If one selector in a comma group has a syntax typo, double-check every item around the comma!</p><p><b>Go deeper:</b> Without a comma, <code>div p</code> means &quot;a <code>&lt;p&gt;</code> <b>inside</b> a <code>&lt;div&gt;</code>&quot; (descendant selector). With a comma, <code>div, p</code> means &quot;every <code>&lt;div&gt;</code> <b>and</b> every <code>&lt;p&gt;</code>&quot;!</p></section>
+<section><h2>Quick reference</h2><div class="scroll"><table class="facts-table ref"><thead><tr><th scope="col">Code</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>.vip { background-color: gold; }</code></td><td>Class selector (dot) styles reusable groups</td></tr><tr><td><code>#boss { background-color: crimson; }</code></td><td>ID selector (hash) styles ONE unique element</td></tr><tr><td><code>&lt;p class=&quot;badge fire&quot;&gt;</code></td><td>Multiple classes separated by a space in HTML</td></tr><tr><td><code>h1, h2 { color: indigo; }</code></td><td>Comma grouping shares one CSS rule</td></tr><tr><td><code>.badge.fire { ... }</code></td><td>Matches elements wearing BOTH classes</td></tr><tr><td><code>#id &gt; .class &gt; tag</code></td><td>Specificity: ID beats class, class beats tag</td></tr></tbody></table></div></section>
+<section><h2>Check yourself</h2><div class="ask"><p>Which CSS selector targets <code>&lt;div class=&quot;shield&quot;&gt;</code>?</p><ul><li><code>#shield</code></li><li><code>.shield</code></li><li><code>shield</code></li><li><code>@shield</code></li></ul><details><summary>Show the answer</summary><p><code>.shield</code></p><p>Class selectors always start with a dot (<code>.shield</code>) in CSS.</p></details></div><div class="ask"><p>🐛 Spot the bug: Why do NEITHER <code>.card</code> nor <code>.shiny</code> apply to this HTML element?</p><figure class="code"><figcaption>Code</figcaption><pre tabindex="0"><code>&lt;div class=&quot;card, shiny&quot;&gt;Holo Robot&lt;/div&gt;</code></pre></figure><ul><li><code>&lt;div&gt; tags cannot use classes</code></li><li><code>The comma inside class=&quot;card, shiny&quot; corrupts the first class name—use a space instead</code></li><li><code>Class names must be capitalized</code></li><li><code>HTML only allows one class per element</code></li></ul><details><summary>Show the answer</summary><p><code>The comma inside class=&quot;card, shiny&quot; corrupts the first class name—use a space instead</code></p><p>HTML separates multiple classes with spaces (<code>class=&quot;card shiny&quot;</code>), never commas!</p></details></div></section>
+<section><h2>Build something with it</h2><h3>Galaxy League Team Roster &amp; Trophy Board</h3><p class="kind">Step by step</p><p>Assemble the official Galaxy League Roster featuring 4 elemental squads, multi-class rank tags, comma-grouped headings, and a high-specificity <code>#defending-champ</code> spotlight banner!</p><h3>Custom Squad Badges or Rarity Collection</h3><p class="kind">On your own</p><p>Create your own collection page—like trading card rarities, potion tiers, or esports clubs—using at least <b>1</b> <code>#id</code> spotlight element, <b>3+</b> elements sharing a base <code>.class</code> with variant classes for different colors, and at least <b>1</b> comma-grouped CSS rule!</p><p class="actions"><a class="btn big ink" href="/play/codequest-kids/#/lesson/12">Open this lesson in the editor</a></p><p class="note">The editor is free, with no email or password. It checks your code and saves your work in your browser.</p></section>
+<aside class="nudge"><p><b>Want a teacher beside you?</b> Web development classes are live, for ages 12 and up, from <span class="money" data-inr="367">₹367</span> a class.</p><a class="btn ink" href="/classes/web-development/">See the weekly plan</a></aside>
+<nav class="near" aria-label="Other lessons"><a href="/html-css-javascript/what-is-css/" rel="prev"><small>Previous lesson</small>What is CSS and how do I add colour?</a><a href="/html-css-javascript/css-fonts/" rel="next"><small>Next lesson</small>How do I change the font in CSS?</a><a href="/html-css-javascript/"><small>The whole course</small>All 44 lessons</a></nav></article>
+<section class="book" id="book" aria-labelledby="book-title">
+<div class="wrap">
+<h2 id="book-title">Try a class free</h2>
+<form id="bookForm" class="madlib" action="https://wa.me/918002416363" target="_blank">
+<p>My child is in <label><span class="sr">Grade</span><select id="bGrade"><option value="KG">KG</option><option value="Grade 1">Grade 1</option><option value="Grade 2">Grade 2</option><option value="Grade 3">Grade 3</option><option value="Grade 4">Grade 4</option><option value="Grade 5" selected>Grade 5</option><option value="Grade 6">Grade 6</option><option value="Grade 7">Grade 7</option><option value="Grade 8">Grade 8</option><option value="Grade 9">Grade 9</option><option value="Grade 10">Grade 10</option><option value="Grade 11">Grade 11</option><option value="Grade 12">Grade 12</option></select></label>
+and wants to learn <label><span class="sr">Subject</span><select id="bSubject"><option value="Web development" selected>Web development</option><option value="Maths">Maths</option><option value="Coding">Coding</option><option value="Olympiad maths">Olympiad maths</option><option value="AI">AI</option><option value="Rubik&#39;s Cube">Rubik&#39;s Cube</option><option value="Chess">Chess</option><option value="something else">something else</option></select></label>.
+We live in <label><span class="sr">Country</span><select id="bCountry"><option value="India" selected>India</option><option value="the UAE">the UAE</option><option value="the US">the US</option><option value="the UK">the UK</option><option value="Canada">Canada</option><option value="Australia">Australia</option><option value="Singapore">Singapore</option><option value="Saudi Arabia">Saudi Arabia</option><option value="another country">another country</option></select></label>.</p>
+<div class="actions"><button class="btn big ink" type="submit">Send on WhatsApp</button><a class="btn big" href="tel:+918839694312">Call +91 88396 94312</a></div>
+<p class="note">This opens WhatsApp with your message ready to send. We reply with a time, the format and the fee before anything is booked.</p>
+</form>
+</div></section>
+</div>
+</main>
+<footer class="foot"><div class="wrap">
+<div class="foot-top"><p class="foot-name">LearnFun</p>
+<address><a href="https://wa.me/918002416363" target="_blank" rel="noopener">WhatsApp +91 80024 16363</a><a href="tel:+918839694312">Call +91 88396 94312</a><a href="https://learnfun.in">learnfun.in</a><a href="https://www.instagram.com/ashkam_ash_/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=100081118906115" target="_blank" rel="noopener">Facebook</a><a href="https://www.linkedin.com/in/ashkam-anwar-0a5400211/" target="_blank" rel="noopener">LinkedIn</a></address></div>
+<nav aria-label="All pages"><h2>Free apps</h2><ul><li><a href="/grade-1/">Grade 1</a></li><li><a href="/grade-2/">Grade 2</a></li><li><a href="/grade-3/">Grade 3</a></li><li><a href="/grade-4/">Grade 4</a></li><li><a href="/grade-5/">Grade 5</a></li><li><a href="/grade-6/">Grade 6</a></li><li><a href="/grade-7/">Grade 7</a></li><li><a href="/grade-8/">Grade 8</a></li><li><a href="/grade-9/">Grade 9</a></li><li><a href="/grade-10/">Grade 10</a></li><li><a href="/grade-11/">Grade 11</a></li><li><a href="/grade-12/">Grade 12</a></li><li><a href="/year-1-maths-games/">Year 1 maths games</a></li><li><a href="/python-lists-tuples-dictionaries/">Python lists, tuples and dictionaries</a></li><li><a href="/maths/">Maths</a></li><li><a href="/coding/">Coding</a></li><li><a href="/logic/">Logic</a></li><li><a href="/science/">Science</a></li><li><a href="/chess/">Chess</a></li><li><a href="/typing/">Typing</a></li><li><a href="/maths-warm-ups/">Warm-ups and mixed practice</a></li><li><a href="/number-sense/">Number sense</a></li><li><a href="/abacus/">Abacus</a></li><li><a href="/addition-subtraction/">Adding, subtracting and measuring</a></li><li><a href="/multiplication-division/">Multiplying and dividing</a></li><li><a href="/factors-primes/">Factors and primes</a></li><li><a href="/fractions/">Fractions</a></li><li><a href="/patterns/">Patterns</a></li><li><a href="/algebra/">Algebra</a></li><li><a href="/geometry/">Geometry</a></li><li><a href="/coordinates/">Coordinates</a></li><li><a href="/statistics/">Data and statistics</a></li><li><a href="/learn-coding/">First steps in coding</a></li><li><a href="/python/">Python</a></li><li><a href="/html-css-javascript/">Web development</a></li><li><a href="/computer-science/">Computer science and algorithms</a></li></ul>
+<h2>Help for parents</h2><ul><li><a href="/maths-check/">Free maths check</a></li><li><a href="/parents/online-maths-class-fees/">Class fees</a></li><li><a href="/parents/scratch-or-python/">Scratch or Python</a></li><li><a href="/parents/one-to-one-or-small-group/">One to one or group</a></li><li><a href="/parents/maths-gaps/">Finding maths gaps</a></li><li><a href="/parents/learn-times-tables/">Times tables</a></li><li><a href="/parents/coding-age/">Best age for coding</a></li><li><a href="/parents/math-kangaroo-preparation/">Math Kangaroo</a></li><li><a href="/parents/choose-online-tutor/">Choosing a tutor</a></li></ul>
+<h2>Live classes</h2><ul><li><a href="/classes/">All classes and fees</a></li><li><a href="/classes/online-maths-classes/">Online maths classes</a></li><li><a href="/classes/coding-for-kids/">Coding classes for kids</a></li><li><a href="/classes/class-1-2-maths/">Class 1 and 2 maths</a></li><li><a href="/classes/class-3-maths/">Class 3 maths</a></li><li><a href="/classes/class-4-maths/">Class 4 maths</a></li><li><a href="/classes/class-5-maths/">Class 5 maths</a></li><li><a href="/classes/class-6-maths/">Class 6 maths</a></li><li><a href="/classes/class-7-maths/">Class 7 maths</a></li><li><a href="/classes/class-8-maths/">Class 8 maths</a></li><li><a href="/classes/class-9-maths/">Class 9 maths</a></li><li><a href="/classes/class-10-maths/">Class 10 maths</a></li><li><a href="/classes/class-12-maths/">CBSE Class 12 maths</a></li><li><a href="/classes/scratch-coding/">Scratch coding</a></li><li><a href="/classes/python/">Python</a></li><li><a href="/classes/web-development/">Web development</a></li><li><a href="/classes/game-development/">Game development</a></li><li><a href="/classes/ai-for-kids/">AI and machine learning</a></li><li><a href="/classes/math-kangaroo/">Math Kangaroo</a></li><li><a href="/classes/maths-olympiad/">Maths Olympiad (SOF IMO)</a></li><li><a href="/classes/rubiks-cube/">Rubik&#39;s Cube</a></li><li><a href="/classes/chess/">Chess</a></li><li><a href="/classes/abacus-vedic-maths/">Abacus and Vedic maths</a></li></ul></nav>
+</div></footer>
+<section id="tray" class="tray" aria-label="Your list" hidden>
+<strong id="count" aria-live="polite"></strong>
+<label class="tray-name"><span class="sr">List name</span><input id="listName" type="text" maxlength="60" placeholder="List name, like Friday homework"></label>
+<div class="tray-actions"><button id="listCopy" class="btn ink" type="button">Copy link</button><button id="listWa" class="btn" type="button">WhatsApp</button><button id="listOpen" class="btn" type="button">Preview</button><button id="listClear" class="btn plain" type="button">Clear</button></div>
+</section>
+<a id="float" class="btn ink float" href="https://wa.me/918002416363?text=Hi%20LearnFun!%20I%20would%20like%20to%20book%20a%20free%20demo%20class." target="_blank" rel="noopener">Book a free demo</a>
+</div>
+<section id="player" class="player" aria-label="App" hidden>
+<div class="player-bar"><button id="back" class="btn" type="button" aria-label="Close this app">← <span id="backText">Back</span></button><p id="playerTitle"></p>
+<div class="player-actions"><button id="prev" class="btn" type="button" aria-label="Previous app">‹</button><button id="next" class="btn" type="button" aria-label="Next app">›</button><button id="playerShare" class="btn wide" type="button">Copy link</button><a id="full" class="btn" target="_blank" rel="noopener">Full page</a></div></div>
+<div id="stage" class="stage"></div></section>
+<div id="toast" class="toast" role="status"></div>
+</body>
+</html>

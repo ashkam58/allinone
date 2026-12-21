@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How do I make a button work in JavaScript? | LearnFun</title>
+<meta name="description" content="Find the button with querySelector(), then use addEventListener(&quot;click&quot;, ...) to say what should happen on each click.">
+<link rel="canonical" href="https://learnfunlive.com/html-css-javascript/javascript-button-click/">
+<meta name="theme-color" content="#FFD23F">
+<meta property="og:type" content="website"><meta property="og:site_name" content="LearnFun"><meta property="og:url" content="https://learnfunlive.com/html-css-javascript/javascript-button-click/">
+<meta property="og:title" content="How do I make a button work in JavaScript? | LearnFun"><meta property="og:description" content="Find the button with querySelector(), then use addEventListener(&quot;click&quot;, ...) to say what should happen on each click.">
+<meta property="og:image" content="https://learnfunlive.com/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="LearnFun: maths you can play, code you can run">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/bangers.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/baloo-2.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css?v=48178aac">
+<script defer src="/assets/site.js?v=8435451e"></script>
+<script defer src="/assets/apps.js?v=450658e4"></script>
+<script defer src="/assets/cards.js?v=1f3cc662"></script>
+<script defer src="/assets/app.js?v=70d7513a"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"EducationalOrganization","@id":"https://learnfun.in/#org","name":"LearnFun","url":"https://learnfun.in/","logo":"https://learnfunlive.com/assets/icon-512.png","contactPoint":{"@type":"ContactPoint","contactType":"customer support","telephone":"+918002416363","availableLanguage":["English","Hindi"]},"sameAs":["https://www.instagram.com/ashkam_ash_/","https://www.facebook.com/profile.php?id=100081118906115","https://www.linkedin.com/in/ashkam-anwar-0a5400211/"]},{"@type":"LearningResource","name":"How do I make a button work in JavaScript?","description":"Find the button with querySelector(), then use addEventListener(\"click\", ...) to say what should happen on each click.","url":"https://learnfunlive.com/html-css-javascript/javascript-button-click/","learningResourceType":"Lesson","educationalLevel":"Beginner","typicalAgeRange":"9-18","teaches":["Attach click listeners to buttons with addEventListener(\"click\", ...)","Mirror and measure live typing using the \"input\" event and .value","Update JavaScript state variables and redraw DOM elements on each event","Handle groups of buttons with a single listener using event.target"],"inLanguage":"en","isAccessibleForFree":true,"provider":{"@id":"https://learnfun.in/#org"},"isPartOf":{"@type":"CreativeWork","name":"HTML, CSS and JavaScript for kids","url":"https://learnfunlive.com/html-css-javascript/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://learnfunlive.com/"},{"@type":"ListItem","position":2,"name":"Coding","item":"https://learnfunlive.com/coding/"},{"@type":"ListItem","position":3,"name":"HTML, CSS and JavaScript","item":"https://learnfunlive.com/html-css-javascript/"},{"@type":"ListItem","position":4,"name":"Events","item":"https://learnfunlive.com/html-css-javascript/javascript-button-click/"}]}]}</script>
+</head>
+<body class="listing" data-name="Events">
+<a class="skip" href="#main">Skip to the main content</a>
+<div id="library">
+<header class="bar"><div class="wrap">
+<a class="brand" href="/" aria-label="LearnFun home"><span class="brand-mark" aria-hidden="true"></span>LearnFun</a>
+<label class="search"><span class="sr">Search all apps</span><input id="q" type="search" placeholder="Search 157 apps" autocomplete="off"></label>
+
+<button id="pick" class="btn" type="button" aria-pressed="false">Make a list</button>
+<a class="btn ink cta" href="https://wa.me/918002416363?text=Hi%20LearnFun!%20I%20would%20like%20to%20book%20a%20free%20demo%20class." target="_blank" rel="noopener">Book a free demo</a>
+</div></header>
+<main id="main" tabindex="-1">
+<section id="found" class="found wrap" hidden><div class="head"><h1 id="heading" aria-live="polite"></h1><button id="shareFound" class="btn" type="button">Copy this page's link</button></div><div id="foundApps"></div></section>
+<div id="page">
+<div class="lead purple"><div class="wrap"><p class="trail"><a href="/">Home</a> / <a href="/coding/">Coding</a> / <a href="/html-css-javascript/">HTML, CSS and JavaScript</a></p><h1>How do I make a button work in JavaScript?</h1><p class="intro">Find the button with querySelector(), then use addEventListener(&quot;click&quot;, ...) to say what should happen on each click.</p><p class="facts"><span>Lesson 36 of 44: Events</span><span>Ages 9 and up</span><span>Free</span></p><div class="actions"><a class="btn big ink" href="/play/codequest-kids/#/lesson/36">Try it in the editor</a></div></div></div>
+<article class="wrap course guide lesson">
+<section><h2>What you will learn</h2><ul class="ticks"><li>Attach click listeners to buttons with <code>addEventListener(&quot;click&quot;, ...)</code></li><li>Mirror and measure live typing using the <code>&quot;input&quot;</code> event and <code>.value</code></li><li>Update JavaScript state variables and redraw DOM elements on each event</li><li>Handle groups of buttons with a single listener using <code>event.target</code></li></ul></section>
+<section><h2>Listening for &quot;click&quot; events</h2><p><code>element.addEventListener(&quot;click&quot;, () =&gt; { ... })</code> tells the browser: <b>wait</b> for a click on this element, then run the function inside! Store numbers like <code>let boops = 0;</code> outside the listener so every click builds on the last.</p><figure class="code"><figcaption>JavaScript</figcaption><pre tabindex="0"><code>const boopBtn = document.querySelector(&quot;#boopBtn&quot;);
+const msg = document.querySelector(&quot;#msg&quot;);
+const boopCount = document.querySelector(&quot;#boopCount&quot;);
+let boops = 0;
+
+boopBtn.addEventListener(&quot;click&quot;, () =&gt; {
+  boops++;
+  boopCount.textContent = boops;
+  msg.textContent = &quot;Beep boop! That tickles! ✨&quot;;
+});</code></pre></figure><details class="rest"><summary>The HTML and CSS for this example</summary><figure class="code"><figcaption>HTML</figcaption><pre tabindex="0"><code>&lt;div class=&quot;panel&quot;&gt;
+  &lt;img src=&quot;/assets/robot.svg&quot; alt=&quot;Pixel&quot; width=&quot;46&quot; /&gt;
+  &lt;button id=&quot;boopBtn&quot;&gt;Boop Pixel 🤖&lt;/button&gt;
+  &lt;p id=&quot;msg&quot;&gt;Waiting for a boop...&lt;/p&gt;
+  &lt;p&gt;Boops: &lt;strong id=&quot;boopCount&quot;&gt;0&lt;/strong&gt;&lt;/p&gt;
+&lt;/div&gt;</code></pre></figure><figure class="code"><figcaption>CSS</figcaption><pre tabindex="0"><code>body { font-family: sans-serif; background: #e0faf3; padding: 18px; margin: 0; }
+.panel { background: #fff; padding: 16px; border-radius: 14px; border: 2px solid #00b894; }
+button { padding: 10px 16px; border-radius: 10px; border: none; background: #00b894; color: #fff; font-weight: bold; cursor: pointer; }</code></pre></figure></details><p><b>Watch out:</b> When passing a named function, write <code>addEventListener(&quot;click&quot;, handleBoop)</code> <b>without</b> <code>()</code>. Writing <code>handleBoop()</code> calls it immediately on load instead of waiting for clicks!</p></section>
+<section><h2>Toggle switches &amp; Reset buttons</h2><p>Pairing <code>&quot;click&quot;</code> with <code>.classList.toggle(&quot;lit&quot;)</code> turns any button into an on/off light switch! You can wire multiple buttons to the same UI—like one button to toggle and a second button to reset cleanly.</p><figure class="code"><figcaption>JavaScript</figcaption><pre tabindex="0"><code>const lamp = document.querySelector(&quot;#lamp&quot;);
+const status = document.querySelector(&quot;#status&quot;);
+
+document.querySelector(&quot;#toggleBtn&quot;).addEventListener(&quot;click&quot;, () =&gt; {
+  lamp.classList.toggle(&quot;lit&quot;);
+});
+
+document.querySelector(&quot;#offBtn&quot;).addEventListener(&quot;click&quot;, () =&gt; {
+  lamp.classList.remove(&quot;lit&quot;);
+  status.textContent = &quot;Lamp off&quot;;
+});</code></pre></figure><details class="rest"><summary>The HTML and CSS for this example</summary><figure class="code"><figcaption>HTML</figcaption><pre tabindex="0"><code>&lt;div id=&quot;lamp&quot; class=&quot;lamp&quot;&gt;
+  &lt;p id=&quot;status&quot;&gt;Lamp ready&lt;/p&gt;
+  &lt;button id=&quot;toggleBtn&quot;&gt;Flip Switch 💡&lt;/button&gt;
+  &lt;button id=&quot;offBtn&quot;&gt;Force Off&lt;/button&gt;
+&lt;/div&gt;</code></pre></figure><figure class="code"><figcaption>CSS</figcaption><pre tabindex="0"><code>body { font-family: sans-serif; background: #1e293b; padding: 18px; margin: 0; }
+.lamp { padding: 18px; border-radius: 16px; background: #334155; color: #f8fafc; border: 3px solid #64748b; }
+.lit { background: #fef08a; color: #1e293b; border-color: #eab308; }
+button { padding: 8px 14px; border-radius: 8px; border: none; margin-right: 6px; cursor: pointer; font-weight: bold; }</code></pre></figure></details><p><b>Watch out:</b> The event name is <code>&quot;click&quot;</code>, NOT <code>&quot;onclick&quot;</code>! Passing <code>&quot;onclick&quot;</code> to <code>addEventListener</code> registers a listener that never fires.</p></section>
+<section><h2>Live typing with the &quot;input&quot; event</h2><p>The <code>&quot;input&quot;</code> event fires on <b>every single keystroke</b> inside an <code>&lt;input&gt;</code> or <code>&lt;textarea&gt;</code>. Read what the user typed using <code>inputEl.value</code> (not <code>textContent</code>!) to build instant live previews and character counters.</p><figure class="code"><figcaption>JavaScript</figcaption><pre tabindex="0"><code>const heroInput = document.querySelector(&quot;#heroInput&quot;);
+const previewName = document.querySelector(&quot;#previewName&quot;);
+const charCount = document.querySelector(&quot;#charCount&quot;);
+
+heroInput.addEventListener(&quot;input&quot;, (event) =&gt; {
+  const typed = event.target.value;
+  previewName.textContent = `Hello, ${typed || &quot;Explorer&quot;}!`;
+  charCount.textContent = typed.length;
+});</code></pre></figure><details class="rest"><summary>The HTML and CSS for this example</summary><figure class="code"><figcaption>HTML</figcaption><pre tabindex="0"><code>&lt;div class=&quot;panel&quot;&gt;
+  &lt;input id=&quot;heroInput&quot; placeholder=&quot;Type your explorer name...&quot; /&gt;
+  &lt;h2 id=&quot;previewName&quot;&gt;Hello, Explorer!&lt;/h2&gt;
+  &lt;p&gt;Characters: &lt;span id=&quot;charCount&quot;&gt;0&lt;/span&gt;&lt;/p&gt;
+&lt;/div&gt;</code></pre></figure><figure class="code"><figcaption>CSS</figcaption><pre tabindex="0"><code>body { font-family: sans-serif; background: #f0fdf9; padding: 18px; margin: 0; }
+.panel { background: #fff; padding: 16px; border-radius: 14px; border: 2px solid #0d9488; }
+input { padding: 8px 12px; border: 2px solid #0d9488; border-radius: 8px; width: 220px; }</code></pre></figure></details><p><b>Watch out:</b> Form <code>&lt;input&gt;</code> elements store user text in <code>.value</code>, NOT <code>.textContent</code>! Reading <code>heroInput.textContent</code> always returns an empty string <code>&quot;&quot;</code>.</p></section>
+<section><h2>One listener for many: event.target</h2><p>The browser hands an <code>event</code> object into your callback. <code>event.target</code> is the exact element clicked! Put custom <code>data-*</code> attributes on buttons (like <code>data-points=&quot;10&quot;</code>) and read <code>event.target.dataset.points</code> from one parent listener.</p><figure class="code"><figcaption>JavaScript</figcaption><pre tabindex="0"><code>let score = 0;
+const scoreOut = document.querySelector(&quot;#scoreOut&quot;);
+document.querySelector(&quot;#snackRow&quot;).addEventListener(&quot;click&quot;, (event) =&gt; {
+  const pts = event.target.dataset.points;
+  if (pts) {
+    score += Number(pts);
+    scoreOut.textContent = score;
+  }
+});</code></pre></figure><details class="rest"><summary>The HTML and CSS for this example</summary><figure class="code"><figcaption>HTML</figcaption><pre tabindex="0"><code>&lt;div class=&quot;panel&quot;&gt;
+  &lt;div id=&quot;snackRow&quot;&gt;
+    &lt;button class=&quot;snack&quot; data-points=&quot;5&quot;&gt;🍌 +5&lt;/button&gt;
+    &lt;button class=&quot;snack&quot; data-points=&quot;15&quot;&gt;🍕 +15&lt;/button&gt;
+    &lt;button class=&quot;snack&quot; data-points=&quot;30&quot;&gt;🌟 +30&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;p&gt;Energy Score: &lt;strong id=&quot;scoreOut&quot;&gt;0&lt;/strong&gt;&lt;/p&gt;
+&lt;/div&gt;</code></pre></figure><figure class="code"><figcaption>CSS</figcaption><pre tabindex="0"><code>body { font-family: sans-serif; background: #fef3c7; padding: 18px; margin: 0; }
+.panel { background: #fff; padding: 16px; border-radius: 14px; border: 2px solid #d97706; }
+.snack { font-size: 16px; padding: 8px 12px; margin-right: 6px; border-radius: 10px; border: 2px solid #f59e0b; background: #fffbeb; cursor: pointer; }</code></pre></figure></details><p><b>Watch out:</b> <code>dataset</code> values are always <b>strings</b> (<code>&quot;15&quot;</code>), so wrap <code>Number(pts)</code> before adding—otherwise <code>0 + &quot;15&quot;</code> turns into the string <code>&quot;015&quot;</code>!</p><p><b>Go deeper:</b> Attaching one listener to <code>#snackRow</code> instead of 3 separate listeners is called <b>event delegation</b>—even buttons added later automatically work!</p></section>
+<section><h2>Quick reference</h2><div class="scroll"><table class="facts-table ref"><thead><tr><th scope="col">Code</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>btn.addEventListener(&quot;click&quot;, () =&gt; { ... });</code></td><td>Run code on button click</td></tr><tr><td><code>box.addEventListener(&quot;input&quot;, (e) =&gt; { ... });</code></td><td>Run code on every keystroke</td></tr><tr><td><code>inputEl.value</code></td><td>Current text inside an &lt;input&gt;</td></tr><tr><td><code>event.target</code></td><td>Exact element that fired the event</td></tr><tr><td><code>event.target.dataset.color</code></td><td>Read data-color=&quot;...&quot; attribute</td></tr><tr><td><code>card.classList.toggle(&quot;glow&quot;);</code></td><td>Flip a CSS class on/off</td></tr></tbody></table></div></section>
+<section><h2>Check yourself</h2><div class="ask"><p>Which event fires immediately every time a user types or deletes a character in an <code>&lt;input&gt;</code>?</p><ul><li><code>&quot;hover&quot;</code></li><li><code>&quot;submit&quot;</code></li><li><code>&quot;input&quot;</code></li><li><code>&quot;ready&quot;</code></li></ul><details><summary>Show the answer</summary><p><code>&quot;input&quot;</code></p><p>The <code>&quot;input&quot;</code> event fires synchronously on every value edit inside an <code>&lt;input&gt;</code> or <code>&lt;textarea&gt;</code>.</p></details></div><div class="ask"><p>🔮 Predict the output: After clicking <code>#up</code> 3 times and <code>#down</code> 1 time, what does <code>#val</code> display?</p><figure class="code"><figcaption>Code</figcaption><pre tabindex="0"><code>let count = 10;
+up.addEventListener(&quot;click&quot;, () =&gt; { count += 5; val.textContent = count; });
+down.addEventListener(&quot;click&quot;, () =&gt; { count -= 3; val.textContent = count; });</code></pre></figure><ul><li><code>12</code></li><li><code>22</code></li><li><code>25</code></li><li><code>10555</code></li></ul><details><summary>Show the answer</summary><p><code>22</code></p><p>Starts at <code>10</code> -&gt; three <code>+5</code> clicks reach <code>25</code> -&gt; one <code>-3</code> click lands on <code>22</code>.</p></details></div></section>
+<section><h2>Build something with it</h2><h3>Interactive Virtual Pet Studio</h3><p class="kind">Step by step</p><p>Bring Mochi the Jungle Cat to life! Wire live <code>&quot;input&quot;</code> renaming, <code>&quot;click&quot;</code> feeding and play meters, an <code>event.target</code> habitat color bar, and a clean reset button.</p><h3>Interactive Control Deck or Live Card Studio</h3><p class="kind">On your own</p><p>Build an interactive event-driven app from a blank canvas!<br>Include these interactive elements in your HTML &amp; JS:</p><ul class="ticks"><li>An <code>#appCard</code> container with a live preview heading/text <code>#liveOutput</code> controlled by typing inside <code>&lt;input id=&quot;liveInput&quot;&gt;</code>.</li><li>A counter or score button <code>#actionBtn</code> that updates <code>#countValue</code> every time it is clicked.</li><li>A <code>#themeBtn</code> button (or swatch bar) that changes <code>#appCard</code>’s background color or CSS class when clicked!</li></ul><p class="actions"><a class="btn big ink" href="/play/codequest-kids/#/lesson/36">Open this lesson in the editor</a></p><p class="note">The editor is free, with no email or password. It checks your code and saves your work in your browser.</p></section>
+<aside class="nudge"><p><b>Want a teacher beside you?</b> Web development classes are live, for ages 12 and up, from <span class="money" data-inr="367">₹367</span> a class.</p><a class="btn ink" href="/classes/web-development/">See the weekly plan</a></aside>
+<nav class="near" aria-label="Other lessons"><a href="/html-css-javascript/javascript-dom/" rel="prev"><small>Previous lesson</small>What is the DOM in JavaScript?</a><a href="/html-css-javascript/javascript-create-element/" rel="next"><small>Next lesson</small>How do I add an element to a page with JavaScript?</a><a href="/html-css-javascript/"><small>The whole course</small>All 44 lessons</a></nav></article>
+<section class="book" id="book" aria-labelledby="book-title">
+<div class="wrap">
+<h2 id="book-title">Try a class free</h2>
+<form id="bookForm" class="madlib" action="https://wa.me/918002416363" target="_blank">
+<p>My child is in <label><span class="sr">Grade</span><select id="bGrade"><option value="KG">KG</option><option value="Grade 1">Grade 1</option><option value="Grade 2">Grade 2</option><option value="Grade 3">Grade 3</option><option value="Grade 4">Grade 4</option><option value="Grade 5" selected>Grade 5</option><option value="Grade 6">Grade 6</option><option value="Grade 7">Grade 7</option><option value="Grade 8">Grade 8</option><option value="Grade 9">Grade 9</option><option value="Grade 10">Grade 10</option><option value="Grade 11">Grade 11</option><option value="Grade 12">Grade 12</option></select></label>
+and wants to learn <label><span class="sr">Subject</span><select id="bSubject"><option value="Web development" selected>Web development</option><option value="Maths">Maths</option><option value="Coding">Coding</option><option value="Olympiad maths">Olympiad maths</option><option value="AI">AI</option><option value="Rubik&#39;s Cube">Rubik&#39;s Cube</option><option value="Chess">Chess</option><option value="something else">something else</option></select></label>.
+We live in <label><span class="sr">Country</span><select id="bCountry"><option value="India" selected>India</option><option value="the UAE">the UAE</option><option value="the US">the US</option><option value="the UK">the UK</option><option value="Canada">Canada</option><option value="Australia">Australia</option><option value="Singapore">Singapore</option><option value="Saudi Arabia">Saudi Arabia</option><option value="another country">another country</option></select></label>.</p>
+<div class="actions"><button class="btn big ink" type="submit">Send on WhatsApp</button><a class="btn big" href="tel:+918839694312">Call +91 88396 94312</a></div>
+<p class="note">This opens WhatsApp with your message ready to send. We reply with a time, the format and the fee before anything is booked.</p>
+</form>
+</div></section>
+</div>
+</main>
+<footer class="foot"><div class="wrap">
+<div class="foot-top"><p class="foot-name">LearnFun</p>
+<address><a href="https://wa.me/918002416363" target="_blank" rel="noopener">WhatsApp +91 80024 16363</a><a href="tel:+918839694312">Call +91 88396 94312</a><a href="https://learnfun.in">learnfun.in</a><a href="https://www.instagram.com/ashkam_ash_/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=100081118906115" target="_blank" rel="noopener">Facebook</a><a href="https://www.linkedin.com/in/ashkam-anwar-0a5400211/" target="_blank" rel="noopener">LinkedIn</a></address></div>
+<nav aria-label="All pages"><h2>Free apps</h2><ul><li><a href="/grade-1/">Grade 1</a></li><li><a href="/grade-2/">Grade 2</a></li><li><a href="/grade-3/">Grade 3</a></li><li><a href="/grade-4/">Grade 4</a></li><li><a href="/grade-5/">Grade 5</a></li><li><a href="/grade-6/">Grade 6</a></li><li><a href="/grade-7/">Grade 7</a></li><li><a href="/grade-8/">Grade 8</a></li><li><a href="/grade-9/">Grade 9</a></li><li><a href="/grade-10/">Grade 10</a></li><li><a href="/grade-11/">Grade 11</a></li><li><a href="/grade-12/">Grade 12</a></li><li><a href="/year-1-maths-games/">Year 1 maths games</a></li><li><a href="/python-lists-tuples-dictionaries/">Python lists, tuples and dictionaries</a></li><li><a href="/maths/">Maths</a></li><li><a href="/coding/">Coding</a></li><li><a href="/logic/">Logic</a></li><li><a href="/science/">Science</a></li><li><a href="/chess/">Chess</a></li><li><a href="/typing/">Typing</a></li><li><a href="/maths-warm-ups/">Warm-ups and mixed practice</a></li><li><a href="/number-sense/">Number sense</a></li><li><a href="/abacus/">Abacus</a></li><li><a href="/addition-subtraction/">Adding, subtracting and measuring</a></li><li><a href="/multiplication-division/">Multiplying and dividing</a></li><li><a href="/factors-primes/">Factors and primes</a></li><li><a href="/fractions/">Fractions</a></li><li><a href="/patterns/">Patterns</a></li><li><a href="/algebra/">Algebra</a></li><li><a href="/geometry/">Geometry</a></li><li><a href="/coordinates/">Coordinates</a></li><li><a href="/statistics/">Data and statistics</a></li><li><a href="/learn-coding/">First steps in coding</a></li><li><a href="/python/">Python</a></li><li><a href="/html-css-javascript/">Web development</a></li><li><a href="/computer-science/">Computer science and algorithms</a></li></ul>
+<h2>Help for parents</h2><ul><li><a href="/maths-check/">Free maths check</a></li><li><a href="/parents/online-maths-class-fees/">Class fees</a></li><li><a href="/parents/scratch-or-python/">Scratch or Python</a></li><li><a href="/parents/one-to-one-or-small-group/">One to one or group</a></li><li><a href="/parents/maths-gaps/">Finding maths gaps</a></li><li><a href="/parents/learn-times-tables/">Times tables</a></li><li><a href="/parents/coding-age/">Best age for coding</a></li><li><a href="/parents/math-kangaroo-preparation/">Math Kangaroo</a></li><li><a href="/parents/choose-online-tutor/">Choosing a tutor</a></li></ul>
+<h2>Live classes</h2><ul><li><a href="/classes/">All classes and fees</a></li><li><a href="/classes/online-maths-classes/">Online maths classes</a></li><li><a href="/classes/coding-for-kids/">Coding classes for kids</a></li><li><a href="/classes/class-1-2-maths/">Class 1 and 2 maths</a></li><li><a href="/classes/class-3-maths/">Class 3 maths</a></li><li><a href="/classes/class-4-maths/">Class 4 maths</a></li><li><a href="/classes/class-5-maths/">Class 5 maths</a></li><li><a href="/classes/class-6-maths/">Class 6 maths</a></li><li><a href="/classes/class-7-maths/">Class 7 maths</a></li><li><a href="/classes/class-8-maths/">Class 8 maths</a></li><li><a href="/classes/class-9-maths/">Class 9 maths</a></li><li><a href="/classes/class-10-maths/">Class 10 maths</a></li><li><a href="/classes/class-12-maths/">CBSE Class 12 maths</a></li><li><a href="/classes/scratch-coding/">Scratch coding</a></li><li><a href="/classes/python/">Python</a></li><li><a href="/classes/web-development/">Web development</a></li><li><a href="/classes/game-development/">Game development</a></li><li><a href="/classes/ai-for-kids/">AI and machine learning</a></li><li><a href="/classes/math-kangaroo/">Math Kangaroo</a></li><li><a href="/classes/maths-olympiad/">Maths Olympiad (SOF IMO)</a></li><li><a href="/classes/rubiks-cube/">Rubik&#39;s Cube</a></li><li><a href="/classes/chess/">Chess</a></li><li><a href="/classes/abacus-vedic-maths/">Abacus and Vedic maths</a></li></ul></nav>
+</div></footer>
+<section id="tray" class="tray" aria-label="Your list" hidden>
+<strong id="count" aria-live="polite"></strong>
+<label class="tray-name"><span class="sr">List name</span><input id="listName" type="text" maxlength="60" placeholder="List name, like Friday homework"></label>
+<div class="tray-actions"><button id="listCopy" class="btn ink" type="button">Copy link</button><button id="listWa" class="btn" type="button">WhatsApp</button><button id="listOpen" class="btn" type="button">Preview</button><button id="listClear" class="btn plain" type="button">Clear</button></div>
+</section>
+<a id="float" class="btn ink float" href="https://wa.me/918002416363?text=Hi%20LearnFun!%20I%20would%20like%20to%20book%20a%20free%20demo%20class." target="_blank" rel="noopener">Book a free demo</a>
+</div>
+<section id="player" class="player" aria-label="App" hidden>
+<div class="player-bar"><button id="back" class="btn" type="button" aria-label="Close this app">← <span id="backText">Back</span></button><p id="playerTitle"></p>
+<div class="player-actions"><button id="prev" class="btn" type="button" aria-label="Previous app">‹</button><button id="next" class="btn" type="button" aria-label="Next app">›</button><button id="playerShare" class="btn wide" type="button">Copy link</button><a id="full" class="btn" target="_blank" rel="noopener">Full page</a></div></div>
+<div id="stage" class="stage"></div></section>
+<div id="toast" class="toast" role="status"></div>
+</body>
+</html>

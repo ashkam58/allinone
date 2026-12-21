@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cosmic Crunch — Grade 7 Visual Math Warm-Up!</title>
+<link rel="canonical" href="https://learnfunlive.com/play/cosmic-crunch/">
+<meta name="description" content="A Grade 7 maths warm-up with four hands-on labs: integers, equations, percentages and angles. Free to play, by LearnFun.">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tone.js for procedural comical sound effects (no external audio URLs) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+  <!-- Big, playful comic display font + clean bold body font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ink: #0f172a;
+      --pop-yellow: #fde047;
+      --pop-pink: #fb7185;
+      --pop-cyan: #22d3ee;
+      --pop-lime: #a3e635;
+      --pop-purple: #a78bfa;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: #fef08a;
+      background-image:
+        radial-gradient(#f59e0b33 2.5px, transparent 2.5px),
+        linear-gradient(135deg, #fef08a 0%, #bae6fd 50%, #fbcfe8 100%);
+      background-size: 22px 22px, 100% 100%;
+      color: var(--ink);
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-comic {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Bold Comic-Book Panels & Chunky Tactile Buttons */
+    .comic-panel {
+      background: #ffffff;
+      border: 4px solid var(--ink);
+      border-radius: 28px;
+      box-shadow: 7px 7px 0 var(--ink);
+    }
+
+    .comic-card {
+      background: #ffffff;
+      border: 3.5px solid var(--ink);
+      border-radius: 22px;
+      box-shadow: 5px 5px 0 var(--ink);
+    }
+
+    .comic-btn {
+      font-family: 'Fredoka', sans-serif;
+      border: 3.5px solid var(--ink);
+      border-radius: 20px;
+      box-shadow: 0 6px 0 var(--ink);
+      transition: transform 0.1s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.1s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .comic-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 0 var(--ink);
+    }
+
+    .comic-btn:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 var(--ink);
+    }
+
+    .comic-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Halftone Pattern */
+    .halftone {
+      background-image: radial-gradient(rgba(15, 23, 42, 0.08) 1.5px, transparent 1.5px);
+      background-size: 14px 14px;
+    }
+
+    /* Animations */
+    @keyframes popIn {
+      0% { transform: scale(0.5) rotate(-6deg); opacity: 0; }
+      70% { transform: scale(1.08) rotate(2deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    @keyframes bounceJoy {
+      0%, 100% { transform: translateY(0) scale(1); }
+      40% { transform: translateY(-14px) scale(1.06); }
+      70% { transform: translateY(-4px) scale(0.98); }
+    }
+
+    @keyframes wobble {
+      0%, 100% { transform: translateX(0) rotate(0); }
+      20% { transform: translateX(-9px) rotate(-3deg); }
+      40% { transform: translateX(9px) rotate(3deg); }
+      60% { transform: translateX(-6px) rotate(-2deg); }
+      80% { transform: translateX(6px) rotate(2deg); }
+    }
+
+    @keyframes comicBurstFloat {
+      0% { transform: translate(-50%, -50%) scale(0.3) rotate(-15deg); opacity: 0; }
+      30% { transform: translate(-50%, -65%) scale(1.25) rotate(8deg); opacity: 1; }
+      100% { transform: translate(-50%, -140%) scale(1) rotate(-4deg); opacity: 0; }
+    }
+
+    .pop-in { animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+    .bounce-joy { animation: bounceJoy 0.55s ease-in-out; }
+    .wobble { animation: wobble 0.42s ease-in-out; }
+
+    .comic-burst {
+      position: fixed;
+      z-index: 80;
+      pointer-events: none;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 2.6rem;
+      color: #fde047;
+      -webkit-text-stroke: 2.5px #0f172a;
+      text-shadow: 4px 4px 0 #0f172a;
+      animation: comicBurstFloat 1s ease-out forwards;
+    }
+
+    /* Chunky Comic Range Slider for Angle Protractor */
+    input[type="range"].comic-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 18px;
+      background: #e2e8f0;
+      border: 3px solid #0f172a;
+      border-radius: 999px;
+      outline: none;
+    }
+    input[type="range"].comic-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #fb7185;
+      border: 3.5px solid #0f172a;
+      box-shadow: 0 3px 0 #0f172a;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="p-3 sm:p-5 flex flex-col items-center">
+
+  <!-- ==================== TOP COMIC HUD ==================== -->
+  <header class="w-full max-w-5xl mb-4">
+    <div class="comic-card bg-white px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Logo & Grade Badge -->
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-2xl bg-yellow-300 border-3 border-slate-900 flex items-center justify-center text-3xl shadow-[3px_3px_0_#0f172a] -rotate-6">
+          🤪
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-comic text-2xl sm:text-3xl font-bold leading-none tracking-tight text-slate-900">
+              Cosmic Crunch!
+            </h1>
+            <span class="px-2.5 py-0.5 rounded-full bg-pink-400 text-white border-2 border-slate-900 font-comic text-xs sm:text-sm uppercase tracking-wider">
+              Grade 7 Warm-Up
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm font-extrabold text-slate-500">Tap, balance, fill &amp; zap the math!</p>
+        </div>
+      </div>
+
+      <!-- Mode / Lab Switcher Tabs -->
+      <nav class="flex flex-wrap items-center gap-1.5 sm:gap-2" aria-label="Math Labs">
+        <button onclick="selectLab('integers')" data-tab="integers" class="lab-tab px-3 py-1.5 rounded-xl border-2 border-slate-900 font-comic text-sm sm:text-base font-bold transition">🚀 Integers</button>
+        <button onclick="selectLab('algebra')" data-tab="algebra" class="lab-tab px-3 py-1.5 rounded-xl border-2 border-slate-900 font-comic text-sm sm:text-base font-bold transition">⚖️ Algebra</button>
+        <button onclick="selectLab('percents')" data-tab="percents" class="lab-tab px-3 py-1.5 rounded-xl border-2 border-slate-900 font-comic text-sm sm:text-base font-bold transition">🧪 Percents</button>
+        <button onclick="selectLab('angles')" data-tab="angles" class="lab-tab px-3 py-1.5 rounded-xl border-2 border-slate-900 font-comic text-sm sm:text-base font-bold transition">🐱 Angles</button>
+      </nav>
+
+      <!-- Score, Streak & Sound -->
+      <div class="flex items-center gap-2">
+        <div class="px-3 py-1.5 rounded-xl bg-lime-300 border-2 border-slate-900 font-comic text-lg font-bold flex items-center gap-1 shadow-[2px_2px_0_#0f172a]" title="Solved Warm-Ups">
+          <span>⭐</span><span id="scoreVal">0</span>
+        </div>
+        <div class="px-3 py-1.5 rounded-xl bg-orange-300 border-2 border-slate-900 font-comic text-lg font-bold flex items-center gap-1 shadow-[2px_2px_0_#0f172a]" title="Hot Streak">
+          <span>🔥</span><span id="streakVal">0</span>
+        </div>
+        <button id="soundBtn" onclick="toggleSound()" class="w-11 h-11 rounded-xl bg-cyan-200 hover:bg-cyan-300 border-2 border-slate-900 text-xl flex items-center justify-center shadow-[2px_2px_0_#0f172a]" title="Toggle Sound Effects">
+          🔊
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN GAME STAGE ==================== -->
+  <main class="w-full max-w-5xl flex-1 flex flex-col gap-4">
+
+    <!-- Comical Mascot Coach Strip (Zero Pop-ups, Big Friendly Font!) -->
+    <section id="coachBar" class="comic-card bg-white p-4 sm:p-5 flex flex-col sm:flex-row items-center gap-4 transition-colors duration-300">
+      <!-- Professor Pickle SVG Mascot -->
+      <div id="mascotBox" class="shrink-0 w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-yellow-200 border-3 border-slate-900 shadow-[4px_4px_0_#0f172a] flex items-center justify-center">
+        <!-- Injected by renderMascot() -->
+      </div>
+
+      <!-- Speech Bubble -->
+      <div class="flex-1 text-center sm:text-left">
+        <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-1">
+          <span class="px-3 py-0.5 rounded-full bg-purple-300 border-2 border-slate-900 font-comic text-sm sm:text-base font-bold">
+            Professor Pickle 🥒
+          </span>
+          <span id="labTag" class="px-3 py-0.5 rounded-full bg-cyan-200 border-2 border-slate-900 font-extrabold text-xs sm:text-sm uppercase">
+            Daily 4-Station Mix
+          </span>
+        </div>
+        <p id="coachText" class="text-xl sm:text-2xl font-black text-slate-900 leading-snug">
+          Ready to warm up those Grade 7 brain gears? Let's roll!
+        </p>
+      </div>
+
+      <!-- Next / New Challenge Button -->
+      <div class="shrink-0 flex items-center gap-2">
+        <button id="nextBtn" onclick="nextChallenge()" class="hidden comic-btn bg-lime-400 hover:bg-lime-300 text-slate-900 text-2xl font-bold px-6 py-4 flex items-center gap-2 pop-in">
+          <span>NEXT!</span> <span>➔</span>
+        </button>
+        <button id="skipBtn" onclick="generateNewProblem()" class="comic-btn bg-slate-100 hover:bg-slate-200 text-slate-800 text-base font-bold px-4 py-3" title="Roll a fresh problem">
+          🎲 New
+        </button>
+      </div>
+    </section>
+
+    <!-- Active Interactive Visual Math Lab -->
+    <section id="labStage" class="comic-panel halftone bg-white p-5 sm:p-8 min-h-[440px] flex flex-col justify-between">
+      <!-- Dynamic Interactive Math Canvas / SVG injects here -->
+    </section>
+
+  </main>
+
+  <!-- ==================== JAVASCRIPT ENGINE ==================== -->
+  <script>
+    /* =========================================================================
+       1. COMICAL PROCEDURAL AUDIO ENGINE (Tone.js)
+       ========================================================================= */
+    let soundOn = true;
+    let audioInit = false;
+    let synth = null;
+    let boing = null;
+
+    async function ensureAudio() {
+      if (!soundOn) return;
+      if (!audioInit) {
+        try {
+          await Tone.start();
+          synth = new Tone.PolySynth(Tone.Synth, {
+            oscillator: { type: 'triangle' },
+            envelope: { attack: 0.01, decay: 0.25, sustain: 0.1, release: 0.4 }
+          }).toDestination();
+          synth.volume.value = -8;
+
+          boing = new Tone.Synth({
+            oscillator: { type: 'sine' },
+            envelope: { attack: 0.01, decay: 0.2, sustain: 0, release: 0.15 }
+          }).toDestination();
+          boing.volume.value = -8;
+          audioInit = true;
+        } catch (e) {}
+      }
+    }
+
+    function playPop(pitchIdx = 0) {
+      if (!soundOn) return;
+      ensureAudio().then(() => {
+        if (!synth) return;
+        const notes = ['C4', 'D4', 'E4', 'G4', 'A4', 'C5', 'D5', 'E5'];
+        synth.triggerAttackRelease(notes[Math.abs(pitchIdx) % notes.length], '16n');
+      });
+    }
+
+    function playWin() {
+      if (!soundOn) return;
+      ensureAudio().then(() => {
+        if (!synth) return;
+        const now = Tone.now();
+        ['C4', 'E4', 'G4', 'C5', 'E5'].forEach((n, i) => {
+          synth.triggerAttackRelease(n, '8n', now + i * 0.07);
+        });
+      });
+    }
+
+    function playBoing() {
+      if (!soundOn) return;
+      ensureAudio().then(() => {
+        if (!boing) return;
+        const now = Tone.now();
+        boing.triggerAttack('F3', now);
+        boing.frequency.exponentialRampToValueAtTime('A2', now + 0.18);
+        boing.triggerRelease(now + 0.22);
+      });
+    }
+
+    function toggleSound() {
+      soundOn = !soundOn;
+      document.getElementById('soundBtn').textContent = soundOn ? '🔊' : '🔇';
+      if (soundOn) playPop(4);
+    }
+
+    /* =========================================================================
+       2. COMICAL VISUAL EFFECTS & MASCOT
+       ========================================================================= */
+    const BURST_WORDS = ['KABOOM!', 'ZAP!', 'BINGO!', 'GENIUS!', 'POW!', 'SWEET!'];
+
+    function spawnComicBurst(word) {
+      const el = document.createElement('div');
+      el.className = 'comic-burst';
+      el.textContent = word || BURST_WORDS[Math.floor(Math.random() * BURST_WORDS.length)];
+      el.style.left = (35 + Math.random() * 30) + 'vw';
+      el.style.top = (40 + Math.random() * 15) + 'vh';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 1050);
+    }
+
+    function renderMascot(mood = 'happy') {
+      const box = document.getElementById('mascotBox');
+      const eyes = mood === 'win'
+        ? '<path d="M28 42 Q35 33 42 42" fill="none" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/><path d="M48 42 Q55 33 62 42" fill="none" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>'
+        : mood === 'oops'
+        ? '<circle cx="35" cy="41" r="6" fill="#fff" stroke="#0f172a" stroke-width="3"/><circle cx="35" cy="41" r="2.5" fill="#0f172a"/><circle cx="55" cy="41" r="5" fill="#fff" stroke="#0f172a" stroke-width="3"/><circle cx="55" cy="41" r="2" fill="#0f172a"/>'
+        : '<circle cx="35" cy="41" r="5.5" fill="#fff" stroke="#0f172a" stroke-width="3"/><circle cx="36" cy="41" r="2.5" fill="#0f172a"/><circle cx="55" cy="41" r="5.5" fill="#fff" stroke="#0f172a" stroke-width="3"/><circle cx="56" cy="41" r="2.5" fill="#0f172a"/>';
+
+      const mouth = mood === 'win'
+        ? '<path d="M33 54 Q45 70 57 54 Z" fill="#fb7185" stroke="#0f172a" stroke-width="3"/>'
+        : mood === 'oops'
+        ? '<path d="M35 60 Q45 52 55 60" fill="none" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/>'
+        : '<path d="M34 55 Q45 64 56 55" fill="none" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/>';
+
+      box.innerHTML = `
+        <svg viewBox="0 0 90 90" class="w-full h-full ${mood === 'win' ? 'bounce-joy' : ''}">
+          <!-- Pickle Body -->
+          <rect x="20" y="14" width="50" height="66" rx="25" fill="#84cc16" stroke="#0f172a" stroke-width="4"/>
+          <!-- Comical Bumps -->
+          <circle cx="27" cy="28" r="3" fill="#4d7c0f" opacity="0.5"/>
+          <circle cx="63" cy="62" r="3.5" fill="#4d7c0f" opacity="0.5"/>
+          <!-- Funky Glasses Frame -->
+          <line x1="41" y1="41" x2="49" y2="41" stroke="#0f172a" stroke-width="3.5"/>
+          <!-- Bowtie -->
+          <polygon points="33,78 45,73 45,83" fill="#f43f5e" stroke="#0f172a" stroke-width="2.5"/>
+          <polygon points="57,78 45,73 45,83" fill="#f43f5e" stroke="#0f172a" stroke-width="2.5"/>
+          ${eyes}
+          ${mouth}
+        </svg>`;
+    }
+
+    function setCoach(mood, html, showNext = false) {
+      renderMascot(mood);
+      const bar = document.getElementById('coachBar');
+      document.getElementById('coachText').innerHTML = html;
+
+      bar.classList.remove('bg-white', 'bg-lime-100', 'bg-rose-100', 'wobble');
+      if (mood === 'win') {
+        bar.classList.add('bg-lime-100');
+      } else if (mood === 'oops') {
+        bar.classList.add('bg-rose-100');
+        void bar.offsetWidth;
+        bar.classList.add('wobble');
+      } else {
+        bar.classList.add('bg-white');
+      }
+
+      document.getElementById('nextBtn').classList.toggle('hidden', !showNext);
+    }
+
+    /* =========================================================================
+       3. GLOBAL STATE & LAB ROUTING
+       ========================================================================= */
+    const LAB_ORDER = ['integers', 'algebra', 'percents', 'angles'];
+
+    const state = {
+      currentLab: 'integers',
+      score: 0,
+      streak: 0,
+      solvedCurrent: false,
+      // Lab-specific active problem states
+      prob: null
+    };
+
+    function selectLab(lab) {
+      playPop(2);
+      state.currentLab = lab;
+      updateTabs();
+      generateNewProblem();
+    }
+
+    function nextChallenge() {
+      playPop(5);
+      // Automatically rotate through all 4 Grade 7 labs for a complete warm-up!
+      const nextIdx = (LAB_ORDER.indexOf(state.currentLab) + 1) % LAB_ORDER.length;
+      state.currentLab = LAB_ORDER[nextIdx];
+      updateTabs();
+      generateNewProblem();
+    }
+
+    function updateTabs() {
+      const colors = {
+        integers: 'bg-cyan-300',
+        algebra: 'bg-purple-300',
+        percents: 'bg-lime-300',
+        angles: 'bg-pink-300'
+      };
+      document.querySelectorAll('.lab-tab').forEach(btn => {
+        const t = btn.getAttribute('data-tab');
+        if (t === state.currentLab) {
+          btn.className = `lab-tab px-3 py-1.5 rounded-xl border-2 border-slate-900 font-comic text-sm sm:text-base font-bold ${colors[t]} text-slate-900 shadow-[2px_2px_0_#0f172a]`;
+        } else {
+          btn.className = 'lab-tab px-3 py-1.5 rounded-xl border-2 border-slate-900 font-comic text-sm sm:text-base font-bold bg-slate-100 hover:bg-yellow-100 text-slate-700';
+        }
+      });
+    }
+
+    function handleWin(winMessage) {
+      if (!state.solvedCurrent) {
+        state.solvedCurrent = true;
+        state.score++;
+        state.streak++;
+        document.getElementById('scoreVal').textContent = state.score;
+        document.getElementById('streakVal').textContent = state.streak;
+      }
+      playWin();
+      spawnComicBurst();
+      setCoach('win', winMessage, true);
+    }
+
+    function handleOops(oopsMessage) {
+      state.streak = 0;
+      document.getElementById('streakVal').textContent = 0;
+      playBoing();
+      setCoach('oops', oopsMessage, false);
+    }
+
+    function generateNewProblem() {
+      state.solvedCurrent = false;
+      if (state.currentLab === 'integers') initIntegerLab();
+      else if (state.currentLab === 'algebra') initAlgebraLab();
+      else if (state.currentLab === 'percents') initPercentLab();
+      else if (state.currentLab === 'angles') initAngleLab();
+    }
+
+    /* =========================================================================
+       4. LAB 1: INTEGER JETPACK NUMBER LINE (Addition & Subtraction of Integers)
+       ========================================================================= */
+    function initIntegerLab() {
+      document.getElementById('labTag').textContent = 'Lab 1 • Integer Number Line';
+      // Pick start in [-6, 6] and move so target lands cleanly in [-10, 10]
+      const start = Math.floor(Math.random() * 13) - 6;
+      let delta = 0;
+      while (delta === 0 || start + delta < -10 || start + delta > 10) {
+        delta = Math.floor(Math.random() * 15) - 7;
+      }
+      // Sometimes write as subtracting a negative for authentic Grade 7 flavor!
+      const useSubNeg = delta > 0 && Math.random() < 0.35;
+      const exprHtml = useSubNeg
+        ? `(${start}) − (−${delta})`
+        : (delta > 0 ? `${start} + ${delta}` : `${start} − ${Math.abs(delta)}`);
+
+      state.prob = {
+        start,
+        delta,
+        target: start + delta,
+        pos: start,
+        exprHtml,
+        useSubNeg
+      };
+
+      setCoach('happy', `Blast Captain Hamster from <b>${start}</b> using the jetpack to solve <span class="px-2 py-0.5 bg-cyan-200 rounded-lg border-2 border-slate-900">${exprHtml}</span>!`, false);
+      renderIntegerLab();
+    }
+
+    function renderIntegerLab() {
+      const p = state.prob;
+      const stage = document.getElementById('labStage');
+
+      // Calculate hamster horizontal percentage across [-10..10] (21 ticks)
+      const pct = ((p.pos + 10) / 20) * 100;
+      const startPct = ((p.start + 10) / 20) * 100;
+      const moved = p.pos - p.start;
+
+      // SVG Jump Arc from start to current pos
+      const x1 = 40 + ((p.start + 10) / 20) * 720;
+      const x2 = 40 + ((p.pos + 10) / 20) * 720;
+      const midX = (x1 + x2) / 2;
+      const arcHeight = Math.min(75, Math.abs(x2 - x1) * 0.35 + 15);
+
+      const ticksHtml = Array.from({ length: 21 }, (_, idx) => {
+        const val = idx - 10;
+        const isCurrent = val === p.pos;
+        const isStart = val === p.start;
+        const isZero = val === 0;
+        return `
+          <button onclick="setHamsterPos(${val})" class="flex flex-col items-center group focus:outline-none">
+            <div class="w-1.5 ${isZero ? 'h-7 bg-rose-500' : 'h-4 bg-slate-900'} rounded-full mb-1"></div>
+            <span class="font-comic text-sm sm:text-lg font-bold px-1 rounded-lg transition
+              ${isCurrent ? 'bg-yellow-300 border-2 border-slate-900 scale-125 text-slate-900' : isStart ? 'bg-cyan-200 text-slate-900' : isZero ? 'text-rose-600' : 'text-slate-700 group-hover:bg-slate-200'}">
+              ${val}
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      stage.innerHTML = `
+        <div class="flex flex-col gap-6">
+          <!-- Big Equation Banner -->
+          <div class="flex flex-wrap items-center justify-center gap-4">
+            <div class="comic-card px-8 py-4 bg-yellow-300 text-center">
+              <div class="text-xs font-black uppercase tracking-widest text-slate-700">Solve Visually</div>
+              <div class="font-comic text-5xl sm:text-6xl font-bold text-slate-900">${p.exprHtml} = <span class="text-rose-600">${p.pos}</span></div>
+            </div>
+            <div class="comic-card px-5 py-3 bg-cyan-50 text-center">
+              <div class="text-xs font-black uppercase text-slate-500">Jetpack Move</div>
+              <div class="font-comic text-3xl sm:text-4xl font-bold ${moved >= 0 ? 'text-emerald-600' : 'text-rose-600'}">
+                ${moved >= 0 ? '+' + moved : moved}
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Number Line Arena -->
+          <div class="comic-card bg-sky-50 p-4 sm:p-6 overflow-x-auto">
+            <div class="min-w-[640px] relative pt-24 pb-2">
+              <!-- Jump Arc SVG -->
+              <svg viewBox="0 0 800 100" class="w-full h-24 absolute top-2 left-0 pointer-events-none">
+                ${p.pos !== p.start ? `
+                  <path d="M ${x1} 92 Q ${midX} ${92 - arcHeight} ${x2} 92" fill="none" stroke="${moved > 0 ? '#10b981' : '#f43f5e'}" stroke-width="5" stroke-dasharray="10 7" stroke-linecap="round"/>
+                  <text x="${midX}" y="${82 - arcHeight * 0.55}" text-anchor="middle" font-family="Fredoka" font-size="22" font-weight="700" fill="${moved > 0 ? '#059669' : '#e11d48'}">
+                    ${moved > 0 ? '+' + moved : moved}
+                  </text>
+                ` : ''}
+              </svg>
+
+              <!-- Start Flag -->
+              <div class="absolute top-14 -translate-x-1/2 text-xs font-black bg-cyan-200 border-2 border-slate-900 px-2 py-0.5 rounded-full" style="left: calc(${startPct}% * 0.94 + 3%);">
+                START
+              </div>
+
+              <!-- Flying Rocket Hamster -->
+              <div class="absolute top-6 -translate-x-1/2 transition-all duration-300 ease-out text-5xl drop-shadow" style="left: calc(${pct}% * 0.94 + 3%);">
+                🐹
+              </div>
+
+              <!-- Main Track Bar -->
+              <div class="h-2.5 bg-slate-900 rounded-full mx-3"></div>
+
+              <!-- Tappable Integer Ticks -->
+              <div class="grid grid-cols-21 gap-0 -mt-2" style="display:grid; grid-template-columns: repeat(21, minmax(0, 1fr));">
+                ${ticksHtml}
+              </div>
+            </div>
+          </div>
+
+          <!-- Chunky Jetpack Thruster Controls -->
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <button onclick="moveHamster(-5)" class="comic-btn bg-rose-400 hover:bg-rose-300 text-white text-2xl font-bold px-5 py-3">◀ −5</button>
+            <button onclick="moveHamster(-1)" class="comic-btn bg-rose-200 hover:bg-rose-300 text-slate-900 text-2xl font-bold px-6 py-3">◀ −1</button>
+            <button onclick="checkInteger()" class="comic-btn bg-lime-400 hover:bg-lime-300 text-slate-900 text-3xl font-bold px-9 py-4">
+              🚀 LAND AT ${p.pos}!
+            </button>
+            <button onclick="moveHamster(1)" class="comic-btn bg-emerald-200 hover:bg-emerald-300 text-slate-900 text-2xl font-bold px-6 py-3">+1 ▶</button>
+            <button onclick="moveHamster(5)" class="comic-btn bg-emerald-400 hover:bg-emerald-300 text-white text-2xl font-bold px-5 py-3">+5 ▶</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function moveHamster(step) {
+      state.prob.pos = Math.max(-10, Math.min(10, state.prob.pos + step));
+      playPop(state.prob.pos + 10);
+      renderIntegerLab();
+    }
+
+    function setHamsterPos(val) {
+      state.prob.pos = val;
+      playPop(val + 10);
+      renderIntegerLab();
+    }
+
+    function checkInteger() {
+      const p = state.prob;
+      if (p.pos === p.target) {
+        const extra = p.useSubNeg ? ' Subtracting a negative flips into moving RIGHT!' : '';
+        handleWin(`TOUCHDOWN! <b>${p.exprHtml} = ${p.target}</b>!${extra}`);
+      } else {
+        const dir = p.delta > 0 ? 'RIGHT (+)' : 'LEFT (−)';
+        handleOops(`Not ${p.pos}! Start at <b>${p.start}</b> and zoom <b>${Math.abs(p.delta)} steps ${dir}</b>!`);
+      }
+    }
+
+    /* =========================================================================
+       5. LAB 2: WACKY ALGEBRA BALANCE SCALE (Solving Two-Step Equations ax + b = c)
+       ========================================================================= */
+    function initAlgebraLab() {
+      document.getElementById('labTag').textContent = 'Lab 2 • Visual Algebra Scale';
+      const a = Math.random() < 0.6 ? 2 : 3;
+      const x = Math.floor(Math.random() * 5) + 2; // 2..6
+      const b = Math.floor(Math.random() * 5) + 1; // 1..5
+      const c = a * x + b;
+
+      state.prob = {
+        origA: a, origB: b, origC: c,
+        a, b, c,
+        solution: x
+      };
+
+      setCoach('happy', `Keep the monster seesaw balanced! Strip away weights equally from <b>BOTH sides</b> to uncover what <b>1 mystery [x] box</b> weighs!`, false);
+      renderAlgebraLab();
+    }
+
+    function renderAlgebraLab() {
+      const p = state.prob;
+      const stage = document.getElementById('labStage');
+      const isSolved = (p.a === 1 && p.b === 0);
+
+      const xBoxes = Array.from({ length: p.a }, () => `
+        <div class="pop-in w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-purple-400 border-3 border-slate-900 shadow-[3px_3px_0_#0f172a] flex items-center justify-center font-comic text-3xl font-bold text-white">
+          x
+        </div>
+      `).join('');
+
+      const leftOnes = Array.from({ length: p.b }, () => `
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-yellow-300 border-2 border-slate-900 flex items-center justify-center font-comic text-lg font-bold">
+          1
+        </div>
+      `).join('');
+
+      const rightOnes = Array.from({ length: p.c }, () => `
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-yellow-300 border-2 border-slate-900 flex items-center justify-center font-comic text-lg font-bold">
+          1
+        </div>
+      `).join('');
+
+      const leftExpr = `${p.a > 1 ? p.a : ''}x${p.b > 0 ? ' + ' + p.b : ''}`;
+
+      stage.innerHTML = `
+        <div class="flex flex-col gap-6">
+          <!-- Live Equation Readout -->
+          <div class="flex justify-center">
+            <div class="comic-card px-8 py-4 ${isSolved ? 'bg-lime-300' : 'bg-purple-100'} text-center">
+              <div class="text-xs font-black uppercase tracking-widest text-slate-600">
+                ${isSolved ? '🎉 Mystery Solved!' : `Original: ${p.origA}x + ${p.origB} = ${p.origC}`}
+              </div>
+              <div class="font-comic text-5xl sm:text-6xl font-bold text-slate-900 mt-1">
+                ${leftExpr} = ${p.c}
+              </div>
+            </div>
+          </div>
+
+          <!-- Visual Seesaw Balance Scale -->
+          <div class="relative pt-4 pb-2">
+            <div class="grid grid-cols-2 gap-4 sm:gap-8 items-end">
+              <!-- Left Pan -->
+              <div class="flex flex-col items-center">
+                <div class="w-full min-h-[130px] p-3 rounded-2xl bg-purple-50 border-3 border-slate-900 flex flex-wrap items-end justify-center gap-2">
+                  ${xBoxes}
+                  ${leftOnes}
+                </div>
+                <div class="w-4/5 h-4 bg-slate-900 rounded-b-xl"></div>
+              </div>
+
+              <!-- Right Pan -->
+              <div class="flex flex-col items-center">
+                <div class="w-full min-h-[130px] p-3 rounded-2xl bg-amber-50 border-3 border-slate-900 flex flex-wrap items-end justify-center gap-1.5">
+                  ${rightOnes}
+                </div>
+                <div class="w-4/5 h-4 bg-slate-900 rounded-b-xl"></div>
+              </div>
+            </div>
+
+            <!-- Balance Beam & Fulcrum -->
+            <div class="w-full h-4 bg-slate-900 rounded-full mt-1"></div>
+            <div class="flex justify-center">
+              <div class="w-0 h-0 border-l-[28px] border-l-transparent border-r-[28px] border-r-transparent border-b-[38px] border-b-rose-500 relative">
+                <span class="absolute -left-3 top-3 font-comic text-xl text-white font-bold">=</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tactile Operation Buttons (Apply to BOTH Sides!) -->
+          <div class="flex flex-wrap items-center justify-center gap-4">
+            <button onclick="algebraSubOne()" ${p.b === 0 || isSolved ? 'disabled' : ''} class="comic-btn bg-yellow-300 hover:bg-yellow-200 text-slate-900 text-2xl font-bold px-7 py-4">
+              ➖ Remove 1 from BOTH sides
+            </button>
+            <button onclick="algebraDivide(${p.a})" ${p.a === 1 || isSolved ? 'disabled' : ''} class="comic-btn bg-purple-400 hover:bg-purple-300 text-white text-2xl font-bold px-7 py-4">
+              ➗ Split BOTH sides by ${p.a}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function algebraSubOne() {
+      const p = state.prob;
+      if (p.b > 0) {
+        p.b--;
+        p.c--;
+        playPop(3);
+        renderAlgebraLab();
+        if (p.b === 0) {
+          setCoach('happy', `Nice! All loose [1] blocks are gone! Now <b>${p.a}x = ${p.c}</b>. Tap <b>Split BOTH sides by ${p.a}</b>!`, false);
+        }
+      }
+    }
+
+    function algebraDivide(divisor) {
+      const p = state.prob;
+      if (p.b > 0) {
+        handleOops(`Whoa! Remove the <b>${p.b} loose [1] blocks</b> first so you can split the x-boxes cleanly!`);
+        return;
+      }
+      if (p.a === divisor && p.c % divisor === 0) {
+        p.a = 1;
+        p.c = p.c / divisor;
+        renderAlgebraLab();
+        handleWin(`BOOM! Dividing both sides by <b>${divisor}</b> reveals <b>x = ${p.solution}</b>!`);
+      }
+    }
+
+    /* =========================================================================
+       6. LAB 3: SLIME-SMOOTHIE PERCENT TANK (Visualizing % of a Number)
+       ========================================================================= */
+    function initPercentLab() {
+      document.getElementById('labTag').textContent = 'Lab 3 • Visual Percent Tank';
+      const configs = [
+        { pct: 20, total: 50, slices: 10 },
+        { pct: 30, total: 60, slices: 10 },
+        { pct: 40, total: 80, slices: 10 },
+        { pct: 60, total: 50, slices: 10 },
+        { pct: 70, total: 40, slices: 10 },
+        { pct: 80, total: 30, slices: 10 },
+        { pct: 25, total: 80, slices: 4 },
+        { pct: 75, total: 40, slices: 4 },
+        { pct: 25, total: 60, slices: 4 },
+        { pct: 75, total: 80, slices: 4 }
+      ];
+      const pick = configs[Math.floor(Math.random() * configs.length)];
+      const pctPerSlice = 100 / pick.slices;
+      const valPerSlice = pick.total / pick.slices;
+
+      state.prob = {
+        targetPct: pick.pct,
+        total: pick.total,
+        slices: pick.slices,
+        pctPerSlice,
+        valPerSlice,
+        filledSlices: 0,
+        targetVal: (pick.pct / 100) * pick.total
+      };
+
+      setCoach('happy', `Tap the tank bars to fill <span class="px-2 py-0.5 bg-lime-300 rounded-lg border-2 border-slate-900">${pick.pct}% of ${pick.total}</span> glowing alien slime drops!`, false);
+      renderPercentLab();
+    }
+
+    function renderPercentLab() {
+      const p = state.prob;
+      const stage = document.getElementById('labStage');
+      const curPct = p.filledSlices * p.pctPerSlice;
+      const curVal = p.filledSlices * p.valPerSlice;
+
+      // Render interactive vertical/horizontal tank bars
+      const barsHtml = Array.from({ length: p.slices }, (_, idx) => {
+        const sliceNum = idx + 1;
+        const filled = sliceNum <= p.filledSlices;
+        return `
+          <button onclick="setSlimeSlices(${sliceNum})" class="flex-1 min-h-[120px] sm:min-h-[150px] rounded-2xl border-3 border-slate-900 flex flex-col items-center justify-between p-2 transition-all duration-200
+            ${filled ? 'bg-gradient-to-t from-lime-500 to-lime-300 shadow-[0_4px_0_#0f172a] -translate-y-1' : 'bg-slate-100 hover:bg-lime-100'}">
+            <span class="font-comic text-xs sm:text-sm font-bold ${filled ? 'text-slate-900' : 'text-slate-400'}">${p.pctPerSlice}%</span>
+            <span class="text-2xl sm:text-3xl">${filled ? '🧪' : '·'}</span>
+            <span class="font-comic text-lg sm:text-2xl font-bold ${filled ? 'text-slate-900' : 'text-slate-400'}">+${p.valPerSlice}</span>
+          </button>
+        `;
+      }).join('');
+
+      stage.innerHTML = `
+        <div class="flex flex-col gap-6">
+          <!-- Big Target vs Live Slime Readout -->
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div class="comic-card p-4 bg-yellow-200 text-center">
+              <div class="text-xs font-black uppercase text-slate-600">Target Smoothie Order</div>
+              <div class="font-comic text-4xl sm:text-5xl font-bold text-slate-900 mt-1">
+                ${p.targetPct}% of ${p.total}
+              </div>
+            </div>
+            <div class="comic-card p-4 bg-slate-900 text-white text-center">
+              <div class="text-xs font-black uppercase text-lime-300">Current Tank Level</div>
+              <div class="font-comic text-4xl sm:text-5xl font-bold mt-1">
+                <span class="text-lime-400">${curPct}%</span> = <span class="text-yellow-300">${curVal}</span> drops
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Tap-to-Fill Bar Tank -->
+          <div>
+            <div class="text-center text-sm sm:text-base font-extrabold text-slate-600 mb-2">
+              Each bar = <b>${p.pctPerSlice}%</b> (which is <b>${p.valPerSlice} drops</b>). Tap any bar to fill up to it!
+            </div>
+            <div class="p-3 rounded-3xl bg-white border-4 border-slate-900 shadow-[5px_5px_0_#0f172a] flex gap-1.5 sm:gap-2">
+              ${barsHtml}
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap justify-center gap-4">
+            <button onclick="setSlimeSlices(0)" class="comic-btn bg-slate-100 hover:bg-slate-200 text-xl font-bold px-6 py-4">
+              🗑️ Empty
+            </button>
+            <button onclick="checkPercent()" class="comic-btn bg-lime-400 hover:bg-lime-300 text-slate-900 text-2xl sm:text-3xl font-bold px-10 py-4">
+              🥤 SERVE ${curVal} DROPS!
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function setSlimeSlices(count) {
+      state.prob.filledSlices = count;
+      playPop(count);
+      renderPercentLab();
+    }
+
+    function checkPercent() {
+      const p = state.prob;
+      const curPct = p.filledSlices * p.pctPerSlice;
+      if (curPct === p.targetPct) {
+        handleWin(`SLURP-TASTIC! <b>${p.targetPct}% of ${p.total} = ${p.targetVal}</b> (${p.filledSlices} bars × ${p.valPerSlice} drops)!`);
+      } else {
+        handleOops(`Your tank is at <b>${curPct}%</b>! Tap the bars until the tank hits exactly <b>${p.targetPct}%</b>!`);
+      }
+    }
+
+    /* =========================================================================
+       7. LAB 4: LASER-CAT ANGLE PROTRACTOR (Complementary 90° & Supplementary 180°)
+       ========================================================================= */
+    function initAngleLab() {
+      document.getElementById('labTag').textContent = 'Lab 4 • Laser-Cat Angles';
+      const isStraight = Math.random() < 0.6;
+      const totalDeg = isStraight ? 180 : 90;
+      // Pick given angle as a clean multiple of 10 (or 5)
+      const givenDeg = isStraight
+        ? (Math.floor(Math.random() * 11) + 3) * 10 // 30°..130°
+        : (Math.floor(Math.random() * 5) + 2) * 10; // 20°..60°
+
+      state.prob = {
+        totalDeg,
+        typeName: isStraight ? 'Supplementary (Straight Line = 180°)' : 'Complementary (Right Angle = 90°)',
+        givenDeg,
+        targetDeg: totalDeg - givenDeg,
+        aimDeg: isStraight ? 90 : 45
+      };
+
+      setCoach('happy', `These angles are <b>${state.prob.typeName}</b>! Aim Laser-Cat's beam to find the missing angle <b>?°</b>!`, false);
+      renderAngleLab();
+    }
+
+    function renderAngleLab() {
+      const p = state.prob;
+      const stage = document.getElementById('labStage');
+
+      // SVG Geometry: Center at (220, 200), Radius = 145
+      const cx = 220, cy = 200, r = 145;
+      // Base right ray is 0° -> (cx + r, cy)
+      // Given angle goes from 0° up to givenDeg
+      const radGiven = (p.givenDeg * Math.PI) / 180;
+      const gx = cx + r * Math.cos(radGiven);
+      const gy = cy - r * Math.sin(radGiven);
+
+      // Player's aim ray adds aimDeg on top of givenDeg
+      const totalAim = p.givenDeg + p.aimDeg;
+      const radAim = (totalAim * Math.PI) / 180;
+      const ax = cx + r * Math.cos(radAim);
+      const ay = cy - r * Math.sin(radAim);
+
+      // Target boundary ray (90° or 180°)
+      const radTarget = (p.totalDeg * Math.PI) / 180;
+      const tx = cx + r * Math.cos(radTarget);
+      const ty = cy - r * Math.sin(radTarget);
+
+      // Arc paths for shaded wedges
+      const arcR = 72;
+      const gArcX = cx + arcR * Math.cos(radGiven);
+      const gArcY = cy - arcR * Math.sin(radGiven);
+      const aArcX = cx + arcR * Math.cos(radAim);
+      const aArcY = cy - arcR * Math.sin(radAim);
+      const largeArcAim = p.aimDeg > 180 ? 1 : 0;
+
+      stage.innerHTML = `
+        <div class="flex flex-col gap-5">
+          <!-- Equation Summary -->
+          <div class="flex flex-wrap items-center justify-center gap-4">
+            <div class="comic-card px-6 py-3 bg-pink-100 text-center">
+              <div class="text-xs font-black uppercase text-pink-700">${p.typeName}</div>
+              <div class="font-comic text-4xl sm:text-5xl font-bold text-slate-900">
+                <span class="text-sky-600">${p.givenDeg}°</span> + <span class="text-rose-600">${p.aimDeg}°</span> = <span class="${totalAim === p.totalDeg ? 'text-emerald-600' : 'text-slate-400'}">${totalAim}°</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive SVG Protractor Arena -->
+          <div class="comic-card bg-slate-900 p-4 flex flex-col items-center">
+            <svg viewBox="0 0 440 230" class="w-full max-w-lg h-auto">
+              <!-- Protractor Semi-Circle Grid -->
+              <path d="M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}" fill="#1e293b" stroke="#475569" stroke-width="3" stroke-dasharray="6 6"/>
+
+              <!-- Target Goal Dashed Ray (90° or 180°) -->
+              <line x1="${cx}" y1="${cy}" x2="${tx}" y2="${ty}" stroke="#a3e635" stroke-width="4" stroke-dasharray="8 6"/>
+              <text x="${tx}" y="${ty - 10}" text-anchor="middle" font-family="Fredoka" font-size="16" font-weight="700" fill="#a3e635">GOAL (${p.totalDeg}°)</text>
+
+              <!-- Given Angle Wedge (Blue) -->
+              <path d="M ${cx} ${cy} L ${cx + arcR} ${cy} A ${arcR} ${arcR} 0 0 0 ${gArcX} ${gArcY} Z" fill="rgba(56, 189, 248, 0.45)" stroke="#38bdf8" stroke-width="2.5"/>
+
+              <!-- Player Aim Angle Wedge (Hot Pink) -->
+              <path d="M ${cx} ${cy} L ${gArcX} ${gArcY} A ${arcR} ${arcR} 0 ${largeArcAim} 0 ${aArcX} ${aArcY} Z" fill="rgba(251, 113, 133, 0.5)" stroke="#fb7185" stroke-width="2.5"/>
+
+              <!-- Base 0° Ray -->
+              <line x1="${cx}" y1="${cy}" x2="${cx + r}" y2="${cy}" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+
+              <!-- Given Divider Ray -->
+              <line x1="${cx}" y1="${cy}" x2="${gx}" y2="${gy}" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round"/>
+
+              <!-- Laser-Cat Active Beam -->
+              <line x1="${cx}" y1="${cy}" x2="${ax}" y2="${ay}" stroke="#fb7185" stroke-width="6" stroke-linecap="round"/>
+              <circle cx="${ax}" cy="${ay}" r="9" fill="#fde047" stroke="#0f172a" stroke-width="3"/>
+
+              <!-- Comical Laser-Cat at Vertex -->
+              <circle cx="${cx}" cy="${cy}" r="22" fill="#fde047" stroke="#0f172a" stroke-width="3.5"/>
+              <text x="${cx}" y="${cy + 9}" text-anchor="middle" font-size="26">🐱</text>
+            </svg>
+
+            <!-- Chunky Slider -->
+            <div class="w-full max-w-md px-2 mt-2">
+              <input type="range" min="10" max="${p.totalDeg === 180 ? 160 : 80}" step="5" value="${p.aimDeg}" oninput="setAngleAim(Number(this.value))" class="comic-slider"/>
+            </div>
+          </div>
+
+          <!-- Fine-Tune Angle Buttons + Fire Laser -->
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <button onclick="nudgeAngle(-10)" class="comic-btn bg-slate-100 hover:bg-slate-200 text-2xl font-bold px-5 py-3">−10°</button>
+            <button onclick="nudgeAngle(-5)" class="comic-btn bg-slate-100 hover:bg-slate-200 text-2xl font-bold px-5 py-3">−5°</button>
+            <button onclick="checkAngle()" class="comic-btn bg-pink-400 hover:bg-pink-300 text-white text-2xl sm:text-3xl font-bold px-9 py-4">
+              ⚡ FIRE ${p.aimDeg}° LASER!
+            </button>
+            <button onclick="nudgeAngle(5)" class="comic-btn bg-slate-100 hover:bg-slate-200 text-2xl font-bold px-5 py-3">+5°</button>
+            <button onclick="nudgeAngle(10)" class="comic-btn bg-slate-100 hover:bg-slate-200 text-2xl font-bold px-5 py-3">+10°</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function setAngleAim(deg) {
+      state.prob.aimDeg = deg;
+      playPop(Math.floor(deg / 15));
+      renderAngleLab();
+    }
+
+    function nudgeAngle(delta) {
+      const max = state.prob.totalDeg === 180 ? 165 : 85;
+      state.prob.aimDeg = Math.max(5, Math.min(max, state.prob.aimDeg + delta));
+      playPop(Math.floor(state.prob.aimDeg / 15));
+      renderAngleLab();
+    }
+
+    function checkAngle() {
+      const p = state.prob;
+      if (p.aimDeg === p.targetDeg) {
+        handleWin(`BULLSEYE! <b>${p.givenDeg}° + ${p.targetDeg}° = ${p.totalDeg}°</b>! Laser-Cat approves!`);
+      } else {
+        handleOops(`Almost! Right now <b>${p.givenDeg}° + ${p.aimDeg}° = ${p.givenDeg + p.aimDeg}°</b>. Line your laser beam up with the green <b>${p.totalDeg}°</b> goal!`);
+      }
+    }
+
+    /* =========================================================================
+       8. BOOT ON LOAD
+       ========================================================================= */
+    window.addEventListener('DOMContentLoaded', () => {
+      updateTabs();
+      generateNewProblem();
+    });
+  </script>
+</body>
+</html>
